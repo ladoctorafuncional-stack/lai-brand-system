@@ -38,14 +38,14 @@ Fuente de verdad (textos reales de la marca):
 ## Datos fijos
 
 - **Longevity Academic Institute®** (con ® en uso institucional)
-- longevityacademicinstitute.com · @longevityacademicinstitute · (+57) 301 512 39 91
+- longevityacademicinstitute.com · @longevityacademicinstitute · (+57) 320 530 15 12
 - Fundadora y directora médica: **Dra. Carolina Rodríguez Morales**
 - Programa insignia: *Formación Académica en Medicina Peptídica y Bioregulación Celular, en escenarios clínicos reales*
 - Práctica presencial en Medellín, Colombia.
 - Nombre legal: Longevity & Functional Medicine Academic Institute
 - Tagline: *La excelencia contínua del pensamiento médico.*
 - Pie legal: `© 2026 Longevity & Functional Medicine Academic Institute. Todos los derechos reservados.`
-- Cifras del Manual v2 (sept 2026): 15 módulos teóricos · 45 lecciones · +40 horas · 2 días de práctica presencial en Medellín. Pueden subir, nunca bajar.
+- Cifras (sitio, dic 2026; lecciones según el Manual v2 de sept 2026): 15 módulos · 45 lecciones · 45 horas · 2 días de práctica presencial en Medellín. Pueden subir, nunca bajar.
 
 **Cifras a confirmar antes de publicar** (han variado entre piezas): número de módulos, número de lecciones, intensidad horaria, días de práctica presencial, avales vigentes y sus nombres exactos. Nunca las inventes ni las copies de una pieza vieja sin confirmar.
 

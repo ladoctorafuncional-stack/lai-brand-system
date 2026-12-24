@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 — 2026-12-24
+- `sitio-web/`: copia actualizada de las 20 páginas públicas del sitio. La versión de octubre pasa a `sitio-web/archivo/2026-10/`.
+- `lai-design-system` y `lai-marketing`: WhatsApp (+57) 320 530 15 12 y 45 horas, como en el sitio.
+- Pendiente: el Manual de Marca y las piezas ya producidas conservan el WhatsApp y las cifras anteriores.
+
 ## 1.0.0 — 2026-10-25
 Consolidación: el repo pasa a ser la fuente única de marca.
 - Nuevo `.claude-plugin/marketplace.json` con el plugin `lai-suite`.

@@ -1,0 +1,2 @@
+document.addEventListener("click",function(e){var z=document.getElementById("lai-zoom");var i=e.target.closest&&e.target.closest("img[data-zoom]");if(i){if(!z){z=document.createElement("div");z.id="lai-zoom";z.innerHTML='<img alt="">';document.body.appendChild(z);}z.firstChild.src=i.currentSrc||i.src;z.firstChild.alt=i.alt;z.classList.add("on");return;}if(z&&z.contains(e.target))z.classList.remove("on");});
+document.addEventListener("keydown",function(e){var z=document.getElementById("lai-zoom");if(z&&e.key==="Escape")z.classList.remove("on");});

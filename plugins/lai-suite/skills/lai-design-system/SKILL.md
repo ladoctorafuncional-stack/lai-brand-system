@@ -244,10 +244,10 @@ Formatos de `lienzo()`: `story` 1080×1920 · `post` 1080×1080 · `carrusel` 10
 
 - Nombre de uso: **Longevity Academic Institute®**. Nombre legal: **Longevity & Functional Medicine Academic Institute**.
 - Tagline: *La excelencia contínua del pensamiento médico.*
-- longevityacademicinstitute.com · @longevityacademicinstitute · WhatsApp (+57) 301 512 39 91
+- longevityacademicinstitute.com · @longevityacademicinstitute · WhatsApp (+57) 320 530 15 12
 - Fundadora y directora médica: **Dra. Carolina Rodríguez Morales**.
 - Pie legal: `© 2026 Longevity & Functional Medicine Academic Institute. Todos los derechos reservados.`
-- **Programa insignia:** *Formación Académica en Medicina Peptídica y Bioregulación Celular, en escenarios clínicos reales*. 15 módulos teóricos · 45 lecciones · +40 horas · 2 días de práctica presencial en Medellín. El contenido está en ampliación: estas cifras pueden subir, nunca bajar. Confirma las cifras vigentes antes de publicarlas.
+- **Programa insignia:** *Formación Académica en Medicina Peptídica y Bioregulación Celular, en escenarios clínicos reales*. 15 módulos teóricos · 45 lecciones · 45 horas · 2 días de práctica presencial en Medellín. El contenido está en ampliación: estas cifras pueden subir, nunca bajar. Confirma las cifras vigentes antes de publicarlas.
 - Aval del curso: Florida Global University, solo donde el curso está avalado.
 
 ## 9b. Credenciales, fondos de slide y portada de docente

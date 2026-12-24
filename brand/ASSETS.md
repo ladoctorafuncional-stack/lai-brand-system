@@ -66,10 +66,9 @@ estáticas (Regular a ExtraBold, con itálicas). Licencia SIL Open Font License
 
 ## Sitio web · `../sitio-web/`
 
-Sitio publicado en `longevityacademicinstitute.com` (`CNAME`): `index.html`
-(portada: "La excelencia contínua del pensamiento médico.") y `curso/index.html`
-(página autocontenida de la Formación en Medicina Peptídica y Bioregulación
-Celular, ~4 MB). Fuente: `LAI_brand_manual_location.zip`.
+Copia de las páginas públicas de `longevityacademicinstitute.com` al 24-dic-2026
+(el sitio vive en WordPress). La portada y la página del curso anteriores están en
+`../sitio-web/archivo/2026-10/`. Detalle en `../sitio-web/README.md`.
 
 ## Tipografías Lato y Arimo · `../fonts/`
 
