@@ -25,7 +25,7 @@ brand/
   material-grafico/ Piezas producidas: afiche del curso, graduación, carnets, brochure, video
 tokens/             Paleta, tipografía, gradientes, efectos (CSS, fuente Drive)
 fonts/              Tipografías: Lato (300, 400, 400 itálica, 700, 900), Arimo (400, 400 itálica, 700) y eb-garamond/ (OFL)
-sitio-web/          Sitio longevityacademicinstitute.com (portada + página del curso)
+sitio-web/          Copia del sitio longevityacademicinstitute.com (24-dic-2026) — ver sitio-web/README.md
 components/         Tarjetas de jerarquía tipográfica (claro y oscuro)
 templates/decks/    Opciones de diseño del deck de formación académica
 templates/paginas/  Pantallas del producto y Página 7 (Claude Design)
