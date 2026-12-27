@@ -1,0 +1,277 @@
+import sys, os
+ASSETS = '/home/user/lai-brand-system/plugins/lai-suite/skills/lai-design-system/assets'
+sys.path.insert(0, ASSETS)
+import brand as B
+from brand import F, texto, rgb, ancho_texto, draw
+from PIL import Image, ImageFilter, ImageDraw, ImageChops
+
+# formato carrusel 3:4 (1080x1440) — regla vigente de IG; el motor trae 1350 (pauta)
+B.LIENZOS['c1440'] = (1080, 1440)
+B.SOCIAL = B.SOCIAL + ('c1440',)
+
+W, H = 1080, 1440
+M = 108                 # margen de marca (10 % del lado corto)
+TOP, BOT = 180, 1260    # zona segura vertical (cuadrícula del perfil recorta 180 arriba/abajo)
+FOTOS = '/root/.claude/plugins/synced/d59b7fb3-87ca-4bdc-804b-1f33a38211ca_25d78cb2-7fe1-4243-bbc4-e095148a53fb/lci-fotos/skills/lci-banco-fotos/fotos'
+OUT = '/tmp/claude-0/s/972431650956/scratchpad/lai/out'
+os.makedirs(OUT, exist_ok=True)
+CW = W - 2 * M          # 864
+
+
+# ───────────────────────── utilidades ─────────────────────────
+def lat(peso, tam): return F('lato', peso, tam)
+def hel(peso, tam): return F('helv', peso, tam)
+
+def baseline_metrics(fnt):
+    cap = -fnt.getbbox('H', anchor='ls')[1]
+    desc = fnt.getbbox('pq', anchor='ls')[3]
+    return cap, desc
+
+def barra(im, x, base, txt, fnt, fondo, padx=16, extra_top=10, extra_bot=6, radio=10):
+    """Resaltado que abraza la palabra gancho: del tope de las mayúsculas al descendente, sin aire vertical."""
+    cap, desc = baseline_metrics(fnt)
+    w = ancho_texto(txt, fnt)
+    caja = (round(x - padx), round(base - cap - extra_top), round(x + w + padx), round(base + desc + extra_bot))
+    B.caja(im, caja, radio, relleno=fondo)
+    return caja
+
+def titulo(im, x, y0, lineas, tam, color, lh=1.10, peso='bold'):
+    """lineas = [[(txt, 'n'|'g'|'b', estilo)...], ...].  Un solo bloque, interlineado uniforme.
+    'g' = gancho (con resaltado o color según `estilo`); devuelve y del final del bloque."""
+    fnt = lat(peso, tam)
+    cap, desc = baseline_metrics(fnt)
+    paso = round(tam * lh)
+    base = y0 + cap
+    for ln in lineas:
+        cx = x
+        for seg in ln:
+            txt, kind = seg[0], seg[1]
+            est = seg[2] if len(seg) > 2 else {}
+            col = color
+            if kind == 'g':
+                if est.get('barra'):
+                    barra(im, cx, base, txt.rstrip(), fnt, est['barra'])
+                    col = est.get('texto', 'navy')
+                else:
+                    col = est.get('texto', color)
+            texto(im, (cx, base), txt, fnt, col, anclaje='ls')
+            cx += ancho_texto(txt, fnt)
+        base += paso
+    return base - paso + desc + 4
+
+def vidrio(im, y0, tinte='indigo_hondo', alfa=178, blur=26, filo='periwinkle'):
+    """Panel de vidrio opaco (desenfoque + tinte + filo) de y0 al borde inferior; baja hasta el borde."""
+    reg = im.crop((0, y0, W, H)).convert('RGB').filter(ImageFilter.GaussianBlur(blur))
+    tin = Image.new('RGB', reg.size, rgb(tinte))
+    reg = Image.blend(reg, tin, alfa / 255)
+    im.paste(reg, (0, y0))
+    d = draw(im)
+    d.line([(0, y0), (W, y0)], fill=rgb(filo, 150), width=2)
+
+def logo_tl(im, nombre='horizontal-blanco', y=TOP):
+    return B.poner_logo(im, nombre, M, y, ancho=round(.34 * W), anclaje='lt')
+
+def foto_cubrir(path, tam, mono=True, centro=(0.5, 0.5), escala=None):
+    img = Image.open(path).convert('RGB')
+    w, h = tam
+    r = escala or max(w / img.width, h / img.height)
+    n = img.resize((round(img.width * r), round(img.height * r)), Image.LANCZOS)
+    cx = round(centro[0] * n.width - w / 2); cy = round(centro[1] * n.height - h / 2)
+    cx = max(0, min(n.width - w, cx)); cy = max(0, min(n.height - h, cy))
+    out = n.crop((cx, cy, cx + w, cy + h))
+    return B.mono_azul(out) if mono else out
+
+def aire_grano(im, f=4): B.grano(im, f); return im
+
+
+# ───────────────────────── 1 · PORTADA (foto de ella: pendiente) ─────────────────────────
+def lamina1(foto=None):
+    im = B.lienzo('c1440', 'indigo_hondo')
+    if foto:
+        # foto a sangre, mono azul; ella en el tercio derecho, texto abajo sobre velo
+        im.paste(foto_cubrir(foto, (W, H), centro=(0.5, 0.42)), (0, 0))
+        B.velo(im, (0, 0, W, 460), 'indigo_hondo', desde=235, hasta=0)
+        B.velo(im, (0, 760, W, H), 'indigo_hondo', desde=0, hasta=245)
+    else:
+        im.paste(B.degradado((W, H), 'luz_lateral'), (0, 0))
+        B.patron_lai(im, 'blanco', 14, semilla=3)
+    aire_grano(im)
+    logo_tl(im)
+    y = 830
+    y = titulo(im, M, y, [[('Enseño lo que', 'n')], [('practico.', 'g', {'texto': 'teal'})]], 128, 'blanco', lh=1.04)
+    # crédito
+    B.regla(im, M, y + 34, M + 120, 'periwinkle', 4)
+    f = lat('bold', 38)
+    texto(im, (M, y + 64), 'Dra. Carolina Rodríguez Morales,', f, 'blanco')
+    texto(im, (M, y + 64 + 52), 'fundadora.', lat('light', 38), 'lila')
+    return im
+
+
+# ───────────────────────── 2 · médica escuchando a un paciente ─────────────────────────
+def lamina2():
+    im = B.lienzo('c1440', 'indigo_hondo')
+    im.paste(B.degradado((W, H), 'boveda'), (0, 0))
+    ph = foto_cubrir(FOTOS + '/dra-carolina/atendiendo/consulta-ejecutivo-escucha.jpg', (W, 896), centro=(0.58, 0.5), escala=1.0).convert('RGBA')
+    # la foto nace del fondo: rampa de alfa arriba (caída de luz natural, sin borde duro)
+    rampa = Image.new('L', ph.size, 255); dr = ImageDraw.Draw(rampa)
+    for yy in range(0, 330): dr.line([(0, yy), (W, yy)], fill=int(255 * (yy / 330) ** 1.4))
+    ph.putalpha(rampa)
+    cap = Image.new('RGBA', im.size, (0, 0, 0, 0)); cap.alpha_composite(ph, (0, 60))
+    im.paste(Image.alpha_composite(im.convert('RGBA'), cap).convert('RGB'), (0, 0))
+    PY = 636
+    vidrio(im, PY, alfa=186)
+    aire_grano(im, 3)
+    logo_tl(im)
+    y = PY + 58
+    y = titulo(im, M, y, [[('Tu paciente ya', 'n')], [('preguntó por', 'n')],
+                          [('péptidos.', 'g', {'barra': 'cian', 'texto': 'indigo_hondo'})]], 92, 'blanco', lh=1.12)
+    y = B.parrafo(im, (M, y + 26),
+                  'Los vio en un video. Llega a tu consulta con el nombre, la dosis y la duda. '
+                  'Una lista de protocolos no alcanza para responderle. Necesitas criterio.',
+                  hel('regular', 32), 'blanco', ancho_max=CW, interlinea=1.38)
+    texto(im, (M, y + 20), 'Por eso abrí esta academia en enero de 2026.', hel('bold', 38), 'menta')
+    return im
+
+
+# ───────────────────────── cuadrícula de 3 y 4 ─────────────────────────
+GRID_Y = 580            # misma cuadrícula en 3 y 4
+GAP = 14
+COL_N = 68              # diámetro del círculo numerado
+X_CARD = M + COL_N + 22
+
+def fila(im, i, y, h, oscuro):
+    cx = M + COL_N // 2
+    B.circulo_numero(im, cx, y + h // 2, COL_N // 2, i + 1,
+                     relleno=('azul' if oscuro else 'lila'), color=('blanco' if oscuro else 'azul'))
+    box = (X_CARD, y, W - M, y + h)
+    if oscuro:
+        B.caja(im, box, 18, relleno='#1B1464', borde='azul', grosor=2)
+    else:
+        B.caja(im, box, 18, relleno='blanco', borde='lila', grosor=2, sombra=10)
+    return box
+
+
+def lamina3():
+    im = B.lienzo('c1440', 'gris_fondo')
+    im.paste(B.degradado((W, H), 'malla_clara'), (0, 0))
+    aire_grano(im, 3)
+    logo_tl(im, 'horizontal-navy')
+    y = titulo(im, M, 332, [[('Antes de pagar un', 'n')], [('curso, ', 'n'), ('pregunta.', 'g', {'barra': 'lila', 'texto': 'navy'})]], 88, 'navy', lh=1.12)
+    qs = ['¿Cuánto cuesta?', '¿Cuántas horas son?', '¿Qué trae cada módulo?', '¿Quién firma el certificado?', '¿Cómo se verifica?']
+    hrow = 96
+    yy = GRID_Y
+    for i, q in enumerate(qs):
+        box = fila(im, i, yy, hrow, False)
+        texto(im, (X_CARD + 30, yy + hrow // 2), q, lat('bold', 40), 'navy', anclaje='lm')
+        yy += hrow + GAP
+    texto(im, (M, yy + 24), 'Si la respuesta es «escríbenos»,', hel('bold', 32), 'navy')
+    texto(im, (M, yy + 24 + 46), 'sigue preguntando.', hel('bold', 32), 'azul')
+    return im
+
+
+def tramos_rica(im, x, y, tramos, ancho, tam, color_base, interl=1.3):
+    """Línea(s) con tramos (txt, estilo) estilo: 'b' negrita/cifra, 'n' normal."""
+    fb, fr = hel('bold', tam), hel('regular', tam)
+    return B.rico(im, (x, y), [(t, fb if k == 'b' else fr, (c if c else color_base)) for t, k, c in tramos],
+                  ancho_max=ancho, interlinea=interl)
+
+
+def lamina4():
+    im = B.lienzo('c1440', 'indigo_hondo')
+    im.paste(B.degradado((W, H), 'malla_profunda'), (0, 0))
+    B.patron_lai(im, 'blanco', 14, semilla=2)
+    B.velo(im, (0, 0, W, 560), 'indigo_hondo', desde=120, hasta=0)
+    aire_grano(im, 4)
+    logo_tl(im)
+    y = titulo(im, M, 332, [[('Aquí está todo', 'n')], [('a la vista.', 'g', {'texto': 'teal'})]], 88, 'blanco', lh=1.12)
+    items = [
+        [('$1.620.000', 'b', 'cian'), (' virtual y ', 'n', None), ('$3.060.000', 'b', 'cian'),
+         (' con práctica, hasta el 7 de enero.', 'n', None)],
+        [('45 horas', 'b', 'cian'), (' en el programa completo.', 'n', None)],
+        [('Temario publicado, módulo por módulo.', 'n', None)],
+        [('Certificado de LAI, CEL y Florida Global University, con folio y código QR.', 'n', None)],
+    ]
+    hrow = 124
+    yy = GRID_Y
+    f = hel('regular', 32)
+    for i, it in enumerate(items):
+        box = fila(im, i, yy, hrow, True)
+        # texto centrado en vertical dentro de la tarjeta (medido, 2 líneas máx.)
+        tot = ''.join(t for t, _, _ in it)
+        n = len(B._cortar(tot, hel('regular', 34), box[2] - box[0] - 60))
+        alto = round(34 * 1.3) * n
+        ty = yy + (hrow - alto) // 2 - 2
+        tramos_rica(im, X_CARD + 30, ty, it, box[2] - box[0] - 60, 34, 'blanco')
+        yy += hrow + GAP
+    # pie
+    texto(im, (M, yy + 24), 'Solo para médicos titulados.', hel('bold', 28), 'lila')
+    texto(im, (M, yy + 24 + 42), 'La virtual llega hasta el módulo 12.', hel('regular', 28), 'lila')
+    return im
+
+
+# ───────────────────────── 5 · quién te enseña ─────────────────────────
+def lamina5():
+    im = B.lienzo('c1440', 'gris_fondo')
+    im.paste(B.degradado((W, H), 'editorial_claro'), (0, 0))
+    # escudo de línea como marca de agua (<12 %)
+    esc = B.elemento('escudo-linea', 'navy', alto=760)
+    esc.putalpha(esc.getchannel('A').point(lambda v: int(v * .08)))
+    cap = Image.new('RGBA', im.size, (0, 0, 0, 0)); cap.alpha_composite(esc, (W - esc.width + 140, 560))
+    im.paste(Image.alpha_composite(im.convert('RGBA'), cap).convert('RGB'), (0, 0))
+    aire_grano(im, 3)
+    logo_tl(im, 'horizontal-navy')
+    y = titulo(im, M, 332, [[('Quién te ', 'n'), ('enseña.', 'g', {'barra': 'lila', 'texto': 'navy'})]], 92, 'navy', lh=1.1)
+    yy = 520
+    B.diamante(im, M + 16, yy + 30, 15, 'azul_electrico')
+    texto(im, (M + 56, yy), 'Médica y cirujana desde 2015.', hel('bold', 44), 'navy')
+    yy += 92
+    items = ['Máster en Inmunología Funcional, 2025.', 'AFMC, Kharrazian Institute y NUHS, 2026.',
+             'Docente del programa y de la\npráctica en Medellín.']
+    fnt = hel('regular', 36)
+    for t in items:
+        B.diamante(im, M + 16, yy + 24, 13, 'azul_electrico')
+        y2 = B.parrafo(im, (M + 56, yy), t, fnt, 'navy', ancho_max=CW - 56, interlinea=1.3)
+        yy = y2 + 34
+    # credenciales: Kharrazian + AFMC en su color original, dentro de una tarjeta blanca simétrica
+    cy0, ch = 1020, 190
+    B.caja(im, (M, cy0, W - M, cy0 + ch), 22, relleno='blanco', borde='lila', grosor=2, sombra=12)
+    kh = B.aval('kharrazian-color', alto=96)
+    af = B.aval('afmc', alto=150)
+    gap = 70
+    tw = kh.width + gap + af.width
+    x0 = M + (CW - tw) // 2
+    im.paste(kh, (x0, cy0 + (ch - kh.height) // 2), kh)
+    im.paste(af, (x0 + kh.width + gap, cy0 + (ch - af.height) // 2), af)
+    return im
+
+
+# ───────────────────────── 6 · foto real de la práctica ─────────────────────────
+def lamina6():
+    im = B.lienzo('c1440', 'indigo_hondo')
+    ph = foto_cubrir(FOTOS + '/dra-carolina/atendiendo/consulta-amplia-camilla.jpg', (W, H), mono=False, centro=(0.80, 0.5))
+    tri = B.tritono(ph, sombra='#09052C', medio='#3640D7', luz='#FFFFFF')
+    ph = Image.blend(B.mono_azul(ph).convert('RGB'), tri, 0.55)
+    im.paste(ph, (0, 0))
+    B.velo(im, (0, 0, W, 470), 'indigo_hondo', desde=250, hasta=0)
+    PY = 850
+    vidrio(im, PY, alfa=190)
+    aire_grano(im, 3)
+    logo_tl(im)
+    y = PY + 58
+    y = titulo(im, M, y, [[('Un protocolo se copia.', 'n')],
+                          [('El criterio se forma.', 'g', {'barra': 'cian', 'texto': 'indigo_hondo'})]], 84, 'blanco', lh=1.2)
+    y = B.parrafo(im, (M, y + 34), 'Mira el temario completo en el enlace del perfil.',
+                  hel('regular', 33), 'blanco', ancho_max=CW, interlinea=1.38)
+    return im
+
+
+if __name__ == '__main__':
+    fs = [lamina1, lamina2, lamina3, lamina4, lamina5, lamina6]
+    for i, f in enumerate(fs, 1):
+        im = f()
+        B.guardar(im, f'{OUT}/{i:02d}.png')
+    # contact sheet
+    ims = [Image.open(f'{OUT}/{i:02d}.png').resize((540, 720)) for i in range(1, 7)]
+    Mx = Image.new('RGB', (3 * 544, 2 * 724), (30, 30, 30))
+    for k, i in enumerate(ims): Mx.paste(i, ((k % 3) * 544, (k // 3) * 724))
+    Mx.save(f'{OUT}/hoja.jpg', quality=88)
