@@ -13,7 +13,7 @@ W, H = 1080, 1440
 M = 108                 # margen de marca (10 % del lado corto)
 TOP, BOT = 180, 1260    # zona segura vertical (cuadrícula del perfil recorta 180 arriba/abajo)
 FOTOS = '/root/.claude/plugins/synced/d59b7fb3-87ca-4bdc-804b-1f33a38211ca_25d78cb2-7fe1-4243-bbc4-e095148a53fb/lci-fotos/skills/lci-banco-fotos/fotos'
-OUT = '/tmp/claude-0/s/972431650956/scratchpad/lai/out'
+OUT = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(OUT, exist_ok=True)
 CW = W - 2 * M          # 864
 
@@ -27,11 +27,14 @@ def baseline_metrics(fnt):
     desc = fnt.getbbox('pq', anchor='ls')[3]
     return cap, desc
 
-def barra(im, x, base, txt, fnt, fondo, padx=16, extra_top=10, extra_bot=6, radio=10):
-    """Resaltado que abraza la palabra gancho: del tope de las mayúsculas al descendente, sin aire vertical."""
-    cap, desc = baseline_metrics(fnt)
+def barra(im, x, base, txt, fnt, fondo, padx=16, aire=17, radio=10, **_):
+    """Resaltado que abraza la palabra gancho: el texto va al CENTRO de la franja, con el mismo aire arriba y abajo.
+    Arriba: borde de las letras más altas. Abajo: línea de base (si el texto tiene descendentes, el borde de los descendentes)."""
+    bb = fnt.getbbox(txt, anchor='ls')
+    top = base + bb[1]
+    bot = base + max(0, bb[3]) if bb[3] > 3 else base
     w = ancho_texto(txt, fnt)
-    caja = (round(x - padx), round(base - cap - extra_top), round(x + w + padx), round(base + desc + extra_bot))
+    caja = (round(x - padx), round(top - aire), round(x + w + padx), round(bot + aire))
     B.caja(im, caja, radio, relleno=fondo)
     return caja
 
@@ -232,36 +235,49 @@ def lamina5():
         B.diamante(im, M + 16, yy + 24, 13, 'azul_electrico')
         y2 = B.parrafo(im, (M + 56, yy), t, fnt, 'navy', ancho_max=CW - 56, interlinea=1.3)
         yy = y2 + 34
-    # credenciales: Kharrazian + AFMC en su color original, dentro de una tarjeta blanca simétrica
-    cy0, ch = 1020, 190
+    # credenciales: sellos AFMC y CFMC recortados en círculo, del mismo tamaño, + logo Kharrazian Institute
+    CRED = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'brand', 'credenciales')
+    def sello(ruta, d):
+        im0 = Image.open(os.path.join(CRED, ruta)).convert('RGBA')
+        bg = Image.new('RGBA', im0.size, (255, 255, 255, 255)); bg.alpha_composite(im0)
+        g = bg.convert('L').point(lambda v: 255 if v < 110 else 0); x0, y0, x1, y1 = g.getbbox()   # anillo negro = círculo
+        cx, cy, r = (x0 + x1) // 2, (y0 + y1) // 2, max(x1 - x0, y1 - y0) // 2 + 3
+        c = bg.crop((cx - r, cy - r, cx + r, cy + r)).resize((d, d), Image.LANCZOS).convert('RGBA')
+        m = Image.new('L', (d * 4, d * 4), 0); ImageDraw.Draw(m).ellipse([0, 0, d * 4 - 1, d * 4 - 1], fill=255)
+        c.putalpha(m.resize((d, d), Image.LANCZOS)); return c
+    cy0, ch = 1000, 230
     B.caja(im, (M, cy0, W - M, cy0 + ch), 22, relleno='blanco', borde='lila', grosor=2, sombra=12)
-    kh = B.aval('kharrazian-color', alto=96)
-    af = B.aval('afmc', alto=150)
-    gap = 70
-    tw = kh.width + gap + af.width
-    x0 = M + (CW - tw) // 2
-    im.paste(kh, (x0, cy0 + (ch - kh.height) // 2), kh)
-    im.paste(af, (x0 + kh.width + gap, cy0 + (ch - af.height) // 2), af)
+    D = 170
+    af = sello('afmc/sello-afmc-advanced-functional-medicine-clinician-trim.png', D)
+    cf = sello('cfmc/sello-cfmc-certified-functional-medicine-clinician-trim.png', D)
+    kh = Image.open(os.path.join(CRED, 'kharrazian-institute/logo-horizontal-navy-trim.png')).convert('RGBA')
+    kh = kh.resize((round(kh.width * 100 / kh.height), 100), Image.LANCZOS)
+    gap = 46; tw = D + gap + D + gap + kh.width; x0 = M + (CW - tw) // 2
+    im.paste(af, (x0, cy0 + (ch - D) // 2), af)
+    im.paste(cf, (x0 + D + gap, cy0 + (ch - D) // 2), cf)
+    im.paste(kh, (x0 + 2 * (D + gap), cy0 + (ch - kh.height) // 2), kh)
     return im
 
 
 # ───────────────────────── 6 · foto real de la práctica ─────────────────────────
 def lamina6():
-    im = B.lienzo('c1440', 'indigo_hondo')
-    ph = foto_cubrir(FOTOS + '/dra-carolina/atendiendo/consulta-amplia-camilla.jpg', (W, H), mono=False, centro=(0.80, 0.5))
+    im = B.lienzo('c1440', 'indigo_hondo'); im.paste(B.degradado((W, H), 'boveda'), (0, 0))
+    ph = foto_cubrir('/home/user/lci-brand-system/plugins/lci-fotos/skills/lci-banco-fotos/fotos/nuevas-2026-10-25/Gemini_Generated_Image_lfd176lfd176lfd1.jpg', (W, H), mono=False, centro=(0.5, 0.0))
     tri = B.tritono(ph, sombra='#09052C', medio='#3640D7', luz='#FFFFFF')
-    ph = Image.blend(B.mono_azul(ph).convert('RGB'), tri, 0.55)
-    im.paste(ph, (0, 0))
-    B.velo(im, (0, 0, W, 470), 'indigo_hondo', desde=250, hasta=0)
-    PY = 850
+    ph = Image.blend(B.mono_azul(ph).convert('RGB'), tri, 0.55).convert('RGBA')
+    ramp = Image.new('L', ph.size, 255); dr = ImageDraw.Draw(ramp)
+    for yy in range(0, 240): dr.line([(0, yy), (W, yy)], fill=int(255 * (yy / 240) ** 1.3))
+    ph.putalpha(ramp); cap = Image.new('RGBA', im.size, (0, 0, 0, 0)); cap.alpha_composite(ph, (0, 55))   # foto bajada: el rostro queda completo sobre el vidrio
+    im.paste(Image.alpha_composite(im.convert('RGBA'), cap).convert('RGB'), (0, 0))
+    PY = 960
     vidrio(im, PY, alfa=190)
     aire_grano(im, 3)
     logo_tl(im)
-    y = PY + 58
+    y = PY + 44
     y = titulo(im, M, y, [[('Un protocolo se copia.', 'n')],
-                          [('El criterio se forma.', 'g', {'barra': 'cian', 'texto': 'indigo_hondo'})]], 84, 'blanco', lh=1.2)
-    y = B.parrafo(im, (M, y + 34), 'Mira el temario completo en el enlace del perfil.',
-                  hel('regular', 33), 'blanco', ancho_max=CW, interlinea=1.38)
+                          [('El criterio se forma.', 'g', {'barra': 'cian', 'texto': 'indigo_hondo'})]], 76, 'blanco', lh=1.2)
+    y = B.parrafo(im, (M, y + 26), 'Mira el temario completo en el enlace del perfil.',
+                  hel('regular', 31), 'blanco', ancho_max=CW, interlinea=1.38)
     return im
 
 

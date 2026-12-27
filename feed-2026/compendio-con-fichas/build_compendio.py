@@ -36,12 +36,12 @@ def foto_mono(path, centro, escala=None):
 # ── 1 · portada ──
 def l1():
     im = B.lienzo('c1440', 'indigo_hondo')
-    im.paste(foto_mono(FOTOS + '/dra-carolina/atendiendo/consulta-ejecutivo-resultados.jpg', (0.62, 0.5)), (0, 0))
+    im.paste(foto_mono(HERE + '/assets/medico-pensando.jpg', (0.47, 0.5)), (0, 0))
     B.velo(im, (0, 0, W, 520), 'indigo_hondo', desde=235, hasta=0)
-    B.velo(im, (0, 640, W, H), 'indigo_hondo', desde=0, hasta=248)
+    B.velo(im, (0, 440, W, H), 'indigo_hondo', desde=0, hasta=255)
     L.aire_grano(im); L.logo_tl(im)
-    capsula(im, M, 820, 'PARA MÉDICOS')
-    y = titulo2(im, M, 900, [[('¿Eso se probó', 84, 'n', {})], [('en humanos?', 128, 'g', {'barra': 'cian', 'texto': 'indigo_hondo'})]], 'blanco', lh=1.1)
+    capsula(im, M, 770, 'PARA MÉDICOS')
+    y = titulo2(im, M, 880, [[('¿Eso se probó', 84, 'n', {})], [('en humanos?', 128, 'g', {'barra': 'cian', 'texto': 'indigo_hondo'})]], 'blanco', lh=1.1)
     L_ = hel('regular', 34)
     y = B.parrafo(im, (M, y + 30), 'Tu paciente te lo va a preguntar.', L_, 'blanco', ancho_max=CW)
     texto(im, (M, y + 2), 'Responde con la cita.', hel('bold', 38), 'menta')
@@ -118,16 +118,18 @@ def l5():
 
 # ── 6 · otra persona, precio ──
 def l6():
-    im = B.lienzo('c1440', 'indigo_hondo')
-    im.paste(foto_mono(FOTOS + '/lifestyle/ejecutiva-ventana-v.jpg', (0.5, 0.4)), (0, 0))
-    B.velo(im, (0, 0, W, 360), 'indigo_hondo', desde=235, hasta=0)
-    PY = 640; L.vidrio(im, PY, alfa=200); L.aire_grano(im, 3); L.logo_tl(im)
-    capsula(im, M, PY + 50, 'HASTA EL 7 DE ENERO')
-    y = titulo2(im, M, PY + 120, [[('$184.000', 150, 'g', {'barra': 'cian', 'texto': 'indigo_hondo'}), ('   COP', 56, 'n', {})]], 'blanco')
-    f = hel('regular', 38)
-    y = B.parrafo(im, (M, y + 22), 'Un solo pago.\nDesde otro país, US$ 53. Después, US$ 290.', f, 'blanco', ancho_max=CW, interlinea=1.35)
-    y = B.parrafo(im, (M, y + 14), 'Compendio con fichas, en el enlace del perfil.', hel('bold', 38), 'menta', ancho_max=CW, interlinea=1.35)
-    texto(im, (W // 2, H - 190), 'Material académico para médicos y profesionales de la salud.', hel('regular', 24), 'lila', anclaje='mm')
+    im = B.lienzo('c1440', 'indigo_hondo'); im.paste(B.degradado((W, H), 'boveda'), (0, 0))
+    ph = foto_mono(FOTOS + '/lifestyle/ejecutiva-ventana-v.jpg', (0.5, 0.4)).convert('RGBA')
+    ramp = Image.new('L', ph.size, 255); dr = ImageDraw.Draw(ramp)
+    for yy in range(0, 260): dr.line([(0, yy), (W, yy)], fill=int(255 * (yy / 260) ** 1.3))
+    ph.putalpha(ramp); cap = Image.new('RGBA', im.size, (0, 0, 0, 0)); cap.alpha_composite(ph, (0, 80))   # foto bajada 80 px: el rostro queda completo sobre el vidrio
+    im.paste(Image.alpha_composite(im.convert('RGBA'), cap).convert('RGB'), (0, 0))
+    PY = 750; L.vidrio(im, PY, alfa=200); L.aire_grano(im, 3); L.logo_tl(im)
+    capsula(im, M, PY + 40, 'HASTA EL 7 DE ENERO')
+    y = titulo2(im, M, PY + 150, [[('$184.000', 132, 'g', {'barra': 'cian', 'texto': 'indigo_hondo'}), ('   COP', 52, 'n', {})]], 'blanco')
+    y = B.parrafo(im, (M, y + 16), 'Un solo pago.\nDesde otro país, US$ 53. Después, US$ 290.', hel('regular', 36), 'blanco', ancho_max=CW, interlinea=1.3)
+    y = B.parrafo(im, (M, y + 16), 'Compendio con fichas, en el enlace del perfil.', hel('bold', 38), 'menta', ancho_max=CW, interlinea=1.3)
+    texto(im, (W // 2, 1300), 'Material académico para médicos y profesionales de la salud.', hel('regular', 24), 'lila', anclaje='mm')
     return im
 
 if __name__ == '__main__':
