@@ -88,12 +88,12 @@ def veil(im, y0, y1, a=220, col='indigo_hondo'):
     W, H = im.size; B.velo(im, (0, max(0, y0), W, y1), col, desde=0, hasta=a)
     if y1 < H: B.velo(im, (0, y1, W, H), col, desde=a, hasta=a)
 
-def pieza(tipo, foto, centro, bloque, y_fin, logo_y, veil_a=190, top_a=200, escala=None, claro=False):
+def pieza(tipo, foto, centro, bloque, y_fin, logo_y, veil_a=190, top_a=200, escala=None, claro=False, flat=None):
     W, H = (1080, 1440) if tipo == 'c' else (1080, 1920)
     im = B.lienzo('c1440' if tipo == 'c' else 'story', 'indigo_hondo')
     ph = cubrir(foto, (W, H), centro, escala); ph = B.tinte_academia(ph); im.paste(ph, (0, 0))
     h = bloque.layout(); y0 = y_fin - h
-    veil(im, y0 - 300, y0 + 40, veil_a); B.velo(im, (0, 0, W, logo_y + 150), 'indigo_hondo', desde=top_a, hasta=top_a); B.velo(im, (0, logo_y + 150, W, logo_y + 460), 'indigo_hondo', desde=top_a, hasta=0)
+    veil(im, y0 - 300, y0 + 40, veil_a); (B.velo(im, (0, 0, W, flat[0]), 'indigo_hondo', desde=flat[1], hasta=flat[1]), B.velo(im, (0, flat[0], W, flat[0] + 130), 'indigo_hondo', desde=flat[1], hasta=0)) if flat else (B.velo(im, (0, 0, W, logo_y + 150), 'indigo_hondo', desde=top_a, hasta=top_a), B.velo(im, (0, logo_y + 150, W, logo_y + 460), 'indigo_hondo', desde=top_a, hasta=0))   # flat = velo índigo parejo arriba (pantalla tapada)
     L.aire_grano(im, 2); L.logo_tl(im, 'horizontal-blanco', logo_y); bloque.dibujar(im, M, y0)
     return im, y0, h
 
@@ -122,19 +122,19 @@ def carrusel(n):
         b.titulo('Dos días para', ls, 'blanco'); b.titulo('hacerlo tú.', hs, CY)
         b.par([('Práctica Clínica Intensiva.', 'bold', 'menta'), ('27 y 28 de febrero de 2027, Medellín.', 'regular', 'blanco')], 40)
         b.par('16 horas. Máximo 12 médicos. El 70 % del tiempo trabajas tú.', 40, 'blanco', antes=30)
-        return pieza('c', SRC + '/c3_raw.jpg', (.5, .5), b, FY, LY, veil_a=VEIL, top_a=TOP)
+        return pieza('c', SRC + '/c3_raw.jpg', (.5, .5), b, FY, LY, veil_a=150, flat=(600,165))
     if n == 4:
         b = Bloque(); hs = fit('el programa?', 'bold', CW, 150); ls = min(fit('¿Ya hiciste', 'bold', CW, 100), round(hs * .8))
         b.titulo('¿Ya hiciste', ls, 'blanco'); b.titulo('el programa?', hs, CY)
         b.par([('Todavía no:', 'bold', 'menta'), ('curso virtual con práctica, $3.060.000 hasta el 7 de enero. Desde el 8, $4.500.000.', 'regular', 'blanco')], 38)
         b.par([('Sí, con nosotros:', 'bold', 'menta'), ('solo la práctica, US$ 650.', 'regular', 'blanco')], 38, antes=28)
         b.par('Solo para médicos titulados. No incluye tiquetes ni alojamiento.', 30, 'blanco', antes=32)
-        return pieza('c', SRC + '/c4_raw.jpg', (.5, .55), b, FY, LY, veil_a=VEIL, top_a=TOP)
+        return pieza('c', SRC + '/c4_raw.jpg', (.5, .55), b, FY, LY, veil_a=150, flat=(600,165))
     if n == 5:
         b = Bloque(); hs = fit('ya lo habrás hecho.', 'bold', CW, 130); ls = min(fit('El lunes 1 de marzo', 'bold', CW, 100), round(hs * .8))
         b.titulo('El lunes 1 de marzo', ls, 'blanco'); b.titulo('ya lo habrás hecho.', hs, CY)
         b.par('Inscripciones hasta el 1 de febrero o hasta llenar los cupos. Enlace en el perfil.', 40, 'blanco')
-        return pieza('c', SRC + '/c5_raw.jpg', (.5, .5), b, FY, LY, veil_a=VEIL, top_a=TOP)
+        return pieza('c', SRC + '/c5_raw.jpg', (.5, .5), b, FY, LY, veil_a=165, top_a=140)
 
 # ───────── HISTORIAS 1080×1920 (logo desde y=250; bloque anclado a y=1500; franja 1530–1670 libre para el sticker) ─────────
 def historia(n):
@@ -144,7 +144,7 @@ def historia(n):
         b.titulo('Con el vial en la mano,', ls, 'blanco'); b.titulo('¿calculas sin dudar?', hs, CY)
         b.par('De 2.974 médicos, uno de cada tres no acertó un volumen de atropina [1].', 38, 'blanco', lead=1.3)
         b.par(REF, 27, 'blanco', antes=30, lead=1.28)
-        return pieza('h', SRC + '/h1_raw.jpg', (.5, .55), b, FY, LY, veil_a=VEIL, top_a=TOP)
+        return pieza('h', SRC + '/h1_raw.jpg', (.5, .55), b, FY, LY, veil_a=150, top_a=120)
     if n == 2:
         b = Bloque(); hs = fit('La mano se entrena.', 'bold', CW, 150); ls = min(fit('La teoría se lee.', 'bold', CW, 110), round(hs * .8))
         b.titulo('La teoría se lee.', ls, 'blanco'); b.titulo('La mano se entrena.', hs, CY)
@@ -154,12 +154,12 @@ def historia(n):
         b = Bloque(); hs = fit('Máximo 12 médicos.', 'bold', CW, 150); ls = min(fit('16 horas.', 'bold', CW, 110), round(hs * .8))
         b.titulo('16 horas.', ls, 'blanco'); b.titulo('Máximo 12 médicos.', hs, CY)
         b.par('El 70 % del tiempo trabajas tú.', 44, 'blanco')
-        return pieza('h', SRC + '/h3_raw.jpg', (.5, .6), b, FY, LY, veil_a=VEIL, top_a=TOP)
+        return pieza('h', SRC + '/h3_raw.jpg', (.5, .6), b, FY, LY, veil_a=150, flat=(900,165))
     if n == 4:
         b = Bloque(); hs = fit('$3.060.000.', 'bold', CW, 170); ls = min(fit('Hasta mañana,', 'bold', CW, 110), round(hs * .8))
         b.titulo('Hasta mañana,', ls, 'blanco'); b.titulo('$3.060.000.', hs, CY)
         b.par('Curso virtual con práctica en Medellín. Desde el 8 de enero, $4.500.000. ¿Ya hiciste el programa? Solo la práctica: US$ 650.', 38, 'blanco', lead=1.3)
-        return pieza('h', SRC + '/h4_raw.jpg', (.5, .6), b, FY, LY, veil_a=185, top_a=TOP)
+        return pieza('h', SRC + '/h4_raw.jpg', (.5, .6), b, FY, LY, veil_a=205, top_a=175)
 
 if __name__ == '__main__':
     for a in sys.argv[1:]:
