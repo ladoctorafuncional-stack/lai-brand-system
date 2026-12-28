@@ -88,19 +88,19 @@ def a1():
     tit(im, M, 960, [[('Mejoró el examen.', 84, 'n', {})], [('¿Y el paciente?', 124, 'g', {'texto': 'cian'})]], 'blanco'); return im
 def a2():
     _i29 = Image.open(src(29)); im = pic2(src(29), (1.0, .5), viv=.85, flip=True, escala=max(W/_i29.width, H/_i29.height)*1.4); vd(im, 700, 960, 205); base(im, True)
-    y = tit(im, M, 880, [[('La idea', 84, 'n', {})], [('sonaba bien.', 140, 'g', {'texto': 'cian'})]], 'blanco')
-    par(im, y + 22, 'Después de un infarto, suprimir las extrasístoles debía evitar muertes súbitas. Encainida y flecainida las suprimían.', 'blanco', 38, 850); return im
+    y = tit(im, M, 880, [[('La idea', 84, 'n', {})], [('sonaba bien.', 140, 'g', {'texto': 'cian'})]], 'blanco', gap=-2)
+    par(im, y + 9, 'Después de un infarto, suprimir las extrasístoles debía evitar muertes súbitas. Encainida y flecainida las suprimían.', 'blanco', 38, 850); return im
 def a3():
     im = pic2(FB + 'nuevas-2026-10-25/Gemini_Generated_Image_f80r88f80r88f80r.jpg', (.5, .5), viv=.85); vu(im, 640, 205); base(im, True)
     f1, f2 = lat('bold', 190), lat('regular', 60); gap = 26; y0 = 534
     w1, w2 = ancho_texto('63', f1), ancho_texto('frente a', f2); x = M
     texto(im, (x, y0), '63', f1, 'cian', anclaje='ls'); x += w1 + gap; texto(im, (x, y0), 'frente a', f2, 'blanco', anclaje='ls'); x += w2 + gap; texto(im, (x, y0), '26', f1, 'cian', anclaje='ls')
-    y = par(im, y0 + 50, 'Muertes con el fármaco y con placebo, entre 1.498 pacientes seguidos 10 meses en promedio [1].', 'blanco', 36, 880)
+    y = par(im, y0 + 32, 'Muertes con el fármaco y con placebo, entre 1.498 pacientes seguidos 10 meses en promedio [1].', 'blanco', 36, 880)
     ref(im, y + 24, 'Echt DS, et al. N Engl J Med. 1991;324(12):781-8. doi:10.1056/NEJM199103213241201'.join(['[1] ', '']), 'blanco', 430); return im
 def a4():
     im = pic2(src(74), (.5, .5), viv=.8, flip=True); vu(im, 440, 200); vd(im, 800, 1040, 205); base(im, True)
-    y = tit(im, M, 960, [[('Un desenlace subrogado', 60, 'n', {})], [('no es el desenlace.', 96, 'g', {'barra': 'cian', 'texto': 'indigo_hondo'})]], 'blanco')
-    par(im, y + 26, 'Antes de formular, pregunta qué midió el estudio: un marcador o lo que le importa a tu paciente.', 'blanco', 36, 880); return im
+    y = tit(im, M, 960, [[('Un desenlace subrogado', 60, 'n', {})], [('no es el desenlace.', 96, 'g', {'barra': 'cian', 'texto': 'indigo_hondo'})]], 'blanco', gap=29)
+    par(im, y + 3, 'Antes de formular, pregunta qué midió el estudio: un marcador o lo que le importa a tu paciente.', 'blanco', 36, 880); return im
 def b1():
     im = pic2(SC + 'sala.jpg', (.78, .5), viv=.8); vu(im, 520, 130); vd(im, 780, 1030, 205); base(im, True)
     y = tit(im, M, 960, [[('27 y 28 de febrero.', 72, 'n', {})], [('Medellín.', 140, 'g', {'texto': 'cian'})]], 'blanco')

@@ -16,7 +16,9 @@ def caras(im, minfrac=0.045):
     out = [tuple(map(int, b)) for b in _F.detectMultiScale(g, 1.08, 4, minSize=(mn, mn))]
     out += [tuple(map(int, b)) for b in _P.detectMultiScale(g, 1.08, 4, minSize=(mn, mn))]
     out += [(W - int(b[0]) - int(b[2]), int(b[1]), int(b[2]), int(b[3])) for b in _P.detectMultiScale(cv2.flip(g, 1), 1.08, 4, minSize=(mn, mn))]
-    return out
+    # una caja que contiene por completo a otra detección mucho más chica es un falso positivo grande (torso, hombro): se descarta
+    def dentro(p, q): return p[0] >= q[0]-2 and p[1] >= q[1]-2 and p[0]+p[2] <= q[0]+q[2]+2 and p[1]+p[3] <= q[1]+q[3]+2
+    return [q for q in out if not any(p is not q and p[2] * p[3] * 2.2 < q[2] * q[3] and dentro(p, q) for p in out)]
 def toca(caja, cara, pad=0.12):
     """¿la caja (x0, y0, x1, y1) pisa la cara (x, y, w, h)? (se reduce la cara un 12 % por lado)"""
     x, y, w, h = cara; x0, y0, x1, y1 = x + pad*w, y + pad*h, x + (1-pad)*w, y + (1-pad)*h

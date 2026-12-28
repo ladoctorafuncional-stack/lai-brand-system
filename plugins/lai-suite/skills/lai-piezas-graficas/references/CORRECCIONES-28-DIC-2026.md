@@ -73,3 +73,8 @@ Se leen antes de diseñar, junto con `REGLAS-10-OCT-2026.md` y el bloque «Antes
 - El logo se revisa COMPLETO, de la primera a la última letra (incluida «ACADEMIC INSTITUTE» / «LONGEVITY MEDICINE»): debe caer entero sobre una zona oscura y pareja (o usar el logo navy si el fondo es claro); no sobre bata blanca, ventana clara ni cara.
 - Sin mancha, recuadro ni halo detrás del logo: se reencuadra la foto o se oscurece el degradado de la zona, nunca un parche.
 - Si una foto debe correrse y queda una franja vacía, se prolonga reflejando su borde y se cubre con el degradado de la columna de texto, sin que se note el espejo.
+
+## 16. Espaciado de la academia (28-dic-2026) — medido en «Enseño lo que practico» (aprobada)
+- Entre renglones del título (conector incluido): 14–20 px de tinta (se usa 17). Último renglón del título → párrafo: 36 px de tinta (con resaltado, desde el borde inferior de la barra; línea de arriba → borde superior de la barra: 17 px). Entre renglones del párrafo: 14 px.
+- Se mide en el PNG (proyección de filas de tinta), no a ojo. Casos corregidos: A8-2 (35 y 67 → 17 y 36), A8-3 (54 → 36), A8-4 (46 → 36 y barra a 17).
+- La regla única de espaciado de la clínica (23 / 42 / 14) vive en lci-brand-system/SKILL.md y NO aplica a la academia.
