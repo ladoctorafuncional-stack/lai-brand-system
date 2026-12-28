@@ -58,7 +58,7 @@ def caja3d(im, nombre, nx, by, A, theta=30, k=0.2, prof=0.21, tint=(0.95, 0.975,
     bg = im.convert('RGBA'); bg.alpha_composite(out, (ox, oy)); im.paste(bg.convert('RGB'))
     return (ox, oy, ox + cw, oy + ch), (BL, BR, TL, TR, TRb)
 def l2e():
-    S = 2.3; x0, y0 = 650, 382
+    S = 2.66; x0, y0 = 700, 467
     src = Image.open(LAB).convert('RGB').crop((x0, y0, x0 + round(1080 / S), y0 + round(1440 / S)))
     im = src.resize((W, H), Image.LANCZOS)
     im = ImageEnhance.Color(im).enhance(1.5); im = ImageEnhance.Contrast(im).enhance(1.05)
@@ -66,15 +66,15 @@ def l2e():
     rng = np.random.default_rng(7); a = np.asarray(im).astype(float) + rng.normal(0, 2.2, (H, W, 1)); im = Image.fromarray(np.clip(a, 0, 255).astype('uint8'))
     # la franja oscura del mostrador trasero se aclara de forma tonal (sin bordes) detrás de la cápsula
     a = np.asarray(im).astype(float); yy = np.arange(H)[:, None, None].astype(float)
-    m = np.clip((yy - 150) / 100, 0, 1) * np.clip((560 - yy) / 60, 0, 1) * 0.55
+    m = np.clip((yy - 120) / 80, 0, 1) * np.clip((400 - yy) / 50, 0, 1) * 0.55
     a = a * (1 - m) + (255 - (255 - a) * 0.55) * m; im = Image.fromarray(a.astype('uint8'))
     L.logo_tl(im, 'horizontal-navy', 180)
-    capsula(im, M, 330, 'CEREBROLYSIN · DEMENCIA VASCULAR', claro=False)
-    y = titulo2(im, M, 552, [[('0,36', 150, 'g', {'texto': '#2830B0'})]], 'navy')
+    capsula(im, M, 410, 'CEREBROLYSIN · DEMENCIA VASCULAR', claro=False)
+    y = titulo2(im, M, 482, [[('0,36', 150, 'g', {'texto': '#2830B0'})]], 'navy')
     y = B.parrafo(im, (M, y + 20), 'Mejoría cognitiva combinada (SMD; IC 95 %: 0,13 a 0,58) en 3 ensayos con 420 personas. Certeza muy baja [1].', hel('regular', 36), 'navy', ancho_max=CW, interlinea=1.34)
     y = B.parrafo(im, (M, y + 16), 'Hay señal.\nFalta un ensayo que la confirme.', hel('bold', 40), '#2830B0', ancho_max=CW, interlinea=1.3)
     print('fin texto', y)
-    bb, pts = caja3d(im, 'cerebrolysin.png', 946, 1238, 400)
+    bb, pts = caja3d(im, 'cerebrolysin.png', 930, 1238, 400)
     print('caja', [tuple(round(v) for v in p) for p in pts])
     refs(im, 1274, ['1. ' + R1], 'navy')
     return im
