@@ -88,36 +88,19 @@ def aire_grano(im, f=4): B.grano(im, f); return im
 
 
 # ───────────────────────── 1 · PORTADA (foto de ella: pendiente) ─────────────────────────
-def velo_suave(im, y0, y1, amax, g):
-    """velo que nace de 0 en y0 y sube con curva suave (sin borde visible)"""
-    import numpy as np
-    n = y1 - y0; t = np.linspace(0, 1, n) ** g; a = (t * amax).astype('uint8')
-    capa = Image.new('RGBA', (W, n)); col = B.rgb('indigo_hondo', 255)[:3]
-    arr = np.zeros((n, W, 4), 'uint8'); arr[..., :3] = col; arr[..., 3] = a[:, None]
-    im.paste(Image.alpha_composite(im.convert('RGBA').crop((0, y0, W, y1)), Image.fromarray(arr, 'RGBA')).convert('RGB'), (0, y0))
-
 def lamina1(foto='/home/user/lci-brand-system/feed-2026/perfil-CR/fotos/dra-caminando-pasillo-bata.jpg'):
-    """Portada: ella a color (sin retoque de cara, piel ni pelo) sobre fondo en azules LAI con caída de luz; recorte local (rembg) con borde limpio."""
+    """Portada con la foto de la doctora a sangre, a color (pelo rojizo visible, sin retoque): el azul LAI va en velos, sombras y fondo."""
     import numpy as np
-    from PIL import ImageFilter
-    corte = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'dra-caminando-recorte.png')
     im = B.lienzo('c1440', 'indigo_hondo')
-    im.paste(B.degradado((W, H), 'malla_profunda'), (0, 0))
-    # caída de luz natural: halo suave azul claro detrás de la cabeza, que se apaga hacia abajo
-    glow = Image.new('L', (W, H), 0); ImageDraw.Draw(glow).ellipse([W * .02, -260, W * 1.02, 900], fill=150)
-    glow = glow.filter(ImageFilter.GaussianBlur(190))
-    luz = Image.new('RGB', (W, H), (54, 64, 215)); im.paste(luz, (0, 0), glow)
-    ph = Image.open(corte).convert('RGBA'); r = W / ph.width
-    ph = ph.resize((W, round(ph.height * r)), Image.LANCZOS).crop((0, 0, W, H))
-    al = ph.getchannel('A').filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(1.6))   # come el flequillo beige del borde sin recortar el pelo
-    ph.putalpha(al)
-    # descontaminar borde: donde el alfa es parcial, el color hereda el azul del fondo
-    a = np.asarray(ph).astype(float); k = ((255 - a[..., 3]) / 255)[..., None] * (a[..., 3:4] > 0)
-    bgc = np.asarray(im.convert('RGB')).astype(float); a[..., :3] = a[..., :3] * (1 - .85 * k) + bgc * .85 * k
-    ph = Image.fromarray(a.astype('uint8'), 'RGBA')
-    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sh.alpha_composite(ph)
-    im.paste(sh, (0, 0), sh)
-    velo_suave(im, 430, H, 255, 0.85)
+    ph = Image.open(foto).convert('RGB'); r = W / ph.width
+    ph = ph.resize((W, round(ph.height * r)), Image.LANCZOS); ph = ph.crop((0, 0, W, H))
+    a = np.asarray(ph).astype(float) / 255
+    tint = np.array([0.80, 0.82, 1.0]); a = a * (1 - .45) + a * tint * .45            # sombras y paredes hacia el azul; el rostro y el pelo no se pintan
+    ph = Image.fromarray((np.clip(a, 0, 1) * 255).astype('uint8'))
+    im.paste(ph, (0, 0))
+    B.velo(im, (0, 0, W, 300), 'indigo_hondo', desde=200, hasta=0)
+    B.velo(im, (0, 600, W, H), 'indigo_hondo', desde=95, hasta=255)
+    B.velo(im, (0, 0, 220, H), 'indigo_hondo', desde=120, hasta=0, vertical=False)
     aire_grano(im, 3)
     B.poner_logo(im, 'horizontal-blanco', W - M, TOP, ancho=round(.34 * W), anclaje='rt')
     B.pill(im, (M, 744), 'LA FUNDADORA', hel('bold', 26), relleno='lila', color='azul', padx=30, pady=14, espaciado=3)
