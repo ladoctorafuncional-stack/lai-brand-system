@@ -443,8 +443,67 @@ def tritono(img, sombra='indigo_hondo', medio='azul', luz='crema'):
     return ImageOps.colorize(g, rgb(sombra), rgb(luz), mid=rgb(medio))
 
 def mono_azul(img):
-    """Acabado de retrato institucional LAI (paginas de fundadora, escarapelas)."""
+    """⛔ YA NO ES EL DEFECTO para fotos de personas (28-dic-2026): usar tinte_academia(). Queda solo para retratos ceremoniales de fundadora/escarapelas si se pide expresamente."""
     return duotono(img, sombra='#141428', luz='#FFFFFF', contraste=1.18)
+
+# ── TINTE ACADEMIA (28-dic-2026) — regla por defecto para fotos de personas; reemplaza a mono_azul ──────────────
+# Color natural completo (ni monocromo ni duotono). Referencia medida en 16 fotos aprobadas:
+#   altas luces neutras en Lab (a −0,4 · b +0,3; las crudas traen b 17) · luminancia p2 ≈ 6 (2–12) · p50 ≈ 84 (48–144)
+#   p98 ≈ 244 (236–252) sin quemar · croma Lab p90 ≈ 31 (29–45) · piel natural (ni naranja ni gris), azul/dorado/lila vivos.
+# Solo toca COLOR y TONO de forma global: nunca geometría, caras, cuerpos ni textos de la foto.
+TINTE_REF = {'a': (-3.0, 3.0), 'b': (-3.0, 3.0), 'p2': (2, 12), 'p50': (48, 144), 'p98': (236, 252), 'c90': (29, 45)}
+
+def _a_lab(A):
+    import numpy as np
+    c = A / 255.0; c = np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
+    X = (c @ np.array([.4124564, .3575761, .1804375])) / .95047; Y = c @ np.array([.2126729, .7151522, .0721750]); Z = (c @ np.array([.0193339, .1191920, .9503041])) / 1.08883
+    f = lambda t: np.where(t > .008856, np.cbrt(t), 7.787 * t + 16 / 116)
+    fx, fy, fz = f(X), f(Y), f(Z); return 116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)
+
+def _luma(A): return .2126 * A[..., 0] + .7152 * A[..., 1] + .0722 * A[..., 2]
+
+def medir_tinte(img):
+    """Medición de control del tinte academia: luminancia p2/p50/p98 (0–255), croma Lab p90 y a/b de las altas luces (top 2 % de luminancia)."""
+    import numpy as np
+    A = np.asarray(img.convert('RGB').resize((min(img.width, 600), round(img.height * min(img.width, 600) / img.width)))).astype(float)
+    Y = _luma(A); L, a, b = _a_lab(A); hi = Y >= np.percentile(Y, 98)
+    return {'a': float(np.median(a[hi])), 'b': float(np.median(b[hi])), 'p2': float(np.percentile(Y, 2)), 'p50': float(np.percentile(Y, 50)),
+            'p98': float(np.percentile(Y, 98)), 'c90': float(np.percentile(np.hypot(a, b), 90))}
+
+def auditar_tinte(img, ref=None):
+    """F14 (control del tinte academia): devuelve la lista de medidas fuera de rango; vacía = foto dentro de la regla."""
+    m = medir_tinte(img); ref = ref or TINTE_REF; f = []
+    for k, (lo, hi) in ref.items():
+        if not lo <= m[k] <= hi: f.append(f"F14 tinte: {k} = {m[k]:.1f} fuera de {lo}–{hi}")
+    return f
+
+def tinte_academia(img, fuerza=1.0):
+    """Tinte academia LAI (defecto para fotos de personas). Orden: balance de blancos con una zona blanca de la foto → negros → medios/altas luces → saturación (al final, suave).
+    fuerza 0–1 mezcla con la foto original. No toca geometría: solo color y tono globales (caras, cuerpos y textos intactos)."""
+    import numpy as np
+    src = img.convert('RGB'); A = np.asarray(src).astype(float)
+    # 1 · balance de blancos: solo si la foto tiene una zona blanca/neutra (≥ 0,2 % de los píxeles en el 6 % más luminoso con croma bajo); si no, se omite (no se grisea la piel)
+    Y = _luma(A); L, a, b = _a_lab(A); cand = (Y >= np.percentile(Y, 98)) & (np.hypot(a, b) < 22)      # las mismas altas luces que mide el auditor
+    if cand.mean() >= .005:
+        w = A[cand].mean(0); g = np.clip(w.max() / np.maximum(w, 1), .75, 1.35); A = np.clip(A * g, 0, 255)
+    # 2 · negros / medios / altas luces: curva sobre la luminancia (se escala el RGB: el matiz no cambia)
+    Y = _luma(A); p2, p50, p98 = np.percentile(Y, [2, 50, 98])
+    t50 = p50 + (84 - p50) * .5 if p50 < 84 else min(p50, 144.0)         # medios levantados: las fotos oscuras suben hacia 84; las claras se respetan (tope 144)
+    xs = [0, p2, p50, p98, 255]; ys = [0, 6, t50, 244, 255]
+    xs, ys = np.array(xs, float), np.array(ys, float)
+    for i in range(1, len(xs)):                                              # monótona y estrictamente creciente
+        xs[i] = max(xs[i], xs[i-1] + 1); ys[i] = max(ys[i], ys[i-1] + 1)
+    k = np.interp(Y, xs, ys) / np.maximum(Y, 1); A2 = np.clip(A * k[..., None], 0, 255)
+    # 3 · saturación al final, suave: croma Lab p90 → 31 (rango 29–45), sin tocar las altas luces ni los negros
+    for _ in range(3):                                                      # el croma Lab no es lineal en RGB: se afina en pocas pasadas
+        L, a, b = _a_lab(A2); c = np.hypot(a, b); c90 = np.percentile(c, 90)
+        s_ = 31 / c90 if 1 <= c90 < 29.5 else (45 / c90 if c90 > 44 else 1.0)
+        if abs(s_ - 1) < .02: break
+        wgt = np.clip((c - 8) / 12, 0, 1) * np.clip((L - 8) / 14, 0, 1)         # neutros (blancos, grises, negros) intactos
+        m = 1 + (min(s_, 1.6) - 1) * wgt; Yc = _luma(A2)[..., None]
+        A2 = np.clip(Yc + (A2 - Yc) * m[..., None], 0, 255)
+    out = Image.fromarray(A2.astype('uint8'))
+    return out if fuerza >= 1 else Image.blend(src, out, max(0, fuerza))
 
 def esquinas(img, radio):
     m = Image.new('L', img.size, 0)

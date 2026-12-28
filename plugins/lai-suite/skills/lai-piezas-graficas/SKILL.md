@@ -65,9 +65,9 @@ Detalles que hacen que se vea de la marca: la pastilla de sección va en periwin
 - **Jerarquía:** un solo titular por pieza. Si hay dos ideas, son dos piezas.
 - **Contraste:** sobre `fondo_profundo`, el texto es blanco o teal; el periwinkle solo para antetítulos y etiquetas. Nunca cuerpo largo en teal.
 - **Aire:** zona segura = 10 % del lado más corto en los 4 lados (`brand.margen(im)`, regla del 10-oct-2026). En las stories, además, ningún texto clave en los 200 px superiores ni en los 250 inferiores por la interfaz de Instagram.
+- **Fotos de personas:** `tinte_academia()` (color natural, blancos neutros, negros p2≈6, p50≈84, p98≈244, croma p90≈31; solo color, nunca caras/cuerpos/textos). `mono_azul` ya no es el defecto. Control: `auditar_tinte()` (F14).
 - **Logo:** siempre presente, versión blanca sobre oscuro, navy sobre claro.
 - **Sin emojis** en piezas institucionales.
-- **Fotos de personas** siempre en `mono_azul()`.
 - **Copy:** si hay que escribirlo, pásalo por `lai-marketing`. Este skill diagrama, no redacta.
 - **Doble marca:** en escarapelas y piezas donde conviven LAI y LCI, van separados por un filete vertical, LAI a la izquierda, mismo alto óptico.
 
