@@ -797,6 +797,18 @@ def auditar(im, social=True, pie_y=None):
         if cu and len(tx) >= 4 and len(fss) < 3: f.append(f"F8 jerarquía plana: solo {len(fss)} tamaños {fss}")
         if cu and max(fss) < 2.4 * max(cu): f.append(f"F8 jerarquía: titular {max(fss)}px < 2.4 × cuerpo ({max(cu):.0f}px)")
         if sum(1 for r in tx if r['tam'] / k <= 20.5) > len(tx) / 2: f.append("F8 jerarquía: más de la mitad de los textos en el tamaño mínimo")
+    # F10 — correcciones 23-28 dic (la Dra.): (a) aire entre renglones del título ≤ 0,30 × el cuerpo menor (+8 px); (b) logo→texto ≥ alto del logo.
+    if social:
+        reg = _REG.get(id(im), []); tit = sorted([r for r in reg if r['tipo'] != 'logo' and r['tam'] / k >= 60], key=lambda r: r['caja'][1])
+        for a_, b_ in zip(tit, tit[1:]):
+            g = b_['caja'][1] - a_['caja'][3]; lim = .30 * min(a_['tam'], b_['tam']) + .28 * max(a_['tam'], b_['tam'])   # las cajas incluyen el margen de la fuente
+            if min(a_['caja'][2], b_['caja'][2]) - max(a_['caja'][0], b_['caja'][0]) > 4 and -2 < g < 1.2 * max(a_['tam'], b_['tam']) and g > lim:
+                f.append(f"F10 renglones del título separados de más: «{a_['txt'][:16]}» / «{b_['txt'][:16]}» aire {g/k:.0f}px > {lim/k:.0f}px")
+        for lg in [r for r in reg if r['tipo'] == 'logo']:
+            bajo = [r for r in reg if r['tipo'] != 'logo' and r['caja'][1] >= lg['caja'][3] - 2]
+            if bajo:
+                t0 = min(bajo, key=lambda r: r['caja'][1]); g = t0['caja'][1] - lg['caja'][3]; hl = lg['caja'][3] - lg['caja'][1]
+                if g < hl: f.append(f"F10 logo muy cerca del texto «{t0['txt'][:18]}»: {g/k:.0f}px < alto del logo ({hl/k:.0f}px)")
     return f
 
 def guardar(im, ruta, dpi=300, auditoria=True):

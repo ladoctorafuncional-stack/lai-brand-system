@@ -8,3 +8,35 @@ Se leen antes de diseñar, junto con `REGLAS-10-OCT-2026.md` y el bloque «Antes
 4. **Titulares con los renglones juntos y parejos** (aire de tinta igual entre renglones; la pregunta y su gancho forman un solo bloque), sin separarlos de más.
 5. **Academia (LAI): menos fondos en degradado.** Foto a sangre con el texto encima; el degradado queda como excepción.
 6. Cada corrección nueva de la Dra. se agrega aquí el mismo día.
+
+---
+
+# Correcciones de la Dra. Carolina · 23 al 28 dic 2026 (regla dura; si choca con una vieja, vale esta)
+
+## Todas las marcas
+- **Renglones de un título juntos:** aire de tinta = 0,30 × el cuerpo menor del bloque (REGLAS-10-OCT, punto 3). `titulo2()` ya no puede sumar 30–50 px fijos. **Lo comprueba el auditor (F10).**
+- **Del logo al título, como mínimo la altura del logo (o del escudo).** **Lo comprueba el auditor (F10).**
+- El texto va cerca de su título y lejos del logo.
+- Ninguna palabra suelta ni descentrada en su cápsula o franja: mismo aire arriba y abajo.
+- La negación va dentro del énfasis: «no es tu plan», no «no» aparte.
+- La palabra con la idea es la más grande; el conector, legible.
+- Variar títulos, soportes y fondos. No repetir fotos.
+- Fotos a sangre y con color real; no todas oscuras.
+- El logo va directo sobre la foto, sin caja ni halo.
+
+## Carolina Rodríguez MD
+- Sin beige: azules, blanco o resaltado.
+- Si van credenciales, van las tres (Kharrazian, AFMC, CFMC), y solo donde vienen al caso.
+- El difuminado blanco sube hasta que el texto resalte.
+
+## Clínica (LCI)
+- Beige solo como acento. Listas con punto y línea de Paola.
+
+## Academia (LAI)
+- No todo resaltado ni subrayado: alternar. **Reemplaza la regla 5b «Resaltados más frecuentes».**
+- Cápsulas ovaladas. Alternar degradados con fotografía.
+- El producto va dentro de una foto, no recortado encima.
+
+## Historias
+- Logo en una esquina superior, desde y=250, nunca sobre el texto.
+- Foto completa con texto encima: ni mitad y mitad, ni portadas inclinadas «como revista».
