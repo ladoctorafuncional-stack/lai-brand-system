@@ -7,6 +7,9 @@ description: "Motor de diseño gráfico del Longevity Academic Institute (LAI) �
 
 Carga `lai-design-system` y trabaja sobre `brand.py`. Nada se diseña "a ojo": la paleta, las fuentes y los componentes salen del motor.
 
+## ⭐⭐ CORRECCIONES DE LA DRA. 28-dic-2026 (manda sobre lo anterior si choca)
+Leer `references/CORRECCIONES-28-DIC-2026.md`: logo de historia en esquina superior (nunca en el centro ni sobre el texto), foto a sangre sin panel a media pieza, sin portadas inclinadas «como revista», renglones de titular juntos y parejos, menos degradados en academia. Esto reemplaza el «panel de vidrio a media pieza» del punto 5 de abajo cuando se trata de historias.
+
 ## ⭐⭐ REGLAS DE LECTURA, MÁRGENES, CONTRASTE Y RITMO DEL FEED (10-oct-2026). Regla dura de la Dra.
 Hay que leer `references/correcciones-2026-10-10/REGLAS-10-OCT-2026.md` y sus capturas anotadas antes de diseñar. Para LAI:
 1. **Zona segura = 10 % del lado más corto, en los 4 lados** (`brand.margen(im)`; guías en `references/correcciones-2026-10-10/margenes/`): story, carrusel y post de 1080 → 108 px; banner 1200×630 → 63; portada 851×315 → 32. Esto **reemplaza** el «8 % del ancho». Solo el pie (@longevityacademicinstitute, la web, la cápsula) puede ir en la banda inferior, centrado y dentro de los márgenes laterales. Las piezas «Presentación» (01), «Bienvenido» (04) y la de la foto (14) fallaron por textos pegados al borde.
