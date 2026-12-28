@@ -1,0 +1,168 @@
+# -*- coding: utf-8 -*-
+"""LAI · Anuncio de la Práctica Clínica Intensiva (27-28 feb 2027, Medellín). Carrusel 1080×1440 (5 láminas) + 4 historias 1080×1920.
+Textos exactos del encargo (no se reescribe nada). NO publicar ni programar. Un solo resaltado: lámina 1 del carrusel.
+Foto a sangre con el tratamiento de marca (tinte_academia, solo color), texto directo sobre un velo índigo bajo el bloque, sin recuadros.
+Espaciado (CORRECCIONES §16): renglones del título 17 px de tinta · último renglón → párrafo 36 · entre renglones de párrafo ≈14 · línea → barra 17.
+Uso:  FEB_SRC=<carpeta con c1_raw.jpg … h4_raw.jpg> python3 build_practica_feb.py c1   (una pieza por proceso: el registro del auditor es por proceso)."""
+import sys, os
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE + '/../compendio-con-fichas')
+from build_compendio import B, L, texto, ancho_texto, lat, hel, Image
+SRC = os.environ.get('FEB_SRC', '/tmp/claude-0/s/972431650956/scratchpad/feb')
+OUT = os.environ.get('FEB_OUT', HERE + '/out'); os.makedirs(OUT, exist_ok=True)
+M = 108; CW = 864
+REF = '[1] Wheeler DW, et al. J R Soc Med. 2004;97(8):380-3. doi:10.1177/014107680409700805'
+
+def cubrir(path, size, centro=(.5, .5), escala=None):
+    img = Image.open(path).convert('RGB'); w, h = size; r = escala or max(w / img.width, h / img.height)
+    n = img.resize((round(img.width * r), round(img.height * r)), Image.LANCZOS)
+    cx = max(0, min(n.width - w, round(centro[0] * n.width - w / 2))); cy = max(0, min(n.height - h, round(centro[1] * n.height - h / 2)))
+    return n.crop((cx, cy, cx + w, cy + h))
+
+def fit(txt, peso, maxw, smax, smin=40):
+    s = smax
+    while s > smin and ancho_texto(txt, lat(peso, s)) > maxw: s -= 2
+    return s
+
+def wrap_runs(runs, fnt_for, maxw):
+    """runs=[(texto, peso, color)] → líneas [[(palabra, peso, color)…]] con ajuste por palabra"""
+    words = [(w, p, c) for t, p, c in runs for w in t.split(' ') if w]; lines = [[]]; x = 0
+    for w, p, c in words:
+        f = fnt_for(p); ww = ancho_texto(w, f); sp = ancho_texto(' ', f)
+        if lines[-1] and x + sp + ww > maxw: lines.append([]); x = 0
+        x += (sp if lines[-1] else 0) + ww; lines[-1].append((w, p, c))
+    return lines
+
+def parrafo_runs(runs, fnt_for, maxw, min_w=480):
+    """busca el ancho que evita palabra sola o «[n]» en el último renglón"""
+    best = None
+    for a in range(int(maxw), min_w, -8):
+        ls = wrap_runs(runs, fnt_for, a)
+        last = ' '.join(w for w, _, _ in ls[-1])
+        if len(ls) == 1 or (len(ls[-1]) >= 2 and not last.startswith('[') and len(last) >= 14): best = (ls, a); break
+    return best or (wrap_runs(runs, fnt_for, maxw), maxw)
+
+class Bloque:
+    """Compone el texto de una pieza como una lista de renglones con su y; mide, ancla el bloque por abajo y dibuja."""
+    def __init__(s): s.items = []
+    def titulo(s, txt, tam, color, gancho=False, barra=None, gap=17, antes=None):
+        s.items.append(dict(k='t', txt=txt, tam=tam, color=color, barra=barra, gap=gap, antes=antes)); return s
+    def par(s, runs, tam, color='blanco', maxw=CW, antes=36, lead=1.33, peso='regular'):
+        if isinstance(runs, str): runs = [(runs, peso, color)]
+        s.items.append(dict(k='p', runs=runs, tam=tam, maxw=maxw, antes=antes, lead=lead)); return s
+    def layout(s):
+        """posiciona por TINTA real de cada renglón (getbbox del texto), no por métricas de la fuente"""
+        prev_bot = None; prev = None
+        for it in s.items:
+            if it['k'] == 't':
+                f = lat('bold', it['tam']); bb = f.getbbox(it['txt'], anchor='ls'); top, bot = bb[1], max(bb[3], 0); aire = 17 if it['barra'] else 0
+                if prev is None: base = -top + aire
+                else:
+                    pb = prev['bot_x']                       # borde inferior (tinta o barra) del elemento anterior
+                    if prev['k'] == 't': gap = it['gap'] if not (prev['aire'] and aire) else 12
+                    else: gap = it['antes']
+                    base = pb + gap + aire - top
+                it.update(base=base, aire=aire, bot_x=base + bot + aire); prev = it
+            else:
+                fnt = lambda p, t=it['tam']: hel('bold' if p == 'bold' else 'regular', t)
+                ls, a = parrafo_runs(it['runs'], fnt, it['maxw']); lead = round(it['tam'] * it['lead']); f = hel('regular', it['tam'])
+                first = ' '.join(w for w, _, _ in ls[0]); bbf = f.getbbox(first, anchor='ls'); last = ' '.join(w for w, _, _ in ls[-1]); bbl = f.getbbox(last, anchor='ls')
+                b0 = (prev['bot_x'] + it['antes'] - bbf[1]) if prev is not None else -bbf[1]
+                bases = [b0 + i * lead for i in range(len(ls))]
+                it.update(lines=ls, bases=bases, aire=0, maxw_ok=a, bot_x=bases[-1] + max(bbl[3], 0)); prev = it
+        s.h = round(prev['bot_x']); return s.h
+    def dibujar(s, im, x, y0):
+        for it in s.items:
+            if it['k'] == 't':
+                f = lat('bold', it['tam']); base = y0 + it['base']; col = it['color']
+                if it['barra']: L.barra(im, x, base, it['txt'], f, it['barra'], padx=18, aire=17, radio=10); col = 'navy'
+                texto(im, (x, base), it['txt'], f, col, anclaje='ls')
+            else:
+                for ln, b in zip(it['lines'], it['bases']):
+                    cx = x
+                    for w, p, c in ln:
+                        f = hel('bold' if p == 'bold' else 'regular', it['tam']); texto(im, (cx, y0 + b), w, f, c, anclaje='ls'); cx += ancho_texto(w + ' ', f)
+        return im
+
+def veil(im, y0, y1, a=220, col='indigo_hondo'):
+    W, H = im.size; B.velo(im, (0, max(0, y0), W, y1), col, desde=0, hasta=a)
+    if y1 < H: B.velo(im, (0, y1, W, H), col, desde=a, hasta=a)
+
+def pieza(tipo, foto, centro, bloque, y_fin, logo_y, veil_a=190, top_a=200, escala=None, claro=False):
+    W, H = (1080, 1440) if tipo == 'c' else (1080, 1920)
+    im = B.lienzo('c1440' if tipo == 'c' else 'story', 'indigo_hondo')
+    ph = cubrir(foto, (W, H), centro, escala); ph = B.tinte_academia(ph); im.paste(ph, (0, 0))
+    h = bloque.layout(); y0 = y_fin - h
+    veil(im, y0 - 300, y0 + 40, veil_a); B.velo(im, (0, 0, W, logo_y + 150), 'indigo_hondo', desde=top_a, hasta=top_a); B.velo(im, (0, logo_y + 150, W, logo_y + 460), 'indigo_hondo', desde=top_a, hasta=0)
+    L.aire_grano(im, 2); L.logo_tl(im, 'horizontal-blanco', logo_y); bloque.dibujar(im, M, y0)
+    return im, y0, h
+
+def titulo_par(lead, hook, smax_h, smax_l, leadlines=None):
+    """tamaños: el gancho es lo más grande; el renglón de apoyo ≈ 0.78 × gancho, ambos ajustados a 864 px sin partirse"""
+    sh = min(fit(hook, 'bold', CW, smax_h) if isinstance(hook, str) else fit(max(hook, key=len), 'bold', CW, smax_h), smax_h)
+    ls = min(min(fit(l, 'bold', CW, smax_l) for l in (leadlines or [lead])), round(sh * .8)); return sh, ls
+
+# ───────── CARRUSEL 1080×1440 (logo desde y=180; texto dentro de 180–1260) ─────────
+def carrusel(n):
+    FY = 1260; LY = 180; CY = 'cian'
+    if n == 1:
+        b = Bloque(); ls = fit('un volumen de atropina.', 'bold', CW, 72); hs = fit('1 de cada 3', 'bold', CW - 36, 150)
+        b.titulo('2.974 médicos calcularon', ls, 'blanco'); b.titulo('un volumen de atropina.', ls, 'blanco')
+        b.titulo('1 de cada 3', hs, 'navy', barra='cian', antes=44, gap=17); b.titulo('no acertó.', hs, 'navy', barra='cian', antes=44, gap=12)
+        b.par([('Encuesta en línea, Reino Unido [1].', 'bold', 'menta')], 38, antes=36)
+        b.par(REF, 27, 'blanco', antes=22, lead=1.28)
+        return pieza('c', SRC + '/c1_raw.jpg', (.5, .55), b, FY, LY, veil_a=195)
+    if n == 2:
+        b = Bloque(); hs = fit('haberlo hecho.', 'bold', CW, 130); ls = min(fit('Saberlo no es', 'bold', CW, 100), round(hs * .8))
+        b.titulo('Saberlo no es', ls, 'blanco'); b.titulo('haberlo hecho.', hs, CY)
+        b.par('La fórmula se estudia. El cálculo, frente al paciente, se entrena.', 40, 'blanco')
+        return pieza('c', SRC + '/c2_raw.jpg', (.52, .5), b, FY, LY, veil_a=190)
+    if n == 3:
+        b = Bloque(); hs = fit('hacerlo tú.', 'bold', CW, 170); ls = min(fit('Dos días para', 'bold', CW, 100), round(hs * .8))
+        b.titulo('Dos días para', ls, 'blanco'); b.titulo('hacerlo tú.', hs, CY)
+        b.par([('Práctica Clínica Intensiva.', 'bold', 'menta'), ('27 y 28 de febrero de 2027, Medellín.', 'regular', 'blanco')], 40)
+        b.par('16 horas. Máximo 12 médicos. El 70 % del tiempo trabajas tú.', 40, 'blanco', antes=30)
+        return pieza('c', SRC + '/c3_raw.jpg', (.5, .5), b, FY, LY, veil_a=192)
+    if n == 4:
+        b = Bloque(); hs = fit('el programa?', 'bold', CW, 150); ls = min(fit('¿Ya hiciste', 'bold', CW, 100), round(hs * .8))
+        b.titulo('¿Ya hiciste', ls, 'blanco'); b.titulo('el programa?', hs, CY)
+        b.par([('Todavía no:', 'bold', 'menta'), ('curso virtual con práctica, $3.060.000 hasta el 7 de enero. Desde el 8, $4.500.000.', 'regular', 'blanco')], 38)
+        b.par([('Sí, con nosotros:', 'bold', 'menta'), ('solo la práctica, US$ 650.', 'regular', 'blanco')], 38, antes=28)
+        b.par('Solo para médicos titulados. No incluye tiquetes ni alojamiento.', 30, 'blanco', antes=32)
+        return pieza('c', SRC + '/c4_raw.jpg', (.5, .55), b, FY, LY, veil_a=195)
+    if n == 5:
+        b = Bloque(); hs = fit('ya lo habrás hecho.', 'bold', CW, 130); ls = min(fit('El lunes 1 de marzo', 'bold', CW, 100), round(hs * .8))
+        b.titulo('El lunes 1 de marzo', ls, 'blanco'); b.titulo('ya lo habrás hecho.', hs, CY)
+        b.par('Inscripciones hasta el 1 de febrero o hasta llenar los cupos. Enlace en el perfil.', 40, 'blanco')
+        return pieza('c', SRC + '/c5_raw.jpg', (.5, .5), b, FY, LY, veil_a=190)
+
+# ───────── HISTORIAS 1080×1920 (logo desde y=250; bloque anclado a y=1500; franja 1530–1670 libre para el sticker) ─────────
+def historia(n):
+    FY = 1500; LY = 250; CY = 'cian'
+    if n == 1:
+        b = Bloque(); hs = fit('¿calculas sin dudar?', 'bold', CW, 150); ls = min(fit('Con el vial en la mano,', 'bold', CW, 110), round(hs * .8))
+        b.titulo('Con el vial en la mano,', ls, 'blanco'); b.titulo('¿calculas sin dudar?', hs, CY)
+        b.par('De 2.974 médicos, uno de cada tres no acertó un volumen de atropina [1].', 38, 'blanco', lead=1.3)
+        b.par(REF, 27, 'blanco', antes=30, lead=1.28)
+        return pieza('h', SRC + '/h1_raw.jpg', (.5, .55), b, FY, LY, veil_a=195)
+    if n == 2:
+        b = Bloque(); hs = fit('La mano se entrena.', 'bold', CW, 150); ls = min(fit('La teoría se lee.', 'bold', CW, 110), round(hs * .8))
+        b.titulo('La teoría se lee.', ls, 'blanco'); b.titulo('La mano se entrena.', hs, CY)
+        b.par([('Práctica Clínica Intensiva.', 'bold', 'menta'), ('27 y 28 de febrero, Medellín.', 'regular', 'blanco')], 44)
+        return pieza('h', SRC + '/h2_raw.jpg', (.5, .55), b, FY, LY, veil_a=190)
+    if n == 3:
+        b = Bloque(); hs = fit('Máximo 12 médicos.', 'bold', CW, 150); ls = min(fit('16 horas.', 'bold', CW, 110), round(hs * .8))
+        b.titulo('16 horas.', ls, 'blanco'); b.titulo('Máximo 12 médicos.', hs, CY)
+        b.par('El 70 % del tiempo trabajas tú.', 44, 'blanco')
+        return pieza('h', SRC + '/h3_raw.jpg', (.5, .6), b, FY, LY, veil_a=190)
+    if n == 4:
+        b = Bloque(); hs = fit('$3.060.000.', 'bold', CW, 170); ls = min(fit('Hasta mañana,', 'bold', CW, 110), round(hs * .8))
+        b.titulo('Hasta mañana,', ls, 'blanco'); b.titulo('$3.060.000.', hs, CY)
+        b.par('Curso virtual con práctica en Medellín. Desde el 8 de enero, $4.500.000. ¿Ya hiciste el programa? Solo la práctica: US$ 650.', 38, 'blanco', lead=1.3)
+        return pieza('h', SRC + '/h4_raw.jpg', (.5, .6), b, FY, LY, veil_a=195)
+
+if __name__ == '__main__':
+    for a in sys.argv[1:]:
+        im, y0, h = (carrusel(int(a[1:])) if a[0] == 'c' else historia(int(a[1:])))
+        f = B.auditar(im); nom = ('carrusel-%s' % a[1:]) if a[0] == 'c' else ('historia-%s' % a[1:])
+        print(nom, 'bloque y=%d–%d' % (y0, y0 + h), 'AUDITOR:', 'OK' if not f else f)
+        B.guardar(im, f'{OUT}/{nom}.png', auditoria=False)
