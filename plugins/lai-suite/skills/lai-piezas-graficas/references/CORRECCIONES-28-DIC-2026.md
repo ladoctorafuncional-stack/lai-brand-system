@@ -67,3 +67,9 @@ Se leen antes de diseñar, junto con `REGLAS-10-OCT-2026.md` y el bloque «Antes
 - Una foto que ya trae letreros legibles que dicen otra cosa que el texto (p. ej. «Insulin 1921»), o dos personas sonriendo en un tema grave, se cambia por otra sobria (trazo de ECG, manos revisando un papel, objeto).
 - Remates: ninguna palabra sola ni «[n]» en el último renglón de un pie o aclaratorio. Contacto/pie en navy sobre zona clara y limpia cuando la foto es blanca.
 - Auditor: F11 (caras bajo logo o texto) en `brand.py` (LAI) y `auditar_pieza.py` (LCI), con `caras.py`; requiere `opencv-python-headless<5` (p. ej. 4.10.0.84); con OpenCV 5.x se omite el chequeo.
+
+## 15. Antes de voltear una foto (28-dic, Encargo 4 retoques finales)
+- Revisar que la foto no tenga letras, logos, nombres ni pantallas. Si los tiene, NO se voltea (se reencuadra o se cambia). Caso: la foto de la sala con la pantalla «…GUEZ, MD» quedó con el nombre al revés.
+- El logo se revisa COMPLETO, de la primera a la última letra (incluida «ACADEMIC INSTITUTE» / «LONGEVITY MEDICINE»): debe caer entero sobre una zona oscura y pareja (o usar el logo navy si el fondo es claro); no sobre bata blanca, ventana clara ni cara.
+- Sin mancha, recuadro ni halo detrás del logo: se reencuadra la foto o se oscurece el degradado de la zona, nunca un parche.
+- Si una foto debe correrse y queda una franja vacía, se prolonga reflejando su borde y se cubre con el degradado de la columna de texto, sin que se note el espejo.

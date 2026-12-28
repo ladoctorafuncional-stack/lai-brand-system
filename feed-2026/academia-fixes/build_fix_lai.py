@@ -87,7 +87,7 @@ def a1():
     im = pic2('/home/user/lai-brand-system/feed-2026/compendio-con-fichas/assets/medico-pensando.jpg', (.6, .5), viv=.7); vd(im, 760, 1010, 205); base(im, True)
     tit(im, M, 960, [[('Mejoró el examen.', 84, 'n', {})], [('¿Y el paciente?', 124, 'g', {'texto': 'cian'})]], 'blanco'); return im
 def a2():
-    im = pic2(src(29), (.5, .5), viv=.85, flip=True); vd(im, 700, 960, 205); base(im, True)
+    _i29 = Image.open(src(29)); im = pic2(src(29), (1.0, .5), viv=.85, flip=True, escala=max(W/_i29.width, H/_i29.height)*1.4); vd(im, 700, 960, 205); base(im, True)
     y = tit(im, M, 880, [[('La idea', 84, 'n', {})], [('sonaba bien.', 140, 'g', {'texto': 'cian'})]], 'blanco')
     par(im, y + 22, 'Después de un infarto, suprimir las extrasístoles debía evitar muertes súbitas. Encainida y flecainida las suprimían.', 'blanco', 38, 850); return im
 def a3():
@@ -98,7 +98,7 @@ def a3():
     y = par(im, y0 + 50, 'Muertes con el fármaco y con placebo, entre 1.498 pacientes seguidos 10 meses en promedio [1].', 'blanco', 36, 880)
     ref(im, y + 24, 'Echt DS, et al. N Engl J Med. 1991;324(12):781-8. doi:10.1056/NEJM199103213241201'.join(['[1] ', '']), 'blanco', 430); return im
 def a4():
-    im = pic2(src(74), (.5, .5), viv=.8, flip=True); vd(im, 800, 1040, 205); base(im, True)
+    im = pic2(src(74), (.5, .5), viv=.8, flip=True); vu(im, 440, 200); vd(im, 800, 1040, 205); base(im, True)
     y = tit(im, M, 960, [[('Un desenlace subrogado', 60, 'n', {})], [('no es el desenlace.', 96, 'g', {'barra': 'cian', 'texto': 'indigo_hondo'})]], 'blanco')
     par(im, y + 26, 'Antes de formular, pregunta qué midió el estudio: un marcador o lo que le importa a tu paciente.', 'blanco', 36, 880); return im
 def b1():
@@ -107,7 +107,7 @@ def b1():
     par(im, y + 24, 'Práctica Clínica Intensiva.', 'menta', 42); return im
 def b2():
     g = Image.open(SC + 'grupo.jpg'); r = max(W / g.width, H / g.height) * 1.55          # encuadre cerrado en las personas: la pantalla queda fuera
-    im = pic2(SC + 'grupo.jpg', (.7, .74), viv=.8, escala=r, flip=True); vu(im, 420, 120); vd(im, 780, 1030, 205); base(im, True)
+    im = pic2(SC + 'grupo.jpg', (.35, .80), viv=.8, escala=r); vu(im, 520, 215); vd(im, 780, 1030, 205); base(im, True)
     y = tit(im, M, 940, [[('Dos días.', 72, 'n', {})], [('Doce médicos.', 122, 'g', {'barra': 'cian', 'texto': 'indigo_hondo'})]], 'blanco')
     par(im, y + 26, '16 horas presenciales para quienes ya hicieron el programa.', 'blanco', 38, 880); return im
 def b3():
