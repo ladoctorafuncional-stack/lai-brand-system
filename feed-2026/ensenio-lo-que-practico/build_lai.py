@@ -88,25 +88,26 @@ def aire_grano(im, f=4): B.grano(im, f); return im
 
 
 # ───────────────────────── 1 · PORTADA (foto de ella: pendiente) ─────────────────────────
-def lamina1(foto=None):
+def lamina1(foto='/home/user/lci-brand-system/feed-2026/perfil-CR/fotos/dra-caminando-pasillo-bata.jpg'):
+    """Portada con la foto de la doctora a sangre, a color (pelo rojizo visible, sin retoque): el azul LAI va en velos, sombras y fondo."""
+    import numpy as np
     im = B.lienzo('c1440', 'indigo_hondo')
-    if foto:
-        # foto a sangre, mono azul; ella en el tercio derecho, texto abajo sobre velo
-        im.paste(foto_cubrir(foto, (W, H), centro=(0.5, 0.42)), (0, 0))
-        B.velo(im, (0, 0, W, 460), 'indigo_hondo', desde=235, hasta=0)
-        B.velo(im, (0, 760, W, H), 'indigo_hondo', desde=0, hasta=245)
-    else:
-        im.paste(B.degradado((W, H), 'luz_lateral'), (0, 0))
-        B.patron_lai(im, 'blanco', 14, semilla=3)
-    aire_grano(im)
-    logo_tl(im)
-    y = 830
-    y = titulo(im, M, y, [[('Enseño lo que', 'n')], [('practico.', 'g', {'texto': 'teal'})]], 128, 'blanco', lh=1.04)
-    # crédito
-    B.regla(im, M, y + 34, M + 120, 'periwinkle', 4)
-    f = lat('bold', 38)
-    texto(im, (M, y + 64), 'Dra. Carolina Rodríguez Morales,', f, 'blanco')
-    texto(im, (M, y + 64 + 52), 'fundadora.', lat('light', 38), 'lila')
+    ph = Image.open(foto).convert('RGB'); r = W / ph.width
+    ph = ph.resize((W, round(ph.height * r)), Image.LANCZOS); ph = ph.crop((0, 0, W, H))
+    a = np.asarray(ph).astype(float) / 255
+    tint = np.array([0.80, 0.82, 1.0]); a = a * (1 - .45) + a * tint * .45            # sombras y paredes hacia el azul; el rostro y el pelo no se pintan
+    ph = Image.fromarray((np.clip(a, 0, 1) * 255).astype('uint8'))
+    im.paste(ph, (0, 0))
+    B.velo(im, (0, 0, W, 300), 'indigo_hondo', desde=200, hasta=0)
+    B.velo(im, (0, 600, W, H), 'indigo_hondo', desde=95, hasta=255)
+    B.velo(im, (0, 0, 220, H), 'indigo_hondo', desde=120, hasta=0, vertical=False)
+    aire_grano(im, 3)
+    B.poner_logo(im, 'horizontal-blanco', W - M, TOP, ancho=round(.34 * W), anclaje='rt')
+    B.pill(im, (M, 744), 'LA FUNDADORA', hel('bold', 26), relleno='lila', color='azul', padx=30, pady=14, espaciado=3)
+    y = titulo(im, M, 830, [[('Enseño lo que', 'n')], [('practico.', 'g', {'texto': 'cian'})]], 112, 'blanco', lh=1.04)
+    B.regla(im, M, y + 26, M + 120, 'periwinkle', 4)
+    texto(im, (M, y + 50), 'Dra. Carolina Rodríguez Morales.', lat('bold', 38), 'blanco')
+    texto(im, (M, y + 50 + 50), 'Fundadora de Longevity Academic Institute.', lat('light', 34), 'lila')
     return im
 
 
