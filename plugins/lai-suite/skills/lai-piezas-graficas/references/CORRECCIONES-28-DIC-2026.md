@@ -10,6 +10,9 @@ Se leen antes de diseñar, junto con `REGLAS-10-OCT-2026.md` y el bloque «Antes
 6. Cada corrección nueva de la Dra. se agrega aquí el mismo día.
 8. **Uso del espacio (28-dic, historias):** «¿Por qué estás utilizando los espacios tan mal usados?… todo ese texto arriba y el resto de la historia abajo. ¿Y dónde están las imágenes?». Texto y foto llenan la pieza con equilibrio: el bloque va donde la foto deja aire (arriba, al centro o abajo), nunca todo el texto arriba y el resto vacío, y nunca una historia con fondo blanco o solo degradado: la foto a sangre es obligatoria (en LAI, con el tratamiento índigo). Si falta la foto, se avisa y no se entrega.
 
+9. **No regalar el know-how (27-dic):** no enumerar en piezas públicas las pruebas ni el método de la clínica; causar curiosidad sin regalar el know-how.
+10. **Legibilidad en el celular (21 y 27-dic):** ningún texto tan pequeño que no se lea en el celular, bibliografía y @ incluidos; conectores grandes, con «¿Dónde están» de perfil-07-ene como referencia de tamaño.
+
 ---
 
 # Correcciones de la Dra. Carolina · 23 al 28 dic 2026 (regla dura; si choca con una vieja, vale esta)
