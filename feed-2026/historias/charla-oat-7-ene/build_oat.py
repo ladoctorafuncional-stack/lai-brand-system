@@ -13,6 +13,7 @@ FOTO = os.environ.get('OAT_FOTO', AS + '/lindsay-foto.jpg')
 CORTE = os.environ.get('OAT_CORTE', '/tmp/claude-0/s/972431650956/scratchpad/oat/lindsay-cut.png')
 FONTS = os.path.abspath(os.path.join(HERE, '../../../plugins/lai-suite/skills/lai-design-system/assets/fonts'))
 OUT = os.environ.get('OAT_OUT', '/tmp/claude-0/s/972431650956/scratchpad/oat/out'); os.makedirs(OUT, exist_ok=True)
+DYGAP = 18                   # historia 4: renglones del titular a 14–20 px de tinta (regla de la academia); el aire hasta las tarjetas se conserva
 DY = 46                      # logos de 204 → 250: la banda y el contenido bajan lo mismo
 GOLD = 'linear-gradient(90deg,#F6EABF 0%,#D1BA80 18%,#896B38 42%,#BB9E66 68%,#D1BA80 86%,#8A6C39 100%)'
 def U(p): return 'file://' + os.path.abspath(p)
@@ -65,7 +66,7 @@ def s2(corte=True):
              '<h2 style="margin:6px 0 0 0;font-family:Lato;font-weight:700;font-size:42px;line-height:1.2;color:#4AF1D2">Casi ocho años en Mosaic Diagnostics<sup style="font-size:.55em;line-height:0">®</sup></h2>'
              '<div style="margin-top:22px;display:flex;align-items:center;gap:18px"><span role="img" aria-label="Bandera de Estados Unidos" style="flex:none;width:45px;height:30px;border-radius:4px;position:relative;overflow:hidden;background:repeating-linear-gradient(180deg,#B22234 0,#B22234 2.31px,#fff 2.31px,#fff 4.62px)"><span style="position:absolute;left:0;top:0;width:20px;height:16px;background:#3C3B6E"></span></span>'
              '<span style="font-family:Lato;font-weight:700;font-size:32px;line-height:1.2;color:#fff">Estados Unidos</span></div>'
-             '<p style="margin:22px 0 0 0;font-family:Arimo;font-size:35px;line-height:1.38;color:#fff">Dietista registrada (RD, LD/N), con maestría en Nutrición. Educa a profesionales de la salud en la interpretación y la aplicación clínica de los datos de laboratorio.</p></div>')
+             '<p style="margin:22px 0 0 0;font-family:Arimo;font-size:35px;line-height:1.38;color:#fff;text-wrap:balance">Dietista registrada (RD, LD/N), con maestría en Nutrición. Educa a profesionales de la salud en la interpretación y la aplicación clínica de los datos de laboratorio.</p></div>')
     return page(inner, '#fff')
 def s3():
     li = lambda t: f'<li style="display:flex;gap:22px;align-items:flex-start"><span style="flex:none;width:12px;height:12px;margin-top:13px;border-radius:50%;background:#00F6E3"></span><span>{t}</span></li>'
@@ -88,14 +89,14 @@ def s4():
     inner = (f'<img src="{U(AS)}/llama-contorno-navy.png" style="position:absolute;left:680px;top:330px;height:1500px;width:auto;opacity:.07">'
              f'<div style="position:absolute;left:108px;top:{250}px;width:864px;display:flex;flex-direction:column"><div style="display:flex;align-items:center;gap:36px"><img src="{U(AS)}/logo-lai-horizontal-navy.png" style="width:367px;height:auto;display:block"><div style="width:2px;height:90px;background:#1B1464;opacity:.6"></div><img src="{U(AS)}/logo-bioreferencia.png" style="height:103px;width:auto;display:block"></div>'
              '<div style="margin-top:116px">' + eyebrow('JUEVES 7 DE ENERO · 5:00 P. M.', '#1B1464') + '</div>'
-             '<h1 style="margin:52px 0 0 0;font-family:Lato;font-weight:300;font-size:104px;line-height:118px;color:#1B1464">Dos formas<br><span style="font-weight:700;font-size:118.5px;color:#2B33C2">de asistir:</span></h1>'
-             '<div style="margin-top:64px;display:flex;flex-direction:column;gap:30px">' + card('icono-presencial.png', 'Presencial', 'Milla de Oro, Medellín.<br>Cupo para 50 personas.') + card('icono-streaming.png', 'Streaming', 'Transmisión en directo por la<br>plataforma de la academia.') + '</div>'
+             f'<h1 style="margin:52px 0 0 0;font-family:Lato;font-weight:300;font-size:104px;line-height:118px;color:#1B1464">Dos formas<br><span style="display:block;margin-top:-{DYGAP}px;font-weight:700;font-size:118.5px;color:#2B33C2">de asistir:</span></h1>'
+             f'<div style="margin-top:{64+DYGAP}px;display:flex;flex-direction:column;gap:30px">' + card('icono-presencial.png', 'Presencial', 'Milla de Oro, Medellín.<br>Cupo para 50 personas.') + card('icono-streaming.png', 'Streaming', 'Transmisión en directo por la<br>plataforma de la academia.') + '</div>'
              '<div id="az" style="margin-top:44px;box-sizing:border-box;height:244px;padding:0 60px 0 44px;border-radius:22px;background:linear-gradient(70deg,#1B1464 0%,#3640D7 100%);display:flex;align-items:center;justify-content:space-between">'
              '<div style="display:flex;flex-direction:column;gap:18px"><div style="font-family:Lato;font-weight:700;font-size:54px;line-height:1.1;color:#fff">En inglés</div><div style="font-family:Arimo;font-size:33px;line-height:46px;color:#fff">con traducción simultánea.</div></div>'
              f'<img src="{U(AS)}/llama-maciza-blanca.png" style="height:96px;width:auto"></div></div>')
     return page(inner, 'radial-gradient(circle at 95% 5%,rgba(210,210,252,.9) 0,rgba(210,210,252,0) 1050px),#F6F6F6')
 def s5():
-    num = lambda n, t: f'<li style="display:flex;align-items:center;gap:32px"><span style="flex:none;width:80px;height:80px;border-radius:50%;background:#4E57FF;display:flex;align-items:center;justify-content:center;font-family:Lato;font-weight:700;font-size:46px;line-height:1;color:#fff">{n}</span><span>{t}</span></li>'
+    num = lambda n, t: f'<li style="display:flex;align-items:center;gap:32px"><span style="flex:none;width:80px;height:80px;border-radius:50%;background:#4E57FF;display:flex;align-items:center;justify-content:center;font-family:Lato;font-weight:700;font-size:46px;line-height:1;color:#fff">{n}</span><span style="text-wrap:balance">{t}</span></li>'
     inner = (f'<img src="{U(AS)}/escudo-linea-blanco.png" style="position:absolute;left:480px;top:520px;height:1250px;width:auto;opacity:.11">'
              f'<div style="position:absolute;left:0;top:0;width:1080px;height:{419+DY}px;background:#fff"></div>' + logos() +
              f'<div style="position:absolute;left:108px;top:{489+DY}px;width:864px;display:flex;flex-direction:column">' + eyebrow('REGISTRO GRATUITO', '#B7FFF8') +
