@@ -809,6 +809,17 @@ def auditar(im, social=True, pie_y=None):
             if bajo:
                 t0 = min(bajo, key=lambda r: r['caja'][1]); g = t0['caja'][1] - lg['caja'][3]; hl = lg['caja'][3] - lg['caja'][1]
                 if g < hl: f.append(f"F10 logo muy cerca del texto «{t0['txt'][:18]}»: {g/k:.0f}px < alto del logo ({hl/k:.0f}px)")
+    # F11 — regla 13 (28-dic-2026): el logo y el texto nunca van sobre una cara (ojos, nariz, boca). Se mueve o reencuadra la foto.
+    if social:
+        try:
+            import caras as _c
+            if _c.DISPONIBLE:
+                _lg = [r['caja'] for r in _REG.get(id(im), []) if r['tipo'] == 'logo']
+                _cs = [c for c in _c.caras(im) if not any(l[0] <= c[0] + c[2]/2 <= l[2] and l[1] <= c[1] + c[3]/2 <= l[3] for l in _lg)]   # el escudo del logo no es una cara
+                for r in _REG.get(id(im), []):
+                    for cr in _cs:
+                        if _c.toca(r['caja'], cr): f.append(f"F11 {'logo ' + r['nombre'] if r['tipo'] == 'logo' else 'texto «' + r['txt'][:22] + '»'} sobre una cara: mover o reencuadrar la foto"); break
+        except Exception: pass
     return f
 
 def guardar(im, ruta, dpi=300, auditoria=True):

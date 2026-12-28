@@ -54,14 +54,14 @@ def m2():     # claro: glóbulos rojos, columna de texto sobre el blanco de la f
     y = tit(im, M, 430, [[('78.241', 132, 'g', {'texto': '#2830B0'})]], 'navy')
     y = par(im, y + 14, 'personas con diabetes tipo 2. Con metformina sobrevivieron más que controles sin diabetes [1].', 'navy', 34, 380, 330, 1.3)
     ref(im, y + 28, R1, 'navy', 380); return im
-def m3():
-    im = pic2(src(146), (.5, .3), viv=.7); vd(im, 700, 960, 205); base(im, True)
-    y = tit(im, M, 730, [[('1,32', 170, 'g', {'texto': 'cian'})]], 'blanco')
-    y = par(im, y + 18, 'En Dinamarca pasó lo contrario: más mortalidad que sin diabetes (IRR ajustada; IC 95 %: 1,16 a 1,50) [3].', 'blanco', 36, 880)
-    y = B.parrafo(im, (M, y + 12), 'Los dos son observacionales.', hel('bold', 36), 'menta', ancho_max=CW, interlinea=1.3)
-    ref(im, y + 22, R3, 'blanco'); return im
+def m3():     # oscuro: pastillas sobre pizarra (sin personas); columna de texto sobre la pizarra limpia
+    im = pic2(src(128), (.5, .5), viv=.75); B.velo(im, (0, 0, W, H), 'indigo_hondo', desde=70, hasta=70); base(im, True)
+    y = tit(im, M, 400, [[('1,32', 170, 'g', {'texto': 'cian'})]], 'blanco')
+    y = par(im, y + 18, 'En Dinamarca pasó lo contrario: más mortalidad que sin diabetes (IRR ajustada; IC 95 %: 1,16 a 1,50) [3].', 'blanco', 34, 400, 330, 1.3)
+    y = B.parrafo(im, (M, y + 12), 'Los dos son observacionales.', hel('bold', 34), 'menta', ancho_max=400, interlinea=1.3)
+    ref(im, y + 26, R3, 'blanco', 400); return im
 def m4():
-    im = pic2(src(79), (.5, .5), viv=.75); vd(im, 760, 1000, 205); base(im, True)
+    im = pic2(src(79), (.9, .0), viv=.75, flip=True, escala=max(W/Image.open(src(79)).width, H/Image.open(src(79)).height)*1.3); vu(im, 360, 125); vd(im, 760, 1000, 205); base(im, True)
     y = tit(im, M, 910, [[('12 semanas', 136, 'g', {'texto': 'cian'})]], 'blanco')
     y = par(im, y + 18, 'En mayores atenuó la mejoría del VO2 máx con ejercicio. Ensayo aleatorizado, 53 participantes [4].', 'blanco', 36, 880)
     ref(im, y + 22, R4, 'blanco'); return im
@@ -81,24 +81,24 @@ def e7():
     y = tit(im, M, 800, [[('Hoy es', 80, 'n', {})], [('el último día.', 124, 'g', {'barra': 'cian', 'texto': 'indigo_hondo'})]], 'blanco')
     y += 8
     for t in ('Curso virtual: $1.620.000', 'Con práctica en Medellín: $3.060.000', 'Compendio con fichas: $184.000'): y = B.parrafo(im, (M, y + 10), t, hel('regular', 36), 'blanco', ancho_max=CW, interlinea=1.3)
-    B.parrafo(im, (M, y + 34), 'Pesos colombianos. Hasta las 11:59 p. m. Cursos solo para médicos titulados.', hel('regular', 27), 'blanco', ancho_max=CW, interlinea=1.28); return im
+    par(im, y + 34, 'Pesos colombianos. Hasta las 11:59 p. m. Cursos solo para médicos titulados.', 'blanco', 27, CW, 560, 1.28); return im
 # ───────── 8, 9, 10 ENE ─────────
 def a1():
     im = pic2('/home/user/lai-brand-system/feed-2026/compendio-con-fichas/assets/medico-pensando.jpg', (.6, .5), viv=.7); vd(im, 760, 1010, 205); base(im, True)
     tit(im, M, 960, [[('Mejoró el examen.', 84, 'n', {})], [('¿Y el paciente?', 124, 'g', {'texto': 'cian'})]], 'blanco'); return im
 def a2():
-    im = pic2(src(100), (.5, .35), viv=.85); vu(im, 330, 150); vd(im, 720, 960, 205); base(im, True)
+    im = pic2(src(29), (.5, .5), viv=.85, flip=True); vd(im, 700, 960, 205); base(im, True)
     y = tit(im, M, 880, [[('La idea', 84, 'n', {})], [('sonaba bien.', 140, 'g', {'texto': 'cian'})]], 'blanco')
     par(im, y + 22, 'Después de un infarto, suprimir las extrasístoles debía evitar muertes súbitas. Encainida y flecainida las suprimían.', 'blanco', 38, 850); return im
 def a3():
     im = pic2(FB + 'nuevas-2026-10-25/Gemini_Generated_Image_f80r88f80r88f80r.jpg', (.5, .5), viv=.85); vu(im, 640, 205); base(im, True)
-    f1, f2 = lat('bold', 190), lat('regular', 60); gap = 26; y0 = 590
+    f1, f2 = lat('bold', 190), lat('regular', 60); gap = 26; y0 = 534
     w1, w2 = ancho_texto('63', f1), ancho_texto('frente a', f2); x = M
     texto(im, (x, y0), '63', f1, 'cian', anclaje='ls'); x += w1 + gap; texto(im, (x, y0), 'frente a', f2, 'blanco', anclaje='ls'); x += w2 + gap; texto(im, (x, y0), '26', f1, 'cian', anclaje='ls')
     y = par(im, y0 + 50, 'Muertes con el fármaco y con placebo, entre 1.498 pacientes seguidos 10 meses en promedio [1].', 'blanco', 36, 880)
-    ref(im, y + 24, 'Echt DS, et al. N Engl J Med. 1991;324(12):781-8. doi:10.1056/NEJM199103213241201'.join(['[1] ', '']), 'blanco'); return im
+    ref(im, y + 24, 'Echt DS, et al. N Engl J Med. 1991;324(12):781-8. doi:10.1056/NEJM199103213241201'.join(['[1] ', '']), 'blanco', 430); return im
 def a4():
-    im = pic2(src(74), (.5, .5), viv=.8); vd(im, 800, 1040, 205); base(im, True)
+    im = pic2(src(74), (.5, .5), viv=.8, flip=True); vd(im, 800, 1040, 205); base(im, True)
     y = tit(im, M, 960, [[('Un desenlace subrogado', 60, 'n', {})], [('no es el desenlace.', 96, 'g', {'barra': 'cian', 'texto': 'indigo_hondo'})]], 'blanco')
     par(im, y + 26, 'Antes de formular, pregunta qué midió el estudio: un marcador o lo que le importa a tu paciente.', 'blanco', 36, 880); return im
 def b1():
@@ -107,20 +107,20 @@ def b1():
     par(im, y + 24, 'Práctica Clínica Intensiva.', 'menta', 42); return im
 def b2():
     g = Image.open(SC + 'grupo.jpg'); r = max(W / g.width, H / g.height) * 1.55          # encuadre cerrado en las personas: la pantalla queda fuera
-    im = pic2(SC + 'grupo.jpg', (.62, .74), viv=.8, escala=r); vu(im, 420, 120); vd(im, 780, 1030, 205); base(im, True)
+    im = pic2(SC + 'grupo.jpg', (.7, .74), viv=.8, escala=r, flip=True); vu(im, 420, 120); vd(im, 780, 1030, 205); base(im, True)
     y = tit(im, M, 940, [[('Dos días.', 72, 'n', {})], [('Doce médicos.', 122, 'g', {'barra': 'cian', 'texto': 'indigo_hondo'})]], 'blanco')
     par(im, y + 26, '16 horas presenciales para quienes ya hicieron el programa.', 'blanco', 38, 880); return im
 def b3():
-    im = pic2(SC + 'manos.jpg', (.5, .5), viv=.8); vu(im, 760, 165); base(im, True)
+    im = pic2(SC + 'manos.jpg', (.5, .5), viv=.8); vu(im, 900, 255); base(im, True)
     y = tit(im, M, 400, [[('Trae', 84, 'n', {})], [('tu caso difícil.', 124, 'g', {'texto': 'cian'})]], 'blanco')
     par(im, y + 24, 'Reserva en el enlace del perfil.', 'menta', 42); return im
 def c1():
-    im = pic2(src(127), (.5, .5), tri=True); vd(im, 700, 960, 215); base(im, True)
-    y = tit(im, M, 880, [[('¿Qué molécula quieres que', 60, 'n', {})], [('leamos en enero?', 104, 'g', {'texto': 'cian'})]], 'blanco')
+    im = pic2(src(127), (.5, .5), tri=True); vd(im, 800, 1050, 215); base(im, False)
+    y = tit(im, M, 960, [[('¿Qué molécula quieres que', 60, 'n', {})], [('leamos en enero?', 104, 'g', {'texto': 'cian'})]], 'blanco')
     par(im, y + 26, 'Escríbela en los comentarios.', 'menta', 42); return im
 if __name__ == '__main__':
     sel = sys.argv[1:]
     for n, f, o in (('02-v4', m2, OUTM), ('03-v4', m3, OUTM), ('04-v4', m4, OUTM), ('05-v4', m5, OUTM), ('06-v4', m6, OUTM), ('07ene-v4', e7, OUTM),
-                    ('A8-1-PENDIENTE-foto', a1, OUTA), ('A8-2', a2, OUTA), ('A8-3', a3, OUTA), ('A8-4', a4, OUTA), ('A9-1', b1, OUTA), ('A9-2', b2, OUTA), ('A9-3', b3, OUTA), ('A10-1', c1, OUTA)):
+                    ('A8-1', a1, OUTA), ('A8-2', a2, OUTA), ('A8-3', a3, OUTA), ('A8-4', a4, OUTA), ('A9-1', b1, OUTA), ('A9-2', b2, OUTA), ('A9-3', b3, OUTA), ('A10-1', c1, OUTA)):
         if sel and not any(n.startswith(s) for s in sel): continue
         B.guardar(f(), f'{o}/{n}.png')
