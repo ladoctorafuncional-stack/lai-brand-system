@@ -88,12 +88,34 @@ def veil(im, y0, y1, a=220, col='indigo_hondo'):
     W, H = im.size; B.velo(im, (0, max(0, y0), W, y1), col, desde=0, hasta=a)
     if y1 < H: B.velo(im, (0, y1, W, H), col, desde=a, hasta=a)
 
-def pieza(tipo, foto, centro, bloque, y_fin, logo_y, veil_a=190, top_a=200, escala=None, claro=False, flat=None):
+def aclarar(img, g=1.75):
+    """salida = 1 - (1 - entrada)^g  (0–1): solo luz, sin retocar caras"""
+    import numpy as np
+    a = np.asarray(img.convert('RGB')).astype(float) / 255
+    return Image.fromarray((np.clip(1 - (1 - a) ** g, 0, 1) * 255 + .5).astype(np.uint8))
+
+def velo_suave(im, sv):
+    """velo índigo largo y suave: opacidad 0,68 arriba → 0,22 entre y0 e y1 y de ahí se apaga sin corte; opcional aligerado en x (x0→x1 hasta fx)"""
+    import numpy as np
+    W, H = im.size; y0, y1 = sv['y']; a_top, a_bot = sv['alfa']
+    y = np.arange(H, dtype=float)
+    t = np.clip((y - y0) / (y1 - y0), 0, 1); al = a_top + (a_bot - a_top) * (t * t * (3 - 2 * t))
+    L2 = (y1 - y0) * 1.1; u = np.clip((y - y1) / L2, 0, 1); al = np.where(y > y1, a_bot * (1 - u * u * (3 - 2 * u)), al)
+    A = np.repeat(al[:, None], W, 1)
+    if sv.get('x'):
+        x0, x1, fx = sv['x']; xs = np.arange(W, dtype=float); tx = np.clip((xs - x0) / (x1 - x0), 0, 1); mult = 1 - (1 - fx) * (tx * tx * (3 - 2 * tx)); A = A * mult[None, :]
+    base = np.asarray(im.convert('RGB')).astype(float); col = np.array(B.rgb('indigo_hondo')[:3], float)
+    out = base * (1 - A[..., None]) + col * A[..., None]
+    im.paste(Image.fromarray(out.clip(0, 255).astype(np.uint8)), (0, 0))
+
+def pieza(tipo, foto, centro, bloque, y_fin, logo_y, veil_a=190, top_a=200, escala=None, claro=False, flat=None, suave=None):
     W, H = (1080, 1440) if tipo == 'c' else (1080, 1920)
     im = B.lienzo('c1440' if tipo == 'c' else 'story', 'indigo_hondo')
-    ph = cubrir(foto, (W, H), centro, escala); ph = B.tinte_academia(ph); im.paste(ph, (0, 0))
+    ph = cubrir(foto, (W, H), centro, escala); ph = B.tinte_academia(ph)
+    if suave: ph = aclarar(ph, suave['gamma'])
+    im.paste(ph, (0, 0))
     h = bloque.layout(); y0 = y_fin - h
-    veil(im, y0 - 300, y0 + 40, veil_a); (B.velo(im, (0, 0, W, flat[0]), 'indigo_hondo', desde=flat[1], hasta=flat[1]), B.velo(im, (0, flat[0], W, flat[0] + 130), 'indigo_hondo', desde=flat[1], hasta=0)) if flat else (B.velo(im, (0, 0, W, logo_y + 150), 'indigo_hondo', desde=top_a, hasta=top_a), B.velo(im, (0, logo_y + 150, W, logo_y + 460), 'indigo_hondo', desde=top_a, hasta=0))   # flat = velo índigo parejo arriba (pantalla tapada)
+    veil(im, y0 - 300, y0 + 40, veil_a); velo_suave(im, suave) if suave else (B.velo(im, (0, 0, W, flat[0]), 'indigo_hondo', desde=flat[1], hasta=flat[1]), B.velo(im, (0, flat[0], W, flat[0] + 130), 'indigo_hondo', desde=flat[1], hasta=0)) if flat else (B.velo(im, (0, 0, W, logo_y + 150), 'indigo_hondo', desde=top_a, hasta=top_a), B.velo(im, (0, logo_y + 150, W, logo_y + 460), 'indigo_hondo', desde=top_a, hasta=0))   # flat = velo índigo parejo arriba (pantalla tapada)
     L.aire_grano(im, 2); L.logo_tl(im, 'horizontal-blanco', logo_y); bloque.dibujar(im, M, y0)
     return im, y0, h
 
@@ -122,14 +144,14 @@ def carrusel(n):
         b.titulo('Dos días para', ls, 'blanco'); b.titulo('hacerlo tú.', hs, CY)
         b.par([('Práctica Clínica Intensiva.', 'bold', 'menta'), ('27 y 28 de febrero de 2027, Medellín.', 'regular', 'blanco')], 40)
         b.par('16 horas. Máximo 12 médicos. El 70 % del tiempo trabajas tú.', 40, 'blanco', antes=30)
-        return pieza('c', SRC + '/c3_raw.jpg', (.5, .5), b, FY, LY, veil_a=150, flat=(600,165))
+        return pieza('c', SRC + '/c3_raw.jpg', (.5, .5), b, FY, LY, veil_a=150, suave=dict(gamma=1.75, y=(180, 480), alfa=(.68, .22)))
     if n == 4:
         b = Bloque(); hs = fit('el programa?', 'bold', CW, 150); ls = min(fit('¿Ya hiciste', 'bold', CW, 100), round(hs * .8))
         b.titulo('¿Ya hiciste', ls, 'blanco'); b.titulo('el programa?', hs, CY)
         b.par([('Todavía no:', 'bold', 'menta'), ('curso virtual con práctica, $3.060.000 hasta el 7 de enero. Desde el 8, $4.500.000.', 'regular', 'blanco')], 38)
         b.par([('Sí, con nosotros:', 'bold', 'menta'), ('solo la práctica, US$ 650.', 'regular', 'blanco')], 38, antes=28)
         b.par('Solo para médicos titulados. No incluye tiquetes ni alojamiento.', 30, 'blanco', antes=32)
-        return pieza('c', SRC + '/c4_raw.jpg', (.5, .55), b, FY, LY, veil_a=150, flat=(600,165))
+        return pieza('c', SRC + '/c4_raw.jpg', (.5, .55), b, FY, LY, veil_a=150, suave=dict(gamma=1.75, y=(200, 640), alfa=(.68, .22), x=(300, 1000, .4)))
     if n == 5:
         b = Bloque(); hs = fit('ya lo habrás hecho.', 'bold', CW, 130); ls = min(fit('El lunes 1 de marzo', 'bold', CW, 100), round(hs * .8))
         b.titulo('El lunes 1 de marzo', ls, 'blanco'); b.titulo('ya lo habrás hecho.', hs, CY)
@@ -154,7 +176,7 @@ def historia(n):
         b = Bloque(); hs = fit('Máximo 12 médicos.', 'bold', CW, 150); ls = min(fit('16 horas.', 'bold', CW, 110), round(hs * .8))
         b.titulo('16 horas.', ls, 'blanco'); b.titulo('Máximo 12 médicos.', hs, CY)
         b.par('El 70 % del tiempo trabajas tú.', 44, 'blanco')
-        return pieza('h', SRC + '/h3_raw.jpg', (.5, .6), b, FY, LY, veil_a=150, flat=(900,165))
+        return pieza('h', SRC + '/h3_raw.jpg', (.5, .6), b, FY, LY, veil_a=150, suave=dict(gamma=1.75, y=(260, 760), alfa=(.68, .22)))
     if n == 4:
         b = Bloque(); hs = fit('$3.060.000.', 'bold', CW, 170); ls = min(fit('Hasta mañana,', 'bold', CW, 110), round(hs * .8))
         b.titulo('Hasta mañana,', ls, 'blanco'); b.titulo('$3.060.000.', hs, CY)
