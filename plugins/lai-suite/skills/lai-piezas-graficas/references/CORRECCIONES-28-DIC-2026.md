@@ -48,3 +48,8 @@ Se leen antes de diseñar, junto con `REGLAS-10-OCT-2026.md` y el bloque «Antes
 ## Academia · cápsula y producto (28-dic, láminas con producto)
 - **La cápsula va junto a su cifra o titular como un solo bloque, con ~35 px de aire entre ambos, y lejos del logo** (la distancia logo–cápsula es bastante mayor que la cápsula–cifra; mínimo 125 px). Medidas iguales en todas las láminas de la serie. No se sube la cápsula: baja la cifra o el titular.
 - **Una lámina con producto es una composición fotográfica**: foto real a sangre, la caja original apoyada dentro de la escena (3/4, con su sombra y su desenfoque), texto directo sobre una zona limpia. No un degradado con la caja suelta ni franja sólida. Una escena distinta por lámina; las escenas las genera la Dra. en Gemini.
+
+## 11. Conector separado de la pregunta; el producto va en una escena fotográfica (28-dic, historia 28-2 del vial)
+- Cuando el conector es una frase aparte («Te preguntan por un péptido.») y la pregunta es el gancho, van **separados** por ~45–60 px de aire; la pregunta («¿Qué buscas / primero?») sigue en bloque, sin tocarse, y es lo más grande.
+- Un producto (vial) **no va suelto sobre gris**: va completo, sin cortarlo, apoyado en una superficie con reflejo y sombra de contacto, dentro de una escena fotográfica (laboratorio o moléculas de vidrio del banco, desenfocadas, misma dirección de luz), a sangre por los cuatro lados, sin franja, panel ni fondo de solo degradado.
+- Color con vida (índigo de la academia, luz cian/lila en los bordes del vidrio), no gris plano. Se entregan dos variantes (oscura y clara) para escoger. Receta: `feed-2026/historias/build_28_2_v4.py` (composición con fotos del banco, sin IA).
