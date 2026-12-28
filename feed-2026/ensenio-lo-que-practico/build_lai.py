@@ -154,21 +154,55 @@ def fila(im, i, y, h, oscuro):
     return box
 
 
+def titulo2(im, x, y0, lineas, color, lh=1.08):
+    """lineas = [[(txt, tam, kind, est)...]]; gancho ('g') = el más grande; apoyo cerca del gancho."""
+    y = y0
+    for ln in lineas:
+        mx = max(sg[1] for sg in ln); fm = lat('bold', mx); cap, desc = baseline_metrics(fm)
+        base = y + cap; cx = x
+        for txt, tam, kind, est in ln:
+            f = lat('bold', tam); col = est.get('texto', color) if kind == 'g' else color
+            texto(im, (cx, base), txt, f, col, anclaje='ls'); cx += ancho_texto(txt, f)
+        y = base + desc + 16
+    return y
+
+AZ = '#2830B0'
 def lamina3():
     im = B.lienzo('c1440', 'gris_fondo')
     im.paste(B.degradado((W, H), 'malla_clara'), (0, 0))
     aire_grano(im, 3)
     logo_tl(im, 'horizontal-navy')
-    y = titulo(im, M, 332, [[('Antes de pagar un', 'n')], [('curso, ', 'n'), ('pregunta.', 'g', {'texto': '#2830B0'})]], 88, 'navy', lh=1.12)
-    qs = ['¿Cuánto cuesta?', '¿Cuántas horas son?', '¿Qué trae cada módulo?', '¿Quién firma el certificado?', '¿Cómo se verifica?']
-    hrow = 96
-    yy = GRID_Y
+    y = titulo2(im, M, 332, [[('Lo que el video', 88, 'n', {})], [('no cuenta.', 120, 'g', {'texto': AZ})]], 'navy')
+    qs = ['¿Qué hace en el receptor?', '¿Qué se ha visto en humanos?', '¿En qué paciente no la usarías?', '¿Cuándo la suspendes?']
+    hrow, yy = 100, 640
     for i, q in enumerate(qs):
-        box = fila(im, i, yy, hrow, False)
+        fila(im, i, yy, hrow, False)
         texto(im, (X_CARD + 30, yy + hrow // 2), q, lat('bold', 40), 'navy', anclaje='lm')
+        yy += hrow + GAP + 8
+    texto(im, (M, yy + 34), 'Ahí empieza la medicina.', hel('bold', 44), AZ)
+    return im
+
+
+def lamina4():
+    im = B.lienzo('c1440', 'indigo_hondo')
+    im.paste(B.degradado((W, H), 'malla_profunda'), (0, 0))
+    B.patron_lai(im, 'blanco', 14, semilla=2)
+    B.velo(im, (0, 0, W, 560), 'indigo_hondo', desde=120, hasta=0)
+    aire_grano(im, 4)
+    logo_tl(im)
+    y = titulo2(im, M, 332, [[('Y ahí empieza', 88, 'n', {})], [('la clase.', 120, 'g', {'texto': 'cian'})]], 'blanco')
+    items = ['Mecanismo y evidencia, módulo por módulo.', 'Un módulo dedicado a seguridad y calidad.', 'Certificado con folio y código QR.']
+    hrow, yy = 96, 620
+    for i, t in enumerate(items):
+        box = fila(im, i, yy, hrow, True)
+        texto(im, (X_CARD + 26, yy + hrow // 2), t, hel('regular', 33), 'blanco', anclaje='lm')
         yy += hrow + GAP
-    texto(im, (M, yy + 24), 'Si la respuesta es «escríbenos»,', hel('bold', 32), 'navy')
-    texto(im, (M, yy + 24 + 46), 'sigue preguntando.', hel('bold', 32), 'azul')
+    yy += 22
+    f, fb = hel('regular', 34), hel('bold', 34)
+    yy = tramos_rica(im, M, yy, [('Virtual, hasta el módulo 12: ', 'n', None), ('$1.620.000', 'b', 'cian')], CW, 34, 'blanco', 1.3) + 8
+    yy = tramos_rica(im, M, yy, [('Programa completo con práctica, 45 horas: ', 'n', None), ('$3.060.000', 'b', 'cian')], CW, 34, 'blanco', 1.3) + 8
+    texto(im, (M, yy), 'Hasta el 7 de enero', hel('bold', 34), 'menta')
+    texto(im, (M, 1232), 'Precios en pesos colombianos. Solo para médicos titulados.', hel('regular', 24), 'lila')
     return im
 
 
@@ -179,83 +213,41 @@ def tramos_rica(im, x, y, tramos, ancho, tam, color_base, interl=1.3):
                   ancho_max=ancho, interlinea=interl)
 
 
-def lamina4():
-    im = B.lienzo('c1440', 'indigo_hondo')
-    im.paste(B.degradado((W, H), 'malla_profunda'), (0, 0))
-    B.patron_lai(im, 'blanco', 14, semilla=2)
-    B.velo(im, (0, 0, W, 560), 'indigo_hondo', desde=120, hasta=0)
-    aire_grano(im, 4)
-    logo_tl(im)
-    y = titulo(im, M, 332, [[('Aquí está todo', 'n')], [('a la vista.', 'g', {'texto': 'teal'})]], 88, 'blanco', lh=1.12)
-    items = [
-        [('$1.620.000', 'b', 'cian'), (' virtual y ', 'n', None), ('$3.060.000', 'b', 'cian'),
-         (' con práctica, hasta el 7 de enero.', 'n', None)],
-        [('45 horas', 'b', 'cian'), (' en el programa completo.', 'n', None)],
-        [('Temario publicado, módulo por módulo.', 'n', None)],
-        [('Certificado de LAI, CEL y Florida Global University, con folio y código QR.', 'n', None)],
-    ]
-    hrow = 124
-    yy = GRID_Y
-    f = hel('regular', 32)
-    for i, it in enumerate(items):
-        box = fila(im, i, yy, hrow, True)
-        # texto centrado en vertical dentro de la tarjeta (medido, 2 líneas máx.)
-        tot = ''.join(t for t, _, _ in it)
-        n = len(B._cortar(tot, hel('regular', 34), box[2] - box[0] - 60))
-        alto = round(34 * 1.3) * n
-        ty = yy + (hrow - alto) // 2 - 2
-        tramos_rica(im, X_CARD + 30, ty, it, box[2] - box[0] - 60, 34, 'blanco')
-        yy += hrow + GAP
-    # pie
-    texto(im, (M, yy + 24), 'Solo para médicos titulados.', hel('bold', 28), 'lila')
-    texto(im, (M, yy + 24 + 42), 'La virtual llega hasta el módulo 12.', hel('regular', 28), 'lila')
-    return im
-
-
 # ───────────────────────── 5 · quién te enseña ─────────────────────────
 def lamina5():
-    im = B.lienzo('c1440', 'gris_fondo')
-    im.paste(B.degradado((W, H), 'editorial_claro'), (0, 0))
-    # escudo de línea como marca de agua (<12 %)
-    esc = B.elemento('escudo-linea', 'navy', alto=760)
-    esc.putalpha(esc.getchannel('A').point(lambda v: int(v * .08)))
+    im = B.lienzo('c1440', 'indigo_hondo')
+    im.paste(B.degradado((W, H), 'malla_profunda'), (0, 0))
+    esc = B.elemento('escudo-linea', 'blanco', alto=760)
+    esc.putalpha(esc.getchannel('A').point(lambda v: int(v * .07)))
     cap = Image.new('RGBA', im.size, (0, 0, 0, 0)); cap.alpha_composite(esc, (W - esc.width + 140, 560))
     im.paste(Image.alpha_composite(im.convert('RGBA'), cap).convert('RGB'), (0, 0))
     aire_grano(im, 3)
-    logo_tl(im, 'horizontal-navy')
-    y = titulo(im, M, 332, [[('Quién te ', 'n'), ('enseña.', 'g', {'texto': '#2830B0'})]], 92, 'navy', lh=1.1)
-    yy = 520
-    B.diamante(im, M + 16, yy + 30, 15, 'azul_electrico')
-    texto(im, (M + 56, yy), 'Médica y cirujana desde 2015.', hel('bold', 44), 'navy')
-    yy += 92
-    items = ['Máster en Inmunología Funcional, 2025.', 'AFMC, Kharrazian Institute y NUHS, 2026.',
-             'Docente del programa y de la\npráctica en Medellín.']
-    fnt = hel('regular', 36)
-    for t in items:
-        B.diamante(im, M + 16, yy + 24, 13, 'azul_electrico')
-        y2 = B.parrafo(im, (M + 56, yy), t, fnt, 'navy', ancho_max=CW - 56, interlinea=1.3)
-        yy = y2 + 34
-    # credenciales: sellos AFMC y CFMC recortados en círculo, del mismo tamaño, + logo Kharrazian Institute
+    logo_tl(im)
+    y = titulo2(im, M, 332, [[('Quién te ', 84, 'n', {}), ('enseña.', 120, 'g', {'texto': 'cian'})]], 'blanco')
+    items = ['Médica y cirujana desde 2015.', 'Docente universitaria.', 'Máster en Inmunología Funcional.', 'AFMC, Kharrazian Institute y NUHS.',
+             'Conferencista nacional e internacional.', 'Docente del programa y de la práctica en Medellín.']
+    yy = y + 50
+    for k, t in enumerate(items):
+        B.diamante(im, M + 16, yy + 22, 13, 'cian')
+        y2 = B.parrafo(im, (M + 56, yy), t, hel('bold' if k == 0 else 'regular', 36), 'blanco', ancho_max=CW - 56, interlinea=1.3)
+        yy = y2 + 22
+    # credenciales directo sobre el fondo: sellos en círculo (mismo tamaño) + logo Kharrazian blanco
     CRED = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'brand', 'credenciales')
     def sello(ruta, d):
         im0 = Image.open(os.path.join(CRED, ruta)).convert('RGBA')
         bg = Image.new('RGBA', im0.size, (255, 255, 255, 255)); bg.alpha_composite(im0)
-        g = bg.convert('L').point(lambda v: 255 if v < 110 else 0); x0, y0, x1, y1 = g.getbbox()   # anillo negro = círculo
+        g = bg.convert('L').point(lambda v: 255 if v < 110 else 0); x0, y0, x1, y1 = g.getbbox()
         cx, cy, r = (x0 + x1) // 2, (y0 + y1) // 2, max(x1 - x0, y1 - y0) // 2 + 3
         c = bg.crop((cx - r, cy - r, cx + r, cy + r)).resize((d, d), Image.LANCZOS).convert('RGBA')
         m = Image.new('L', (d * 4, d * 4), 0); ImageDraw.Draw(m).ellipse([0, 0, d * 4 - 1, d * 4 - 1], fill=255)
         c.putalpha(m.resize((d, d), Image.LANCZOS)); return c
-    cy0, ch = 1000, 230
-    B.caja(im, (M, cy0, W - M, cy0 + ch), 22, relleno='blanco', borde='lila', grosor=2, sombra=12)
-    D = 170
+    D = 160
     af = sello('afmc/sello-afmc-advanced-functional-medicine-clinician-trim.png', D)
     cf = sello('cfmc/sello-cfmc-certified-functional-medicine-clinician-trim.png', D)
-    kh = Image.open(os.path.join(CRED, 'kharrazian-institute/logo-horizontal-navy-trim.png')).convert('RGBA')
-    kh = kh.resize((round(kh.width * 100 / kh.height), 100), Image.LANCZOS)
-    gap = 46; tw = D + gap + D + gap + kh.width; x0 = M + (CW - tw) // 2
-    im.paste(af, (x0, cy0 + (ch - D) // 2), af)
-    im.paste(cf, (x0 + D + gap, cy0 + (ch - D) // 2), cf)
-    im.paste(kh, (x0 + 2 * (D + gap), cy0 + (ch - kh.height) // 2), kh)
+    kh = Image.open(os.path.join(CRED, 'kharrazian-institute/logo-horizontal-blanco-trim.png')).convert('RGBA')
+    kh = kh.resize((300, round(kh.height * 300 / kh.width)), Image.LANCZOS)
+    gap = 44; tw = D + gap + D + gap + kh.width; x0 = M + (CW - tw) // 2; cy0 = 1090
+    im.paste(af, (x0, cy0), af); im.paste(cf, (x0 + D + gap, cy0), cf); im.paste(kh, (x0 + 2 * (D + gap), cy0 + (D - kh.height) // 2), kh)
     return im
 
 
