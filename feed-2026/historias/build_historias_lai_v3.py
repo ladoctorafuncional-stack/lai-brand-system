@@ -41,9 +41,11 @@ def trio(im, y, hook_lines=None):
     return y + 3*150
 # 28-1 · foto de la bata en el pasillo (la del carrusel aprobado), a color
 def s28_1():
-    im = ph(LCI + 'feed-2026/perfil-CR/fotos/dra-caminando-pasillo-bata.jpg', (.30, .5), mono=False)
-    B.velo(im, (0, 0, W, H), 'indigo_hondo', desde=45, hasta=45); veil_b(im, 1000, 1240, 225); base(im)
-    A.texto_hist(im, 1160, ['Enseño lo que'], ['practico.'], 'Nuevo en el feed: por qué fundé una escuela donde un médico puede preguntar «¿esto tiene ensayos en humanos?». Dra. Carolina Rodríguez.', True, 'cian', hpx=150); return im
+    p0 = ph(LCI + 'feed-2026/perfil-CR/fotos/dra-caminando-pasillo-bata.jpg', (.30, .5), mono=False); dy = 185
+    top = p0.crop((0, 0, W, 1)).resize((W, dy+2)).filter(ImageFilter.GaussianBlur(6)); im = Image.new('RGB', (W, H)); im.paste(top, (0, 0)); im.paste(p0.crop((0, 0, W, H-dy)), (0, dy))
+    B.velo(im, (0, 0, W, 520), 'indigo_hondo', desde=150, hasta=0)
+    B.velo(im, (0, 0, W, H), 'indigo_hondo', desde=45, hasta=45); veil_b(im, 1080, 1300, 228); base(im)
+    A.texto_hist(im, 1250, ['Enseño lo que'], ['practico.'], 'Nuevo en el feed: por qué fundé una escuela donde un médico puede preguntar «¿esto tiene ensayos en humanos?». Dra. Carolina Rodríguez.', True, 'cian', hpx=150); return im
 # 28-2 · vial sin marca grande de fondo
 def s28_2():
     im = shifted(NV + 'chlffgchlffgchlf.jpg', 560); base(im, False)
@@ -67,7 +69,7 @@ def s29_3():
     desk = 1400; a = np.asarray(im).astype(float)
     y = np.arange(H)[:, None, None]; m = np.clip((y-desk)/60, 0, 1)
     top = np.array([226, 230, 248.]) * (1 - 0.35*np.clip((y-desk)/(H-desk), 0, 1)) ; a = a*(1-m) + top*m
-    im = Image.fromarray(a.astype('uint8')); d = ImageDraw.Draw(im); d.line([(0, desk), (W, desk)], fill=(255, 255, 255), width=3)
+    im = Image.fromarray(a.astype('uint8'))
     def libro(path, w, xl, yb):
         b = Image.open(path).convert('RGB'); h = round(b.height*w/b.width); b = b.resize((w, h), Image.LANCZOS)
         sh = Image.new('RGBA', (w+260, 120), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse((40, 40, w+220, 100), fill=(20, 20, 60, 120)); sh = sh.filter(ImageFilter.GaussianBlur(22))
