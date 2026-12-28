@@ -35,10 +35,10 @@ def producto(im, nombre, x, y, w, rot=0, dark=False):
     can.alpha_composite(p, (pad, pad))
     if rot: can = can.rotate(rot, expand=True, resample=Image.BICUBIC)
     base = im.convert('RGBA'); base.alpha_composite(can, (x - (can.width - p.width) // 2 - 0, y - (can.height - p.height) // 2)); im.paste(base.convert('RGB'))
-def stat(osc, rotulo, hook, tam, ctxt, txt, cierre, ref, hcol, y0=440):
+def stat(osc, rotulo, hook, tam, ctxt, txt, cierre, ref, hcol, y0=480):
     im = MF.fondo_osc(3) if osc else MF.fondo_cl()
     if osc: B.velo(im, (0, 1130, W, H), 'indigo_hondo', desde=0, hasta=215)
-    capsula(im, M, 330, rotulo, claro=not osc)
+    capsula(im, M, y0 - 110, rotulo, claro=not osc)
     y = titulo2(im, M, y0, [[(hook, tam, 'g', {'texto': hcol})]], 'blanco' if osc else 'navy')
     y = cuerpo(im, y + 28, txt, 'blanco' if osc else 'navy', 40)
     y = B.parrafo(im, (M, y + 24), cierre, hel('bold', 42), 'menta' if osc else 'azul', ancho_max=CW, interlinea=1.3)
@@ -47,10 +47,10 @@ def stat(osc, rotulo, hook, tam, ctxt, txt, cierre, ref, hcol, y0=440):
 R1 = 'Cui S, Chen N, Yang M, Guo J, Zhou M, Zhu C, et al. Cerebrolysin for vascular dementia. Cochrane Database Syst Rev. 2019;2019(11):CD008900. doi:10.1002/14651858.CD008900.pub3'
 R2 = 'Ziganshina LE, Abakumova T, Nurkhametova D, Ivanchenko K. Cerebrolysin for acute ischaemic stroke. Cochrane Database Syst Rev. 2023;10(10):CD007026. doi:10.1002/14651858.CD007026.pub7'
 def l2():
-    im = _l2(); producto(im, 'cerebrolysin.png', 694, 470, 278, 2); return im
+    im = _l2(); producto(im, 'cerebrolysin.png', 632, 182, 340, 0); return im
 def _l2(): return stat(False, 'CEREBROLYSIN · DEMENCIA VASCULAR', '0,36', 300, '', 'Mejoría cognitiva combinada (SMD; IC 95 %: 0,13 a 0,58) en 3 ensayos con 420 personas. Certeza muy baja [1].', 'Hay señal.\nFalta un ensayo que la confirme.', ('1. ' + R1, 100), '#2830B0')
 def l3():
-    im = _l3(); producto(im, 'cerebrolysin.png', 694, 470, 278, 2, True); return im
+    im = _l3(); producto(im, 'cerebrolysin.png', 632, 182, 340, 0, True); return im
 def _l3():
     return stat(True, 'CEREBROLYSIN · ICTUS ISQUÉMICO AGUDO', '2,39', 300, '', 'Riesgo relativo de eventos adversos graves no fatales (IC 95 %: 1,10 a 5,23). El total de eventos graves no cambió: RR 1,16 (0,81 a 1,66). Sin beneficio en mortalidad: RR 0,96 (0,65 a 1,41) [2].', 'La misma molécula,\notra indicación, otra respuesta.', ('2. ' + R2, 100), 'rojo')
 def l4():
