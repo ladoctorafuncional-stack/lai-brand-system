@@ -3,11 +3,12 @@
 Se leen antes de diseñar, junto con `REGLAS-10-OCT-2026.md` y el bloque «Antes de diseñar». Si chocan con algo anterior, manda esta.
 
 1. **Historias: el logo va en una esquina superior**, con sus márgenes (108 px del lado, desde y=250), sobre una zona limpia y con aire hasta el titular. Nunca en la mitad de la pieza ni encima del texto.
-2. **Historias: foto completa (a sangre), sin partirla** con un panel en la otra mitad. Reemplaza lo que permitía «panel de vidrio a media pieza» como soporte de historias: en historias, el soporte se resuelve con tarjeta, blur, línea, velo suave o texto directo sobre la zona limpia de la foto.
+2. **Historias: foto completa (a sangre), sin partirla** con un panel en la otra mitad. Reemplaza lo que permitía «panel de vidrio a media pieza» como soporte de historias: en historias, el soporte se resuelve con texto directo sobre la zona limpia de la foto y, si hace falta, un velo suave; sin recuadro, tarjeta ni blur.
 3. **Nada de portada del post o del libro inclinada sobre un fondo, «como una revista».** Si hay que mostrar el libro o el producto, va dentro de una composición fotográfica real, no pegado e inclinado.
 4. **Titulares con los renglones juntos y parejos** (aire de tinta igual entre renglones; la pregunta y su gancho forman un solo bloque), sin separarlos de más.
 5. **Academia (LAI): menos fondos en degradado.** Foto a sangre con el texto encima; el degradado queda como excepción.
 6. Cada corrección nueva de la Dra. se agrega aquí el mismo día.
+8. **Uso del espacio (28-dic, historias):** «¿Por qué estás utilizando los espacios tan mal usados?… todo ese texto arriba y el resto de la historia abajo. ¿Y dónde están las imágenes?». Texto y foto llenan la pieza con equilibrio: el bloque va donde la foto deja aire (arriba, al centro o abajo), nunca todo el texto arriba y el resto vacío, y nunca una historia con fondo blanco o solo degradado: la foto a sangre es obligatoria (en LAI, con el tratamiento índigo). Si falta la foto, se avisa y no se entrega.
 
 ---
 
