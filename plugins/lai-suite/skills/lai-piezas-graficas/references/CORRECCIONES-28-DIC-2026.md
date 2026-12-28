@@ -53,3 +53,9 @@ Se leen antes de diseñar, junto con `REGLAS-10-OCT-2026.md` y el bloque «Antes
 - Cuando el conector es una frase aparte («Te preguntan por un péptido.») y la pregunta es el gancho, van **separados** por ~45–60 px de aire; la pregunta («¿Qué buscas / primero?») sigue en bloque, sin tocarse, y es lo más grande.
 - Un producto (vial) **no va suelto sobre gris**: va completo, sin cortarlo, apoyado en una superficie con reflejo y sombra de contacto, dentro de una escena fotográfica (laboratorio o moléculas de vidrio del banco, desenfocadas, misma dirección de luz), a sangre por los cuatro lados, sin franja, panel ni fondo de solo degradado.
 - Color con vida (índigo de la academia, luz cian/lila en los bordes del vidrio), no gris plano. Se entregan dos variantes (oscura y clara) para escoger. Receta: `feed-2026/historias/build_28_2_v4.py` (composición con fotos del banco, sin IA).
+
+## 12. Fotos claras y con su color; foto a los cuatro bordes; remates de texto (28-dic, Encargo 4)
+- **Fotos más claras y con su color**, no casi en blanco y negro ni todo oscuro: el degradado oscuro va solo bajo el texto, nunca como bloque. Alternar piezas claras y oscuras.
+- **La foto llega a los cuatro bordes**, sin franjas ni bloque liso arriba (una foto con barras o relleno propio no sirve: se cambia por otra).
+- **Ningún [n] ni palabra sola en el último renglón del párrafo**; si ocurre, se reajusta el ancho del bloque. Aire entre titular, párrafo y referencia; la referencia va en zona limpia (sin caer sobre el rojo/objetos ni con sombra).
+- Texto de 30 px o más, bibliografía de 20 px o más (en LAI el piso del auditor es 27 px). No mostrar equipos de la clínica en las piezas de su perfil: una persona o una escena de consulta. Foto que dice otra cosa que el texto (p. ej. letreros «Insulin 1921» en un tema de antiarrítmicos) se cambia.
