@@ -70,7 +70,7 @@ def l2e():
     a = a * (1 - m) + (255 - (255 - a) * 0.55) * m; im = Image.fromarray(a.astype('uint8'))
     L.logo_tl(im, 'horizontal-navy', 180)
     capsula(im, M, 410, 'CEREBROLYSIN · DEMENCIA VASCULAR', claro=False)
-    y = titulo2(im, M, 482, [[('0,36', 150, 'g', {'texto': '#2830B0'})]], 'navy')
+    y = titulo2(im, M, 503, [[('0,36', 150, 'g', {'texto': '#2830B0'})]], 'navy')
     y = B.parrafo(im, (M, y + 20), 'Mejoría cognitiva combinada (SMD; IC 95 %: 0,13 a 0,58) en 3 ensayos con 420 personas. Certeza muy baja [1].', hel('regular', 36), 'navy', ancho_max=CW, interlinea=1.34)
     y = B.parrafo(im, (M, y + 16), 'Hay señal.\nFalta un ensayo que la confirme.', hel('bold', 40), '#2830B0', ancho_max=CW, interlinea=1.3)
     print('fin texto', y)

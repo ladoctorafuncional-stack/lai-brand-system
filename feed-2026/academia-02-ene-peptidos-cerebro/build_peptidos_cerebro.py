@@ -46,7 +46,7 @@ def stat(osc, rotulo, hook, tam, ctxt, txt, cierre, ref, hcol, y0=480):
     return im
 R1 = 'Cui S, Chen N, Yang M, Guo J, Zhou M, Zhu C, et al. Cerebrolysin for vascular dementia. Cochrane Database Syst Rev. 2019;2019(11):CD008900. doi:10.1002/14651858.CD008900.pub3'
 R2 = 'Ziganshina LE, Abakumova T, Nurkhametova D, Ivanchenko K. Cerebrolysin for acute ischaemic stroke. Cochrane Database Syst Rev. 2023;10(10):CD007026. doi:10.1002/14651858.CD007026.pub7'
-def stat3(osc, rotulo, hook, tam, prod, pw, txt, cierre, rlist, hcol, refy, rot=0, bsz=40, csz=42, ptop=412, stack=False, dy=0, cap=410, gap=14):
+def stat3(osc, rotulo, hook, tam, prod, pw, txt, cierre, rlist, hcol, refy, rot=0, bsz=40, csz=42, ptop=412, stack=False, dy=0, cap=410, gap=35):
     """Producto protagonista. stack: caja bajo la cápsula y cifra debajo (ancho máximo que cabe); si no, cifra a la izquierda y caja a la derecha."""
     while True:
         im = MF.fondo_osc(3) if osc else MF.fondo_cl()
@@ -69,11 +69,11 @@ def l2():
 def l3():
     return stat3(True, 'CEREBROLYSIN · ICTUS ISQUÉMICO AGUDO', '2,39', 180, 'cerebrolysin.png', 468, 'Riesgo relativo de eventos adversos graves no fatales (IC 95 %: 1,10 a 5,23). El total de eventos graves no cambió: RR 1,16 (0,81 a 1,66). Sin beneficio en mortalidad: RR 0,96 (0,65 a 1,41) [2].', 'La misma molécula,\notra indicación, otra respuesta.', ['2. ' + R2], 'rojo', 1232, rot=-1.5, bsz=38, csz=42)
 def l4():
-    return stat3(False, 'CORTEXIN · DETERIORO COGNITIVO VASCULAR', '201', 180, 'cortexin.png', 490, 'Pacientes en un ensayo de 2026, doble ciego y controlado con placebo. Con la dosis más alta mejoraron MoCA y MMSE a los 30 y 60 días [3]. En 2021, una revisión solo había encontrado un ensayo, con 80 personas [4].', 'La señal creció.\nFalta que otro equipo la confirme.', ['3. Shirmanova EV, Cherdak MA, Banko VV, Saverskaya EN, Vozniuk OP, Vaitkus KV. Zh Nevrol Psikhiatr Im S S Korsakova. 2026;126(11):104-11. doi:10.17116/jnevro2026126111104', '4. Alsulaimani RA, Quinn TJ. Cereb Circ Cogn Behav. 2021;2:100012. doi:10.1016/j.cccb.2021.100012'], '#2830B0', 1196, rot=1.5, bsz=32, csz=36)
+    return stat3(False, 'CORTEXIN · DETERIORO COGNITIVO VASCULAR', '201', 180, 'cortexin.png', 410, 'Pacientes en un ensayo de 2026, doble ciego y controlado con placebo. Con la dosis más alta mejoraron MoCA y MMSE a los 30 y 60 días [3]. En 2021, una revisión solo había encontrado un ensayo, con 80 personas [4].', 'La señal creció.\nFalta que otro equipo la confirme.', ['3. Shirmanova EV, Cherdak MA, Banko VV, Saverskaya EN, Vozniuk OP, Vaitkus KV. Zh Nevrol Psikhiatr Im S S Korsakova. 2026;126(11):104-11. doi:10.17116/jnevro2026126111104', '4. Alsulaimani RA, Quinn TJ. Cereb Circ Cogn Behav. 2021;2:100012. doi:10.1016/j.cccb.2021.100012'], '#2830B0', 1196, rot=1.5, bsz=32, csz=36)
 def l5():
     im = MF.fondo_osc(5); B.velo(im, (0, 1130, W, H), 'indigo_hondo', desde=0, hasta=215)
     capsula(im, M, 410, 'SEMAX')
-    b1 = 410 + 58 + 14 + 62
+    b1 = 410 + 58 + 35 + 62
     ft(im, M, b1, 'Mucha biología,', 84, 'blanco'); ft(im, M, b1 + 109, 'pocos ensayos.', 124, 'cian')
     y = b1 + 109 + 21 + 30
     y = B.parrafo(im, (M, y + 30), 'En hipocampo de rata aumentó la proteína BDNF hasta 1,4 veces [5]. En 110 pacientes en rehabilitación tras un ictus se asoció con más BDNF en plasma y mejor índice de Barthel [6].', hel('regular', 36), 'blanco', ancho_max=520, interlinea=1.36)
@@ -83,11 +83,11 @@ def l5():
     return im
 def l6():
     im = MF.fondo_cl(); capsula(im, M, 410, 'SELANK', claro=True)
-    t0 = 410 + 58 + 14
+    t0 = 410 + 58 + 35
     ft(im, M, t0 + 52, '60 pacientes', 68, 'navy'); ft(im, M, t0 + 148, 'no cierran', 116, '#2830B0'); ft(im, M, t0 + 226, 'la pregunta.', 68, 'navy')
-    py = t0 + 226 + 40; ph = round(221 * 600 / 693)
+    py = t0 + 226 + 26; ph = round(221 * 600 / 693)
     producto(im, 'selank.png', M + 6, py, 600, -1.5)
-    y = py + ph + 34
+    y = py + ph + 24
     y = cuerpo(im, y, 'Un estudio lo comparó con fenazepam en trastornos fóbico-ansiosos y somatomorfos, y describió efecto ansiolítico [7]. Es pequeño y está publicado en ruso.', 'navy', 34)
     y = B.parrafo(im, (M, y + 16), 'Interesante no es lo\nmismo que demostrado.', hel('bold', 38), 'azul', ancho_max=CW, interlinea=1.3)
     print('selank fin texto', y)

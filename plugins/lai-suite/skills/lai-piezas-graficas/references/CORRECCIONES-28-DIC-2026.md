@@ -40,3 +40,7 @@ Se leen antes de diseñar, junto con `REGLAS-10-OCT-2026.md` y el bloque «Antes
 ## Historias
 - Logo en una esquina superior, desde y=250, nunca sobre el texto.
 - Foto completa con texto encima: ni mitad y mitad, ni portadas inclinadas «como revista».
+
+## Academia · cápsula y producto (28-dic, láminas con producto)
+- **La cápsula va junto a su cifra o titular como un solo bloque, con ~35 px de aire entre ambos, y lejos del logo** (la distancia logo–cápsula es bastante mayor que la cápsula–cifra; mínimo 125 px). Medidas iguales en todas las láminas de la serie. No se sube la cápsula: baja la cifra o el titular.
+- **Una lámina con producto es una composición fotográfica**: foto real a sangre, la caja original apoyada dentro de la escena (3/4, con su sombra y su desenfoque), texto directo sobre una zona limpia. No un degradado con la caja suelta ni franja sólida. Una escena distinta por lámina; las escenas las genera la Dra. en Gemini.
