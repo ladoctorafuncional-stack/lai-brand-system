@@ -20,7 +20,7 @@ def titulo2(im, x, y0, lineas, color, lh=1.08):
             f = lat('bold', tam)
             col = color
             if kind == 'g':
-                if est.get('barra'): L.barra(im, cx, base, txt.rstrip(), f, est['barra'], padx=18); col = est.get('texto', 'navy')
+                if est.get('barra'): L.barra(im, cx, base, txt.rstrip(), f, est['barra'], padx=est.get('padx', 18), radio=est.get('radio', 10)); col = est.get('texto', 'navy')
                 else: col = est.get('texto', color)
             texto(im, (cx, base), txt, f, col, anclaje='ls'); cx += ancho_texto(txt, f)
         nxt = lineas[li + 1] if li + 1 < len(lineas) else []
@@ -38,10 +38,10 @@ def l1():
     im = B.lienzo('c1440', 'indigo_hondo')
     im.paste(foto_mono(HERE + '/assets/medico-pensando.jpg', (0.47, 0.5)), (0, 0))
     B.velo(im, (0, 0, W, 520), 'indigo_hondo', desde=235, hasta=0)
-    B.velo(im, (0, 440, W, H), 'indigo_hondo', desde=0, hasta=255)
+    B.velo(im, (0, 440, W, H), 'indigo_hondo', desde=0, hasta=255); B.velo(im, (0, 760, W, 1100), 'indigo_hondo', desde=120, hasta=200)
     L.aire_grano(im); L.logo_tl(im)
     capsula(im, M, 770, 'PARA MÉDICOS')
-    y = titulo2(im, M, 880, [[('¿Eso se probó', 84, 'n', {})], [('en humanos?', 128, 'g', {'barra': 'cian', 'texto': 'indigo_hondo'})]], 'blanco', lh=1.1)
+    y = titulo2(im, M, 880, [[('¿Eso se probó', 84, 'n', {})], [('en humanos?', 128, 'g', {'texto': 'cian'})]], 'blanco', lh=1.1)
     L_ = hel('regular', 34)
     y = B.parrafo(im, (M, y + 30), 'Tu paciente te lo va a preguntar.', L_, 'blanco', ancho_max=CW)
     texto(im, (M, y + 2), 'Responde con la cita.', hel('bold', 38), 'menta')
@@ -51,7 +51,7 @@ def l1():
 def l2():
     im = B.lienzo('c1440', 'gris_fondo'); im.paste(B.degradado((W, H), 'malla_clara'), (0, 0))
     L.aire_grano(im, 3); L.logo_tl(im, 'horizontal-navy')
-    y = titulo2(im, M, 500, [[('Una dosis no es', 84, 'n', {})], [('una respuesta.', 124, 'g', {'barra': 'lila', 'texto': 'navy'})]], 'navy', lh=1.1)
+    y = titulo2(im, M, 500, [[('Una dosis no es', 84, 'n', {})], [('una respuesta.', 124, 'g', {'texto': '#2830B0'})]], 'navy', lh=1.1)
     esc = B.elemento('escudo-linea', 'navy', alto=700); esc.putalpha(esc.getchannel('A').point(lambda v: int(v * .07)))
     cap = Image.new('RGBA', im.size, (0, 0, 0, 0)); cap.alpha_composite(esc, (W - esc.width + 120, 700))
     im.paste(Image.alpha_composite(im.convert('RGBA'), cap).convert('RGB'), (0, 0))
@@ -66,7 +66,7 @@ def l3():
     im = B.lienzo('c1440', 'indigo_hondo'); im.paste(B.degradado((W, H), 'malla_profunda'), (0, 0))
     B.patron_lai(im, 'blanco', 14, semilla=4); B.velo(im, (0, 0, W, 560), 'indigo_hondo', desde=120, hasta=0)
     B.velo(im, (0, 560, W, H), 'indigo_hondo', desde=0, hasta=215); L.aire_grano(im, 4); L.logo_tl(im)
-    y = titulo2(im, M, 332, [[('Tres preguntas', 88, 'n', {})], [('por molécula.', 112, 'g', {'barra': 'cian', 'texto': 'indigo_hondo'})]], 'blanco', lh=1.1)
+    y = titulo2(im, M, 332, [[('Tres preguntas', 88, 'n', {})], [('por molécula.', 112, 'g', {'texto': 'blanco'})]], 'blanco', lh=1.1)
     items = [('Mecanismo:', 'cómo actúa.'), ('Evidencia:', 'en humanos, en animales o solo en células.'), ('Regulación:', 'qué dicen FDA, EMA e INVIMA.')]
     yy = 690; px = M + 18
     d = B.draw(im)
@@ -90,7 +90,7 @@ def sombra(im, img, xy, ang, blur=26):
 def l4():
     im = B.lienzo('c1440', 'indigo_hondo'); im.paste(B.degradado((W, H), 'malla_profunda'), (0, 0))
     B.patron_lai(im, 'blanco', 12, semilla=2); B.velo(im, (0, 1000, W, H), 'indigo_hondo', desde=0, hasta=215); L.aire_grano(im, 4); L.logo_tl(im)
-    y = titulo2(im, M, 332, [[('12 libros', 140, 'g', {'barra': 'cian', 'texto': 'indigo_hondo'})], [('y sus fichas.', 84, 'n', {})]], 'blanco', lh=1.1)
+    y = titulo2(im, M, 332, [[('12 libros', 140, 'g', {'texto': 'cian'})], [('y sus fichas.', 84, 'n', {})]], 'blanco', lh=1.1)
     A = HERE + '/assets/'
     def cov(n, h):
         g = Image.open(A + n).convert('RGB'); return L.B.esquinas(g.resize((round(g.width * h / g.height), h), Image.LANCZOS), 8)
@@ -106,7 +106,7 @@ def l4():
 def l5():
     im = B.lienzo('c1440', 'gris_fondo'); im.paste(B.degradado((W, H), 'editorial_claro'), (0, 0))
     L.aire_grano(im, 3); L.logo_tl(im, 'horizontal-navy')
-    y = titulo2(im, M, 400, [[('Lo que ', 88, 'n', {}), ('no', 150, 'g', {'barra': 'lila', 'texto': 'navy'})], [('incluye.', 88, 'n', {})]], 'navy', lh=1.12)
+    y = titulo2(im, M, 400, [[('Lo que ', 88, 'n', {}), ('no', 150, 'g', {'barra': 'lila', 'texto': 'navy', 'radio': 90, 'padx': 34})], [('incluye.', 88, 'n', {})]], 'navy', lh=1.12)
     B.diamante(im, M + 14, y + 82, 14, 'azul_electrico')
     y2 = B.parrafo(im, (M + 56, y + 48), 'Clases, práctica ni certificado: eso es la Formación.', hel('bold', 46), 'navy', ancho_max=CW - 56, interlinea=1.35)
     cy0 = y2 + 70

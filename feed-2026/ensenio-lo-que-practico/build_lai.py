@@ -127,7 +127,7 @@ def lamina2():
     logo_tl(im)
     y = PY + 58
     y = titulo(im, M, y, [[('Tu paciente ya', 'n')], [('preguntó por', 'n')],
-                          [('péptidos.', 'g', {'barra': 'cian', 'texto': 'indigo_hondo'})]], 92, 'blanco', lh=1.12)
+                          [('péptidos.', 'g', {'texto': 'cian'})]], 92, 'blanco', lh=1.12)
     y = B.parrafo(im, (M, y + 26),
                   'Los vio en un video. Llega a tu consulta con el nombre, la dosis y la duda. '
                   'Una lista de protocolos no alcanza para responderle. Necesitas criterio.',
@@ -159,7 +159,7 @@ def lamina3():
     im.paste(B.degradado((W, H), 'malla_clara'), (0, 0))
     aire_grano(im, 3)
     logo_tl(im, 'horizontal-navy')
-    y = titulo(im, M, 332, [[('Antes de pagar un', 'n')], [('curso, ', 'n'), ('pregunta.', 'g', {'barra': 'lila', 'texto': 'navy'})]], 88, 'navy', lh=1.12)
+    y = titulo(im, M, 332, [[('Antes de pagar un', 'n')], [('curso, ', 'n'), ('pregunta.', 'g', {'texto': '#2830B0'})]], 88, 'navy', lh=1.12)
     qs = ['¿Cuánto cuesta?', '¿Cuántas horas son?', '¿Qué trae cada módulo?', '¿Quién firma el certificado?', '¿Cómo se verifica?']
     hrow = 96
     yy = GRID_Y
@@ -223,7 +223,7 @@ def lamina5():
     im.paste(Image.alpha_composite(im.convert('RGBA'), cap).convert('RGB'), (0, 0))
     aire_grano(im, 3)
     logo_tl(im, 'horizontal-navy')
-    y = titulo(im, M, 332, [[('Quién te ', 'n'), ('enseña.', 'g', {'barra': 'lila', 'texto': 'navy'})]], 92, 'navy', lh=1.1)
+    y = titulo(im, M, 332, [[('Quién te ', 'n'), ('enseña.', 'g', {'texto': '#2830B0'})]], 92, 'navy', lh=1.1)
     yy = 520
     B.diamante(im, M + 16, yy + 30, 15, 'azul_electrico')
     texto(im, (M + 56, yy), 'Médica y cirujana desde 2015.', hel('bold', 44), 'navy')
