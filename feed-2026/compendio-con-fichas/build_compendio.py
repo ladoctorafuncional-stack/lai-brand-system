@@ -38,7 +38,7 @@ def l1():
     im = B.lienzo('c1440', 'indigo_hondo')
     im.paste(foto_mono(HERE + '/assets/medico-pensando.jpg', (0.47, 0.5)), (0, 0))
     B.velo(im, (0, 0, W, 520), 'indigo_hondo', desde=235, hasta=0)
-    B.velo(im, (0, 440, W, H), 'indigo_hondo', desde=0, hasta=255); B.velo(im, (0, 760, W, 1100), 'indigo_hondo', desde=120, hasta=200)
+    B.velo(im, (0, 440, W, H), 'indigo_hondo', desde=0, hasta=255)
     L.aire_grano(im); L.logo_tl(im)
     capsula(im, M, 770, 'PARA MÉDICOS')
     y = titulo2(im, M, 880, [[('¿Eso se probó', 84, 'n', {})], [('en humanos?', 128, 'g', {'texto': 'cian'})]], 'blanco', lh=1.1)
@@ -106,7 +106,7 @@ def l4():
 def l5():
     im = B.lienzo('c1440', 'gris_fondo'); im.paste(B.degradado((W, H), 'editorial_claro'), (0, 0))
     L.aire_grano(im, 3); L.logo_tl(im, 'horizontal-navy')
-    y = titulo2(im, M, 400, [[('Lo que ', 88, 'n', {}), ('no', 150, 'g', {'barra': 'lila', 'texto': 'navy', 'radio': 90, 'padx': 34})], [('incluye.', 88, 'n', {})]], 'navy', lh=1.12)
+    y = titulo2(im, M, 400, [[('Lo que     ', 88, 'n', {}), ('no', 150, 'g', {'barra': 'lila', 'texto': 'navy', 'radio': 90, 'padx': 34})], [('incluye.', 88, 'n', {})]], 'navy', lh=1.12)
     B.diamante(im, M + 14, y + 82, 14, 'azul_electrico')
     y2 = B.parrafo(im, (M + 56, y + 48), 'Clases, práctica ni certificado: eso es la Formación.', hel('bold', 46), 'navy', ancho_max=CW - 56, interlinea=1.35)
     cy0 = y2 + 70
