@@ -814,6 +814,55 @@ def margen(im):
     Solo el pie (@usuario, web, cápsula) vive en la banda del margen inferior, centrado y dentro de los márgenes laterales."""
     return round(0.10 * min(im.size))
 
+_APARTE = {}
+def aparte(im, txt):
+    """Declara que el renglón `txt` abre OTRO bloque de título (F13 no lo mide contra el renglón de arriba)."""
+    _APARTE.setdefault(id(im), set()).add(txt)
+
+def _espaciado(im):
+    """F13 — regla 16 (28-dic-2026), posts y carruseles de la academia. Tinta a 1080 px: renglones del título 17 ±3 ·
+    título → párrafo 36 ±4 · renglones del párrafo 14 ±4. Con barra de resaltado se mide hasta el borde de la barra."""
+    import numpy as _np
+    W, H = im.size; k = W / 1080; f = []; A = _np.asarray(im.convert('RGB')).astype(int)
+    reg = [r for r in _REG.get(id(im), []) if r['tipo'] not in ('logo', 'rotulo') and r['caja'][1] < H - margen(im) and r['txt'].strip()]
+    def _bordes(r):
+        """tinta del renglón; si va sobre una barra lisa, los bordes de la barra"""
+        x0, y0, x1, y1 = r['caja']; xb = max(0, x0 - 6)
+        if r['color'] is None: return y0, y1
+        ref = A[(y0 + y1) // 2, xb]; col = A[:, xb]
+        def _recorre(y, paso):
+            n = 0
+            while 0 <= y + paso < H and _np.abs(col[y + paso] - ref).sum() <= 12 and n <= 60 * k: y += paso; n += 1
+            return y, n <= 60 * k
+        a, oka = _recorre(y0, -1); b, okb = _recorre(y1 - 1, 1)
+        lisa = (_np.abs(col[y0:y1] - ref).sum(1) <= 12).all()
+        return (a, b + 1) if lisa and oka and okb else (y0, y1)
+    def _filas(rs, barra):
+        out = []
+        for r in sorted(rs, key=lambda r: r['caja'][1]):
+            a, b = _bordes(r) if barra else (r['caja'][1], r['caja'][3])
+            if out and min(b, out[-1][1]) - max(a, out[-1][0]) > .5 * min(b - a, out[-1][1] - out[-1][0]):
+                o = out[-1]; out[-1] = (min(a, o[0]), max(b, o[1]), min(o[2], r['caja'][0]), max(o[3], r['caja'][2]), o[4])
+            else: out.append((a, b, r['caja'][0], r['caja'][2], r['txt']))
+        return out
+    ti = _filas([r for r in reg if r['tam'] / k >= 44], True)
+    pa = _filas([r for r in reg if 27 < r['tam'] / k < 44], False)
+    ap = _APARTE.get(id(im), set())
+    solapa = lambda a, b: min(a[3], b[3]) - max(a[2], b[2]) > 4
+    for a, b in zip(ti, ti[1:]):
+        g = (b[0] - a[1]) / k
+        if solapa(a, b) and b[4] not in ap and not 13.5 <= g <= 20.5:
+            f.append(f"F13 aire entre renglones del título «{a[4][:18]}» / «{b[4][:18]}»: {g:.0f}px, debe ser 17 ±3" + (" (si son dos bloques distintos: aparte(im, texto))" if g >= 90 else ""))
+    sig = [p for p in pa if ti and p[0] >= ti[-1][1] - 2]
+    if sig:
+        g = (sig[0][0] - ti[-1][1]) / k
+        if g > 130: f.append(f"F13 aviso título→párrafo: {g:.0f}px; confirmar que el párrafo va anclado aparte a propósito")
+        elif not 31.5 <= g <= 40.5: f.append(f"F13 título→párrafo: {g:.0f}px, debe ser 36 ±4")
+    for a, b in zip(pa, pa[1:]):
+        g = (b[0] - a[1]) / k
+        if solapa(a, b) and g < 30 and not 9.5 <= g <= 18.5: f.append(f"F13 aire entre renglones del párrafo: {g:.0f}px, debe ser 14 ±4")
+    return f
+
 def auditar(im, social=True, pie_y=None):
     """Revisa la pieza con lo que registraron texto()/parrafo()/rico()/poner_logo(). Devuelve lista de fallos.
     F1 piso (a 1080 de ancho): ningún texto < 20 px (pie/aclaratorios (*)); rótulos/antetítulos ≥ 24; cuerpo ≥ 27
@@ -868,6 +917,7 @@ def auditar(im, social=True, pie_y=None):
             if bajo:
                 t0 = min(bajo, key=lambda r: r['caja'][1]); g = t0['caja'][1] - lg['caja'][3]; hl = lg['caja'][3] - lg['caja'][1]
                 if g < hl: f.append(f"F10 logo muy cerca del texto «{t0['txt'][:18]}»: {g/k:.0f}px < alto del logo ({hl/k:.0f}px)")
+    if social and H / W < 1.6: f += _espaciado(im)      # las historias tienen su propia regla
     # F11 — regla 13 (28-dic-2026): el logo y el texto nunca van sobre una cara (ojos, nariz, boca). Se mueve o reencuadra la foto.
     if social:
         try:
