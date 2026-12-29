@@ -8,7 +8,7 @@ description: "Motor de diseño gráfico del Longevity Academic Institute (LAI) �
 Carga `lai-design-system` y trabaja sobre `brand.py`. Nada se diseña "a ojo": la paleta, las fuentes y los componentes salen del motor.
 
 ## ⭐⭐ CORRECCIONES DE LA DRA. 28-dic-2026 (manda sobre lo anterior si choca)
-Leer `references/CORRECCIONES-28-DIC-2026.md` (incluye las del 23 al 28; el auditor ya bloquea el aire entre renglones y la distancia logo–título, F10): logo de historia en esquina superior (nunca en el centro ni sobre el texto), foto a sangre sin panel a media pieza, sin portadas inclinadas «como revista», renglones de titular juntos y parejos, menos degradados en academia. Esto reemplaza el «panel de vidrio a media pieza» del punto 5 de abajo cuando se trata de historias.
+⛔ **29-dic-2026: las piezas ya NO llevan cápsula de contacto (web/WhatsApp)**; esto manda sobre cualquier mención de esa cápsula más abajo. Leer `references/CORRECCIONES-28-DIC-2026.md` (incluye las del 23 al 28; el auditor ya bloquea el aire entre renglones y la distancia logo–título, F10): logo de historia en esquina superior (nunca en el centro ni sobre el texto), foto a sangre sin panel a media pieza, sin portadas inclinadas «como revista», renglones de titular juntos y parejos, menos degradados en academia. Esto reemplaza el «panel de vidrio a media pieza» del punto 5 de abajo cuando se trata de historias.
 
 ## ⭐⭐ REGLAS DE LECTURA, MÁRGENES, CONTRASTE Y RITMO DEL FEED (10-oct-2026). Regla dura de la Dra.
 Hay que leer `references/correcciones-2026-10-10/REGLAS-10-OCT-2026.md` y sus capturas anotadas antes de diseñar. Para LAI:

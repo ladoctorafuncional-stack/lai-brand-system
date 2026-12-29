@@ -1,5 +1,8 @@
 # Reglas de lectura, márgenes, contraste y ritmo del feed: correcciones de la Dra. Carolina (10-oct-2026)
 
+> ⛔ **ACTUALIZADO 29-dic-2026: ya NO hay cápsula de contacto en las piezas** (ver `CORRECCIONES-28-DIC-2026.md`, sección «SIN CÁPSULA DE CONTACTO»). Donde esta regla la menciona (piso de texto, altura H − 1,2 × margen, banda del margen inferior), el elemento se elimina; el tamaño mínimo de texto se mantiene.
+
+
 La Dra. revisó en el celular las piezas ya publicadas en los tres perfiles (LCI, Carolina Rodríguez MD y LAI) y anotó qué falla y qué está bien. En esta carpeta están sus capturas anotadas: el número del archivo indica a qué regla corresponde. **Estas reglas valen para todas las piezas gráficas de las tres marcas**: post, carrusel, story, reel, portada, banner y highlight.
 
 ## 1. Zona segura: margen igual al 10 % del lado más corto, en los cuatro lados
