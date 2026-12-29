@@ -10,7 +10,7 @@ def coefs(src, dst):
     for (x, y), (u, v) in zip(dst, src):
         A += [[x, y, 1, 0, 0, 0, -u*x, -u*y], [0, 0, 0, x, y, 1, -v*x, -v*y]]; b += [u, v]
     return np.linalg.solve(np.array(A, float), np.array(b, float))
-def caja3d(im, nombre, nx, by, A, theta=30, k=0.2, prof=0.21, tint=(0.95, 0.975, 1.02)):
+def caja3d(im, nombre, nx, by, A, theta=30, k=0.2, prof=0.21, tint=(0.95, 0.975, 1.02), rmax=None):
     """Caja de producto en 3/4: frente = foto real (deformada en perspectiva), canto derecho y tapa lisos del color del cartón.
     (nx, by) = esquina frontal inferior (la más cercana a cámara)."""
     p = Image.open(PROD + nombre).convert('RGB'); pw, ph = p.size
@@ -49,13 +49,14 @@ def caja3d(im, nombre, nx, by, A, theta=30, k=0.2, prof=0.21, tint=(0.95, 0.975,
     can.paste(fr, (0, 0), mk)
     # reflejo tenue en la mesa brillante
     rf = can.crop((0, int(P(BR)[1] - Hh - dyf - 4), cw, int(P(BR)[1] + 2))).transpose(Image.FLIP_TOP_BOTTOM)
-    rf = rf.crop((0, 0, cw, int(Hh * 0.5)))
+    rf = rf.crop((0, 0, cw, int(Hh * 0.5) if rmax is None else int(rmax)))
     ra = np.asarray(rf).astype(float); ra[..., 3] *= np.linspace(0.20, 0, rf.height)[:, None]
     rf = Image.fromarray(ra.astype('uint8')).filter(ImageFilter.GaussianBlur(2.2))
     out = Image.new('RGBA', (cw, ch), (0, 0, 0, 0)); out.alpha_composite(rf, (0, int(P(BR)[1]) + 1)); out = Image.alpha_composite(out, can)
     # mismo enfoque/grano que la escena
     out = out.filter(ImageFilter.GaussianBlur(0.55))
     bg = im.convert('RGBA'); bg.alpha_composite(out, (ox, oy)); im.paste(bg.convert('RGB'))
+    print('  [medida] borde derecho producto', round(max(BRb[0], TRb[0]), 1), 'izq', round(BL[0], 1), 'y sombra/reflejo hasta', int(by + 1 + (int(Hh * 0.5) if rmax is None else rmax)))
     return (ox, oy, ox + cw, oy + ch), (BL, BR, TL, TR, TRb)
 def l2e():
     S = 2.66; x0, y0 = 700, 467

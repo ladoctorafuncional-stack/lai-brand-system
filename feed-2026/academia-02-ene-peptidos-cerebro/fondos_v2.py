@@ -29,6 +29,8 @@ def oscura(path, escala, cx, cy, sharp=True):
     im = Image.open(path).convert('RGB'); s = escala
     im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
     if sharp: im = im.filter(ImageFilter.UnsharpMask(1.4, 70, 2))
+    if im.width < W:   # la foto no llega al borde: se prolonga con su propia última columna (sin IA)
+        a = np.asarray(im); im = Image.fromarray(np.concatenate([a, np.repeat(a[:, -1:], W - im.width, 1)], 1))
     ox = round(W / 2 - cx * s); oy = round(H / 2 - cy * s)
     ox = min(0, max(W - im.width, ox)); oy = min(0, max(H - im.height, oy)); return im.crop((-ox, -oy, -ox + W, -oy + H))
 if __name__ == '__main__':
