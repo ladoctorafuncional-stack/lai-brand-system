@@ -52,18 +52,18 @@ def base(im, dark): L.aire_grano(im, 2); L.logo_tl(im, 'horizontal-blanco' if da
 def m2():     # claro: glóbulos rojos, columna de texto sobre el blanco de la foto
     im = pic2(src(137), (.5, .5), viv=.85); base(im, False)
     y = tit(im, M, 430, [[('78.241', 132, 'g', {'texto': '#2830B0'})]], 'navy')
-    y = par(im, y + 14, 'personas con diabetes tipo 2. Con metformina sobrevivieron más que controles sin diabetes [1].', 'navy', 34, 380, 330, 1.3)
+    y = par(im, y - 14, 'personas con diabetes tipo 2. Con metformina sobrevivieron más que controles sin diabetes [1].', 'navy', 34, 380, 330, 1.3)
     ref(im, y + 28, R1, 'navy', 380); return im
 def m3():     # oscuro: pastillas sobre pizarra (sin personas); columna de texto sobre la pizarra limpia
     im = pic2(src(128), (.5, .5), viv=.75); B.velo(im, (0, 0, W, H), 'indigo_hondo', desde=70, hasta=70); base(im, True)
     y = tit(im, M, 400, [[('1,32', 170, 'g', {'texto': 'cian'})]], 'blanco')
-    y = par(im, y + 18, 'En Dinamarca pasó lo contrario: más mortalidad que sin diabetes (IRR ajustada; IC 95 %: 1,16 a 1,50) [3].', 'blanco', 34, 400, 330, 1.3)
+    y = par(im, y + 7, 'En Dinamarca pasó lo contrario: más mortalidad que sin diabetes (IRR ajustada; IC 95 %: 1,16 a 1,50) [3].', 'blanco', 34, 400, 330, 1.3)
     y = B.parrafo(im, (M, y + 12), 'Los dos son observacionales.', hel('bold', 34), 'menta', ancho_max=400, interlinea=1.3)
     ref(im, y + 26, R3, 'blanco', 400); return im
 def m4():
     im = pic2(src(79), (.9, .0), viv=.75, flip=True, escala=max(W/Image.open(src(79)).width, H/Image.open(src(79)).height)*1.3); vu(im, 360, 125); vd(im, 760, 1000, 205); base(im, True)
     y = tit(im, M, 910, [[('12 semanas', 136, 'g', {'texto': 'cian'})]], 'blanco')
-    y = par(im, y + 18, 'En mayores atenuó la mejoría del VO2 máx con ejercicio. Ensayo aleatorizado, 53 participantes [4].', 'blanco', 36, 880)
+    y = par(im, y - 8, 'En mayores atenuó la mejoría del VO2 máx con ejercicio. Ensayo aleatorizado, 53 participantes [4].', 'blanco', 36, 880)
     ref(im, y + 22, R4, 'blanco'); return im
 def m5():
     im = pic2(src(119), (.5, .5), viv=.9); vd(im, 860, 1060, 190); base(im, True)
