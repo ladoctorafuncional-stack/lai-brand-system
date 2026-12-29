@@ -81,3 +81,8 @@ Se leen antes de diseñar, junto con `REGLAS-10-OCT-2026.md` y el bloque «Antes
 
 ## Tema de la pieza visible en la foto de cada lámina (29-dic-2026)
 En un carrusel, el tema (cerebro, hígado, músculo, etc.) se ve en la foto de **cada** lámina, no solo en la portada. Una lámina con fondo de solo degradado y el producto pegado encima se rechaza («¿cuál cerebro?»). Modelo aprobado: metformina v4 — foto a sangre en cada lámina, texto directo encima en zona limpia (columna ≈ 440–500 px a la izquierda, sujeto a la derecha), claras y oscuras alternadas. Si hay caja de producto, va DENTRO de la foto: apoyada en la superficie (plana si la foto es cenital, de pie si es a la altura del ojo), misma luz, sombra de contacto y escala creíble; si la foto no tiene superficie, se continúa su propio fondo hacia una mesa oscura lisa y se avisa.
+
+## El producto va grande y protagonista; si se nombra un módulo, se muestra la plataforma en un computador (29-dic-2026)
+- Cajas, frascos y viales de producto en láminas con foto: grandes y protagonistas (≈ 350–480 px de lado), aunque tapen un poco la foto (el cerebro). Nunca sobre texto, logo ni referencias; apoyados en la foto con sombra y sin redibujar la etiqueta original. El reflejo (si lo hay) se corta antes de las referencias.
+- Cuando la pieza mencione un módulo del curso, se muestra la plataforma en un portátil realista y nítido (captura del aula renderizada en alta resolución, textos sin cambiar), con la pantalla en perspectiva correcta. Fuente: sección «Así se ve el aula por dentro» de `sitio-web/curso` (Módulo 04 · Lección 3).
+- Cifras gancho sobre fondo oscuro: color de la paleta (cian #00F6E3); el rojo #FF3131 no alcanza contraste sobre navy oscuro.

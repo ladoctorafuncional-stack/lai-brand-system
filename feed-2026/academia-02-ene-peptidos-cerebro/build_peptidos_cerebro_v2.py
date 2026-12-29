@@ -82,7 +82,7 @@ def de_pie(im, nombre, cx, by, w, osc=False, rot=0.0):
     """Producto recortado (frasco + caja) de pie sobre la superficie: sombra de contacto y reflejo tenue."""
     p = Image.open(PROD + nombre).convert('RGBA'); p = p.resize((w, round(p.height * w / p.width)), Image.LANCZOS)
     pad = 70; can = Image.new('RGBA', (p.width + 2 * pad, p.height * 2 + 2 * pad), (0, 0, 0, 0)); a = p.split()[3]
-    rf = p.transpose(Image.FLIP_TOP_BOTTOM); ra = np.asarray(rf).astype(float); ra[..., 3] *= np.linspace(.22 if osc else .12, 0, rf.height)[:, None]
+    rf = p.transpose(Image.FLIP_TOP_BOTTOM); ra = np.asarray(rf).astype(float); ra[..., 3] *= np.clip(1 - np.arange(rf.height) / 34.0, 0, 1)[:, None] * (.22 if osc else .12)
     can.alpha_composite(Image.fromarray(ra.astype('uint8')).filter(ImageFilter.GaussianBlur(1.5)), (pad, pad + p.height + 2))
     cs = Image.new('RGBA', can.size, (0, 0, 0, 0)); d = ImageDraw.Draw(cs); d.ellipse([pad + 4, pad + p.height - 9, pad + p.width - 4, pad + p.height + 9], fill=(0, 0, 8, 230 if osc else 150))
     can = Image.alpha_composite(can, cs.filter(ImageFilter.GaussianBlur(7))); can.alpha_composite(p, (pad, pad))
@@ -128,40 +128,45 @@ def slides(only=()):
         bg = clara('cerebro-anatomico-base.jpg', 600, (222, 276, 1118, 1064), 910, 760, 1)
         out[2] = lamina(2, False, bg, 'CEREBROLYSIN · DEMENCIA VASCULAR', [('0,36', 180, '#2830B0')],
             'Mejoría cognitiva combinada (SMD; IC 95 %: 0,13 a 0,58) en 3 ensayos con 420 personas. Certeza muy baja [1].', 'Hay señal.\nFalta un ensayo que la confirme.', ['1. ' + R1], 440, None,
-            objeto=lambda im: plano(im, 'cerebrolysin.png', 640, 1060, 380, -2))
+            objeto=lambda im: plano(im, 'cerebrolysin.png', 585, 1010, 480, -2))
 
     if not only or 3 in only:
         # 3 ·     ictus — oscura: resonancia a la derecha, el lado izquierdo se funde con su propio azul noche; caja de pie sobre mesa oscura
         mri = Image.new('RGB', (W, H), (14, 12, 50)); src = Image.open(BK + 'resonancia-cerebral.jpg').convert('RGB')
         m = np.ones((src.height, src.width)); xr = np.arange(src.width); ra = np.clip((xr - 200) / 520, 0, 1); ra = ra * ra * (3 - 2 * ra); m = np.tile(ra, (src.height, 1))
         mri.paste(src, (190, 0), Image.fromarray((m * 255).astype('uint8'))); mri = piso_oscuro(mri, 1000, 1250)
-        out[3] = lamina(3, True, mri, 'CEREBROLYSIN · ICTUS ISQUÉMICO AGUDO', [('2,39', 180, '#FF7A7A')],
+        out[3] = lamina(3, True, mri, 'CEREBROLYSIN · ICTUS ISQUÉMICO AGUDO', [('2,39', 180, 'cian')],
             'Riesgo relativo de eventos adversos graves no fatales (IC 95 %: 1,10 a 5,23). El total de eventos graves no cambió: RR 1,16 (0,81 a 1,66). Sin beneficio en mortalidad: RR 0,96 (0,65 a 1,41) [2].', 'La misma molécula,\notra indicación, otra respuesta.', ['2. ' + R2], 500, None, bsz=31,
-            veil=lambda im: veil_2d(im, 380, 800, .62), objeto=lambda im: caja3d(im, 'cerebrolysin.png', 1010, 1215, 330))
+            veil=lambda im: veil_2d(im, 380, 800, .62), objeto=lambda im: caja3d(im, 'cerebrolysin.png', 1000, 1215, 420))
 
     if not only or 4 in only:
         # 4 ·     Cortexin — clara, ojo de cámara: caja de pie en primer plano
         bg = clara('cerebro-anatomico-lateral.jpg', 570, (295, 367, 1491, 1424), 910, 745, 1)
         out[4] = lamina(4, False, bg, 'CORTEXIN · DETERIORO COGNITIVO VASCULAR', [('201', 180, '#2830B0')],
             'Pacientes en un ensayo de 2026, doble ciego y controlado con placebo. Con la dosis más alta mejoraron MoCA y MMSE a los 30 y 60 días [3]. En 2021, una revisión solo había encontrado un ensayo, con 80 personas [4].', 'La señal creció.\nFalta que otro equipo la confirme.', [R3, R4], 480, None, bsz=31, csz=34,
-            objeto=lambda im: caja3d(im, 'cortexin.png', 985, 1160, 270))
+            objeto=lambda im: caja3d(im, 'cortexin.png', 1010, 1165, 360))
 
     if not only or 5 in only:
         # 5 ·     Semax — oscura: neuronas a sangre, velo a la izquierda, frasco y caja de pie sobre mesa oscura
         neu = piso_oscuro(oscura(NEU, 1440 / 1024, 382, 512), 1000, 1250)
         out[5] = lamina(5, True, neu, 'SEMAX', [('Mucha biología,', 64, 'blanco'), ('pocos ensayos.', 88, 'cian')],
             'En hipocampo de rata aumentó la proteína BDNF hasta 1,4 veces [5]. En 110 pacientes en rehabilitación tras un ictus se asoció con más BDNF en plasma y mejor índice de Barthel [6].', None, [R5, R6], 520, None,
-            veil=lambda im: veil_2d(im, 540, 1010, .86), objeto=lambda im: de_pie(im, 'semax.png', 900, 1190, 230, True))
+            veil=lambda im: veil_2d(im, 540, 1010, .86), objeto=lambda im: de_pie(im, 'semax.png', 880, 1185, 310, True))
 
     if not only or 6 in only:
         # 6 ·     Selank — clara, vista cenital: caja plana
         bg = clara('cerebro-anatomico-inferior-2.jpg', 470, (277, 182, 1075, 1149), 885, 760, 1)
         out[6] = lamina(6, False, bg, 'SELANK', [('60 pacientes', 68, 'navy'), ('no cierran', 104, '#2830B0'), ('la pregunta.', 68, 'navy')],
             'Un estudio lo comparó con fenazepam en trastornos fóbico-ansiosos y somatomorfos, y describió efecto ansiolítico [7]. Es pequeño y está publicado en ruso.', 'Interesante no es lo\nmismo que demostrado.', [R7], 500, None,
-            objeto=lambda im: plano(im, 'selank.png', 670, 1105, 370, -2))
+            objeto=lambda im: plano(im, 'selank.png', 610, 1085, 450, -2))
 
+    if not only or 7 in only:
+        from portatil_v2 import render
+        im = P0.l7(); r = render(Image.open('' + os.path.dirname(os.path.abspath(__file__)) + '/assets/aula-modulo04-alta.png'), yaw=-12, pitch=7, ancho_final=740)
+        if r.height > 490: r = r.resize((round(r.width * 490 / r.height), 490), Image.LANCZOS)
+        b = im.convert('RGBA'); b.alpha_composite(r, ((W - r.width) // 2, 315)); im.paste(b.convert('RGB')); out[7] = im
     return out
 if __name__ == '__main__':
     only = [int(a) for a in sys.argv[1:]]
     for k, im in slides(only).items():
-        B.guardar(im, f'{OUT}/v2-{k:02d}.png')
+        B.guardar(im, f'{OUT}/v3-{k:02d}.png')
