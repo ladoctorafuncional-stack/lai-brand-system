@@ -11,7 +11,7 @@ P = open('/tmp/claude-0/s/972431650956/scratchpad/allp.txt').read().split('\n')
 def src(i): return P[i]
 SC = '/tmp/claude-0/s/972431650956/scratchpad/dr/'
 OUTM = HERE + '/../academia-30-dic-metformina/out'; OUTA = HERE + '/../academia-08-10-ene/out'
-def pic2(path, centro=(.5, .5), crop=None, viv=.62, flip=False, tri=False, escala=None):
+def pic2(path, centro=(.5, .5), crop=None, viv=.62, flip=False, tri=False, escala=None, acad=False):
     """foto a sangre 1080x1440 con su color (mezcla con el tinte índigo de LAI); tri=True para fuentes en B/N (tritono índigo-azul-lila)"""
     img = Image.open(path).convert('RGB')
     if crop: w, h = img.size; img = img.crop((int(crop[0]*w), int(crop[1]*h), int(crop[2]*w), int(crop[3]*h)))
@@ -19,6 +19,7 @@ def pic2(path, centro=(.5, .5), crop=None, viv=.62, flip=False, tri=False, escal
     cx = max(0, min(n.width - W, round(centro[0]*n.width - W/2))); cy = max(0, min(n.height - H, round(centro[1]*n.height - H/2)))
     c = n.crop((cx, cy, cx + W, cy + H))
     if flip: c = c.transpose(Image.FLIP_LEFT_RIGHT)
+    if acad: return B.tinte_academia(c)
     if tri: return B.tritono(c, sombra='#1B1464', medio='#6E78F0', luz='#F2F2FF')
     tint = B.tritono(c, sombra='#1B1464', medio='#3640D7', luz='#FFFFFF')
     return Image.blend(tint, c, viv)
@@ -84,21 +85,21 @@ def e7():
     par(im, y + 34, 'Pesos colombianos. Hasta las 11:59 p. m. Cursos solo para médicos titulados.', 'blanco', 27, CW, 560, 1.28); return im
 # ───────── 8, 9, 10 ENE ─────────
 def a1():
-    im = pic2('/home/user/lai-brand-system/feed-2026/compendio-con-fichas/assets/medico-pensando.jpg', (.6, .5), viv=.7); vd(im, 760, 1010, 205); base(im, True)
+    im = pic2('/home/user/lai-brand-system/feed-2026/compendio-con-fichas/assets/medico-pensando.jpg', (.6, .5), viv=.7, acad=True); vd(im, 760, 1010, 205); base(im, True)
     tit(im, M, 960, [[('Mejoró el examen.', 84, 'n', {})], [('¿Y el paciente?', 124, 'g', {'texto': 'cian'})]], 'blanco'); return im
 def a2():
-    _i29 = Image.open(src(29)); im = pic2(src(29), (1.0, .5), viv=.85, flip=True, escala=max(W/_i29.width, H/_i29.height)*1.4); vd(im, 700, 960, 205); base(im, True)
+    _i29 = Image.open(src(29)); im = pic2(src(29), (1.0, .5), viv=.85, flip=True, acad=True, escala=max(W/_i29.width, H/_i29.height)*1.4); vd(im, 700, 960, 205); base(im, True)
     y = tit(im, M, 880, [[('La idea', 84, 'n', {})], [('sonaba bien.', 140, 'g', {'texto': 'cian'})]], 'blanco', gap=-2)
     par(im, y + 9, 'Después de un infarto, suprimir las extrasístoles debía evitar muertes súbitas. Encainida y flecainida las suprimían.', 'blanco', 38, 850); return im
 def a3():
-    im = pic2(FB + 'nuevas-2026-10-25/Gemini_Generated_Image_f80r88f80r88f80r.jpg', (.5, .5), viv=.85); vu(im, 640, 205); base(im, True)
+    im = pic2(FB + 'nuevas-2026-10-25/Gemini_Generated_Image_f80r88f80r88f80r.jpg', (.5, .5), viv=.85, acad=True); vu(im, 640, 205); base(im, True)
     f1, f2 = lat('bold', 190), lat('regular', 60); gap = 26; y0 = 534
     w1, w2 = ancho_texto('63', f1), ancho_texto('frente a', f2); x = M
     texto(im, (x, y0), '63', f1, 'cian', anclaje='ls'); x += w1 + gap; texto(im, (x, y0), 'frente a', f2, 'blanco', anclaje='ls'); x += w2 + gap; texto(im, (x, y0), '26', f1, 'cian', anclaje='ls')
     y = par(im, y0 + 32, 'Muertes con el fármaco y con placebo, entre 1.498 pacientes seguidos 10 meses en promedio [1].', 'blanco', 36, 880)
     ref(im, y + 24, 'Echt DS, et al. N Engl J Med. 1991;324(12):781-8. doi:10.1056/NEJM199103213241201'.join(['[1] ', '']), 'blanco', 430); return im
 def a4():
-    im = pic2(src(74), (.5, .5), viv=.8, flip=True); vu(im, 440, 200); vd(im, 800, 1040, 205); base(im, True)
+    im = pic2(src(74), (.5, .5), viv=.8, flip=True, acad=True); vu(im, 440, 200); vd(im, 800, 1040, 205); base(im, True)
     y = tit(im, M, 960, [[('Un desenlace subrogado', 60, 'n', {})], [('no es el desenlace.', 96, 'g', {'barra': 'cian', 'texto': 'indigo_hondo'})]], 'blanco', gap=29)
     par(im, y + 3, 'Antes de formular, pregunta qué midió el estudio: un marcador o lo que le importa a tu paciente.', 'blanco', 36, 880); return im
 def b1():
@@ -115,8 +116,8 @@ def b3():
     y = tit(im, M, 400, [[('Trae', 84, 'n', {})], [('tu caso difícil.', 124, 'g', {'texto': 'cian'})]], 'blanco')
     par(im, y + 24, 'Reserva en el enlace del perfil.', 'menta', 42); return im
 def c1():
-    im = pic2(src(127), (.5, .5), tri=True); vd(im, 800, 1050, 215); base(im, False)
-    y = tit(im, M, 960, [[('¿Qué molécula quieres que', 60, 'n', {})], [('leamos en enero?', 104, 'g', {'texto': 'cian'})]], 'blanco')
+    im = pic2(src(127), (.5, 1.0), tri=True); vd(im, 800, 1050, 215); base(im, False)
+    y = tit(im, M, 1000, [[('¿Qué molécula quieres que', 60, 'n', {})], [('leamos en enero?', 104, 'g', {'texto': 'cian'})]], 'blanco')
     par(im, y + 26, 'Escríbela en los comentarios.', 'menta', 42); return im
 if __name__ == '__main__':
     sel = sys.argv[1:]
