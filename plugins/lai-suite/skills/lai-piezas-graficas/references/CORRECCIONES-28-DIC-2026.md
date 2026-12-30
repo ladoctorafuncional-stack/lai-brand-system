@@ -92,3 +92,5 @@ En un carrusel, el tema (cerebro, hígado, músculo, etc.) se ve en la foto de *
 - **Deja de valer** todo lo que pedía esa cápsula: «cápsula de contacto a H − 1,2 × margen», la barra de contacto de historias (y=1755), la banda del margen inferior reservada para ella y «cápsula de contacto en todas las piezas». Al quitarla, el espacio se reparte entre el contenido (no se deja un hueco vacío al pie); las referencias [n] siguen en su zona.
 - **No cambia** el piso tipográfico: sigue siendo 19 px (LCI) / el mínimo que fije cada regla; solo se elimina el elemento, no el tamaño mínimo. Las cápsulas de resaltado de texto de la academia (p. ej. «CEREBROLYSIN · DEMENCIA VASCULAR») NO son la cápsula de contacto y se mantienen.
 - Excepción: solo si la Dra. la pide expresamente para una pieza concreta (documentos, firma de correo, carnet y membretes no son piezas de redes y no se tocan).
+
+- Confirmado por la Dra. (30-dic-2026): la regla «sin cápsula de contacto» aplica también a historias y portadas.
