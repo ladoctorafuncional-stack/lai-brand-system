@@ -94,3 +94,8 @@ En un carrusel, el tema (cerebro, hígado, músculo, etc.) se ve en la foto de *
 - Excepción: solo si la Dra. la pide expresamente para una pieza concreta (documentos, firma de correo, carnet y membretes no son piezas de redes y no se tocan).
 
 - Confirmado por la Dra. (30-dic-2026): la regla «sin cápsula de contacto» aplica también a historias y portadas.
+
+## Fotos del lote: usar siempre las aprobadas, no las del primer recorte (1-ene-2027)
+- Al rehacer piezas sobre una versión aprobada, `FEB_SRC` debe apuntar a los recortes de esa versión (práctica feb: `feb/v3`, idénticos a los que generan `recortar_fotos.py` con los originales del Drive), nunca a la carpeta de los recortes iniciales. Comparar cada lámina con la versión aprobada antes de entregar.
+- Interlineado del título: el aire se mide hasta la altura de una letra ALTA («Hl»), no hasta la «o»; si el gancho no tiene ascendentes («por grupo.», «es en marzo.»), se usa esa altura de referencia. El auditor F13 marca falso positivo en esos renglones (mide hasta la x-height): queda documentado.
+- Logo: ni sobre mano, cara, pelo ni ropa clara; comprobar el recorte a 100 % en historias.

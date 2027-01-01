@@ -45,8 +45,8 @@ def parrafo_runs(runs, fnt_for, maxw, min_w=480):
 class Bloque:
     """Compone el texto de una pieza como una lista de renglones con su y; mide, ancla el bloque por abajo y dibuja."""
     def __init__(s): s.items = []
-    def titulo(s, txt, tam, color, gancho=False, barra=None, gap=17, antes=None):
-        s.items.append(dict(k='t', txt=txt, tam=tam, color=color, barra=barra, gap=gap, antes=antes)); return s
+    def titulo(s, txt, tam, color, gancho=False, barra=None, gap=17, antes=None, alto=False):
+        s.items.append(dict(k='t', txt=txt, tam=tam, color=color, barra=barra, gap=gap, antes=antes, alto=alto)); return s
     def par(s, runs, tam, color='blanco', maxw=CW, antes=36, lead=1.33, peso='regular'):
         if isinstance(runs, str): runs = [(runs, peso, color)]
         s.items.append(dict(k='p', runs=runs, tam=tam, maxw=maxw, antes=antes, lead=lead)); return s
@@ -55,7 +55,7 @@ class Bloque:
         prev_bot = None; prev = None
         for it in s.items:
             if it['k'] == 't':
-                f = lat('bold', it['tam']); bb = f.getbbox(it['txt'], anchor='ls'); top, bot = bb[1], max(bb[3], 0); aire = 17 if it['barra'] else 0
+                f = lat('bold', it['tam']); bb = f.getbbox(it['txt'], anchor='ls'); top, bot = (min(bb[1], f.getbbox('Hl', anchor='ls')[1]) if it.get('alto') else bb[1]), max(bb[3], 0); aire = 17 if it['barra'] else 0   # el aire se mide hasta la altura de una letra ALTA (no de la «o»)
                 if prev is None: base = -top + aire
                 else:
                     pb = prev['bot_x']                       # borde inferior (tinta o barra) del elemento anterior
@@ -132,7 +132,7 @@ def carrusel(n):
         b = Bloque(); hs = fit('SOLD OUT.', 'bold', CW - 36, 230); ls = min(fit('Práctica de febrero:', 'bold', CW, 100), round(hs * .8))
         b.titulo('Práctica de febrero:', ls, 'blanco'); b.titulo('SOLD OUT.', hs, 'navy', barra='cian', antes=44, gap=17)
         b.par('Próximas fechas en marzo. Medellín.', 40, 'blanco')
-        return pieza('c', SRC + '/c3_raw.jpg', (.5, .5), b, FY, LY, veil_a=185, suave=dict(gamma=1.75, y=(180, 480), alfa=(.68, .22)))
+        return pieza('c', SRC + '/c3_raw.jpg', (0, 0), b, FY, LY, escala=1080 / 2481 * 1.3, veil_a=185, suave=dict(gamma=1.75, y=(180, 480), alfa=(.68, .22)))
     if n == 2:
         b = Bloque(); ls = fit('un volumen de atropina.', 'bold', CW, 72); hs = fit('1 de cada 3', 'bold', CW - 36, 150)
         b.titulo('2.974 médicos calcularon', ls, 'blanco'); b.titulo('un volumen de atropina.', ls, 'blanco')
@@ -147,15 +147,15 @@ def carrusel(n):
         return pieza('c', SRC + '/c2_raw.jpg', (.52, .5), b, FY, LY, veil_a=190)
     if n == 4:
         b = Bloque(); hs = fit('por grupo.', 'bold', CW, 170); ls = min(fit('Máximo 8 médicos', 'bold', CW, 100), round(hs * .8))
-        b.titulo('Máximo 8 médicos', ls, 'blanco'); b.titulo('por grupo.', hs, CY)
+        b.titulo('Máximo 8 médicos', ls, 'blanco'); b.titulo('por grupo.', hs, CY, alto=True)
         b.par('Dos días. 16 horas. El 70 % del tiempo trabajas tú.', 40, 'blanco', lead=1.22)
         return pieza('c', SRC + '/c4_raw.jpg', (.5, .55), b, FY, LY, veil_a=150, suave=dict(gamma=1.75, y=(200, 640), alfa=(.68, .22), x=(300, 1000, .4)))
     if n == 5:
         b = Bloque(); hs = fit('es en marzo.', 'bold', CW, 150); ls = min(fit('El próximo grupo', 'bold', CW, 100), round(hs * .8))
-        b.titulo('El próximo grupo', ls, 'blanco'); b.titulo('es en marzo.', hs, CY)
+        b.titulo('El próximo grupo', ls, 'blanco'); b.titulo('es en marzo.', hs, CY, alto=True)
         b.par('Curso virtual con práctica: $3.060.000 hasta el 7 de enero. Desde el 8, $4.500.000. Enlace en el perfil.', 38, 'blanco')
         b.par('Solo para médicos titulados. No incluye tiquetes ni alojamiento.', 30, 'blanco', antes=32)
-        return pieza('c', SRC + '/c5_raw.jpg', (.5, .5), b, FY, LY, veil_a=165, top_a=140)
+        return pieza('c', SRC + '/c5_raw.jpg', (.5, 1.0), b, FY, LY, escala=.75 * 1.18, veil_a=165, top_a=140)
 
 # ───────── HISTORIAS 1080×1920 (logo desde y=250; bloque anclado a y=1500; franja 1530–1670 libre para el sticker) ─────────
 def historia(n):
@@ -170,10 +170,10 @@ def historia(n):
         b = Bloque(); hs = fit('SOLD OUT.', 'bold', CW - 36, 230); ls = min(fit('Práctica de febrero:', 'bold', CW, 110), round(hs * .8))
         b.titulo('Práctica de febrero:', ls, 'blanco'); b.titulo('SOLD OUT.', hs, 'navy', barra='cian', antes=44, gap=17)
         b.par('Próximas fechas en marzo. Medellín.', 44, 'blanco')
-        return pieza('h', SRC + '/h2_raw.jpg', (.5, .55), b, FY, LY, veil_a=VEIL, top_a=TOP)
+        return pieza('h', SRC + '/h2_raw.jpg', (.5, 0.0), b, FY, LY, escala=1080 / 1140 * 1.2, veil_a=VEIL, top_a=TOP)
     if n == 3:
         b = Bloque(); hs = fit('por grupo.', 'bold', CW, 190); ls = min(fit('Máximo 8 médicos', 'bold', CW, 110), round(hs * .8))
-        b.titulo('Máximo 8 médicos', ls, 'blanco'); b.titulo('por grupo.', hs, CY)
+        b.titulo('Máximo 8 médicos', ls, 'blanco'); b.titulo('por grupo.', hs, CY, alto=True)
         b.par('El 70 % del tiempo trabajas tú.', 44, 'blanco')
         return pieza('h', SRC + '/h3_raw.jpg', (.5, .6), b, FY, LY, veil_a=150, suave=dict(gamma=1.75, y=(260, 760), alfa=(.68, .22)))
     if n == 4:
