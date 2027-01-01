@@ -6,6 +6,7 @@ import sys, os
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE + '/../academia-practica-feb')
 from build_practica_feb import B, L, Bloque, fit, cubrir, veil, CW, M, Image, ancho_texto, lat
 SRC = os.environ.get('RUSA_SRC', '/tmp/claude-0/s/972431650956/scratchpad/rusa'); OUT = HERE + '/out'; os.makedirs(OUT, exist_ok=True)
+RETRATO = HERE + '/../../plugins/lai-suite/skills/lai-design-system/assets/retratos/carolina-sentada.jpg'  # retrato de marca (público), sin ampliar: cover = x0.50
 W, H = 1080, 1440; FY = 1260; CY = 'cian'
 
 def hook(b, lineas, barra, smax, antes=None, gb=17):
@@ -35,13 +36,13 @@ def carrusel(n):
         b = Bloque(); ls = fit('La escuela rusa de péptidos,', 'bold', CW, 64); b.titulo('La escuela rusa de péptidos,', ls, 'blanco')
         hook(b, ['de principio a fin.'], True, 118, antes=44)
         par(b, 'Tres módulos. Y qué tan sólida es la evidencia de cada parte.', 30)
-        return pieza(SRC + '/l1.jpg', b, veil_a=190, logo=('rt', 972, 180, 'vertical-blanco', 170))
+        return pieza(SRC + '/l1.jpg', b, veil_a=190, logo=('rt', 972, 180, 'vertical-blanco', 170), centro=(1, 0), escala=.72)
     if n == 2:
         t = Bloque(); par(t, 'Módulo 4. Cerebro', 34, antes=0, color='menta', peso='bold'); par(t, 'Cerebrolysin, Cortexin, Semax y Selank.', 30, antes=18, maxw=430)
         b = Bloque(); hook(b, ['7 ensayos,', '1.773 personas.'], False, 92, antes=0)
         par(b, 'En ACV isquémico agudo, Cerebrolysin y Cortexin probablemente no cambian la mortalidad. Certeza moderada [1].', 30)
         par(b, '[1] Ziganshina LE, et al. Cochrane. 2023.', 27, antes=22)
-        return pieza(SRC + '/l2.jpg', b, top=dict(b=t, y=388), veil_a=185)
+        return pieza(SRC + '/l2.jpg', b, top=dict(b=t, y=388), veil_a=185, centro=(0, 0), escala=.78)
     if n == 3:
         t = Bloque(); par(t, 'Módulo 9. Sistema Khavinson', 34, antes=0, color='menta', peso='bold'); par(t, 'Epithalon, Pinealon, Cortagen, Vilon, Thymalin y Thymogen.', 30, antes=18, maxw=450)
         b = Bloque(); hook(b, ['266 personas,', '6 a 8 años.'], True, 92, antes=0)
@@ -64,7 +65,7 @@ def carrusel(n):
         b = Bloque(); ls = fit('No te pedimos que creas.', 'bold', CW, 74); b.titulo('No te pedimos que creas.', ls, 'blanco')
         hook(b, ['Te enseñamos a leerlos.'], False, 104, antes=44)
         par(b, 'Curso de péptidos. Módulos 4, 9 y 10. Enlace en el perfil.', 30)
-        return pieza(SRC + '/l6.jpg', b, veil_a=195, top_a=150, centro=(.36, .416), escala=.653)
+        return pieza(RETRATO, b, veil_a=195, top_a=150, logo=('rt', 972, 180, 'vertical-blanco', 170))
 
 if __name__ == '__main__':
     for a in sys.argv[1:]:
