@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """LAI · portadas de historias destacadas (1080×1920): anillo fino 664 px + icono de línea 350×350 plano, todo centrado en (540,960). Sin texto ni logo.
-Iconos: assets/iconos/svg (trazado con borde dentado) -> render 2800 px (Chromium) -> contornos limpios (limpiar_iconos.py). NO subir a Instagram: la doctora aprueba cada una."""
+Iconos: redibujados desde cero con geometría en iconos_svg.py (trazo único de 10 px, caja 350). NO subir a Instagram: la doctora aprueba cada una."""
 import os, sys, numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from limpiar_iconos import limpio
+from iconos_svg import render_todos
+MASCARAS = None
 IND, NAVY, AZUL, CIAN, MENTA, LILA, BLANCO = '#09052C', '#1B1464', '#3640D7', '#00F6E3', '#B7FFF8', '#D2D2FC', '#FFFFFF'
 W, H = 1080, 1920
 def rgb(h): h = h.lstrip('#'); return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], float)
@@ -26,7 +27,9 @@ def pieza(k, icono, oscuro):
     ss = 4; ring = Image.new('RGBA', (W * ss, H * ss), (0, 0, 0, 0)); d = ImageDraw.Draw(ring); r = 332 * ss
     d.ellipse((540 * ss - r, 960 * ss - r, 540 * ss + r, 960 * ss + r), outline=col + (int(255 * (.42 if oscuro else .30)),), width=3 * ss)
     im.alpha_composite(ring.resize((W, H), Image.LANCZOS))
-    m = limpio(icono); ic = Image.new('RGBA', m.size, col + (255,)); ic.putalpha(m)
+    global MASCARAS
+    if MASCARAS is None: MASCARAS = render_todos(350)
+    m = MASCARAS[icono]; ic = Image.new('RGBA', m.size, col + (255,)); ic.putalpha(m)
     im.alpha_composite(ic, (540 - m.width // 2, 960 - m.height // 2)); return im.convert('RGB')
 PIEZAS = [('eventos', 'live', False, '1-eventos'), ('docentes', 'docente', True, '2-docentes'), ('herramientas', 'calculadora', False, '3-herramientas'),
           ('programa', 'libros', True, '4-programa'), ('mitos', 'enlace-roto', True, '5-mitos'), ('inscribete', 'certificado', True, '6-inscribete')]
