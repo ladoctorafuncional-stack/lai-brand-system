@@ -75,7 +75,7 @@ class Bloque:
         for it in s.items:
             if it['k'] == 't':
                 f = lat('bold', it['tam']); base = y0 + it['base']; col = it['color']
-                if it['barra']: L.barra(im, x, base, it['txt'], f, it['barra'], padx=18, aire=17, radio=10); col = 'navy'
+                if it['barra']: L.barra(im, x, base, it['txt'], f, it['barra'], padx=18, aire=17, radio=10); col = it['color']
                 texto(im, (x, base), it['txt'], f, col, anclaje='ls')
             else:
                 for ln, b in zip(it['lines'], it['bases']):
