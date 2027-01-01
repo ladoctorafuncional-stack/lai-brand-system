@@ -1,0 +1,4 @@
+# «La escuela rusa de péptidos» · carrusel LAI 1080×1440 · lunes 11-ene-2027 · **no publicado ni programado**
+`out/rusa-1..6.png`. Motor: `build_rusa.py` (`RUSA_SRC=<carpeta con l1..l6.jpg> python3 build_rusa.py 1 … 6`, una lámina por proceso). Fotos en color real, sin tinte; velo índigo solo bajo el texto (y bajo el texto de arriba en L3, L5, L6). Sin cápsula de contacto. Resalte alternado: L1 barra · L2 cian · L3 barra · L4 cian · L5 barra · L6 cian.
+Fotos (privadas, NO en el repo; Drive «Academia - fotos escuela rusa (11 ene)»): L1 «Rusa L1 - portada» · L2 «Rusa L2 - neurologo» · L3 «Rusa L3 - mujer 75» · L4 «Rusa L4 - microscopio» · L5 «Rusa L5 - vial» · L6 retrato de marca `lai-design-system/assets/retratos/carolina-bata.jpg` (de frente, sin gafas).
+Auditor LAI: OK en 5/6. L2: F13 «7 ensayos,»/«1.773 personas.» = falso positivo (la coma y la «y» con cola contra los números; aire visual correcto).

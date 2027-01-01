@@ -45,8 +45,8 @@ def parrafo_runs(runs, fnt_for, maxw, min_w=480):
 class Bloque:
     """Compone el texto de una pieza como una lista de renglones con su y; mide, ancla el bloque por abajo y dibuja."""
     def __init__(s): s.items = []
-    def titulo(s, txt, tam, color, gancho=False, barra=None, gap=17, antes=None, alto=False):
-        s.items.append(dict(k='t', txt=txt, tam=tam, color=color, barra=barra, gap=gap, antes=antes, alto=alto)); return s
+    def titulo(s, txt, tam, color, gancho=False, barra=None, gap=17, antes=None, alto=False, gb=12):
+        s.items.append(dict(k='t', txt=txt, tam=tam, color=color, barra=barra, gap=gap, antes=antes, alto=alto, gb=gb)); return s
     def par(s, runs, tam, color='blanco', maxw=CW, antes=36, lead=1.33, peso='regular'):
         if isinstance(runs, str): runs = [(runs, peso, color)]
         s.items.append(dict(k='p', runs=runs, tam=tam, maxw=maxw, antes=antes, lead=lead)); return s
@@ -59,7 +59,7 @@ class Bloque:
                 if prev is None: base = -top + aire
                 else:
                     pb = prev['bot_x']                       # borde inferior (tinta o barra) del elemento anterior
-                    if prev['k'] == 't': gap = it['gap'] if not (prev['aire'] and aire) else 12
+                    if prev['k'] == 't': gap = it['gap'] if not (prev['aire'] and aire) else it.get('gb', 12)
                     else: gap = it['antes']
                     base = pb + gap + aire - top
                 it.update(base=base, aire=aire, bot_x=base + bot + aire); prev = it
