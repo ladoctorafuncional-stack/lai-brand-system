@@ -1,0 +1,5 @@
+# Portadas de historias destacadas · LAI (1080×1920) · no subidas a Instagram
+`out/destacada-1-eventos (live) · 2-docentes (docente) · 3-herramientas (calculadora) · 4-programa (libros) · 5-mitos (enlace-roto) · 6-inscribete (certificado)` + `out/vista-previa-circulos.png`.
+Serie: anillo de 3 px (translúcido, 664 px) e icono plano en caja de 350 px, centrados en (540, 960); sin texto ni logo; solo paleta LAI. Claro = icono navy + anillo gris; oscuro = icono blanco + anillo claro.
+Iconos: `assets/iconos/svg` (trazado con borde dentado) → `render_svg.py` (Chromium, 2800 px) → `limpiar_iconos.py` (contornos: aproxima y suaviza las curvas, conserva las esquinas; mismo dibujo, sin dientes). `python3 build_destacadas.py`.
+Fondos: 1 Eventos menta clarísimo · 2 Docentes navy con resplandor cian · 3 Herramientas lila claro · 4 Programa índigo→navy + azul abajo a la derecha · 5 Mitos índigo→navy + resplandor azul arriba a la derecha · 6 Inscríbete navy→índigo + resplandor azul arriba a la izquierda.
