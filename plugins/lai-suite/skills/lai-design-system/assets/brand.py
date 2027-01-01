@@ -443,8 +443,67 @@ def tritono(img, sombra='indigo_hondo', medio='azul', luz='crema'):
     return ImageOps.colorize(g, rgb(sombra), rgb(luz), mid=rgb(medio))
 
 def mono_azul(img):
-    """Acabado de retrato institucional LAI (paginas de fundadora, escarapelas)."""
+    """⛔ YA NO ES EL DEFECTO para fotos de personas (28-dic-2026): usar tinte_academia(). Queda solo para retratos ceremoniales de fundadora/escarapelas si se pide expresamente."""
     return duotono(img, sombra='#141428', luz='#FFFFFF', contraste=1.18)
+
+# ── TINTE ACADEMIA (28-dic-2026) — regla por defecto para fotos de personas; reemplaza a mono_azul ──────────────
+# Color natural completo (ni monocromo ni duotono). Referencia medida en 16 fotos aprobadas:
+#   altas luces neutras en Lab (a −0,4 · b +0,3; las crudas traen b 17) · luminancia p2 ≈ 6 (2–12) · p50 ≈ 84 (48–144)
+#   p98 ≈ 244 (236–252) sin quemar · croma Lab p90 ≈ 31 (29–45) · piel natural (ni naranja ni gris), azul/dorado/lila vivos.
+# Solo toca COLOR y TONO de forma global: nunca geometría, caras, cuerpos ni textos de la foto.
+TINTE_REF = {'a': (-3.0, 3.0), 'b': (-3.0, 3.0), 'p2': (2, 12), 'p50': (48, 144), 'p98': (236, 252), 'c90': (29, 45)}
+
+def _a_lab(A):
+    import numpy as np
+    c = A / 255.0; c = np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
+    X = (c @ np.array([.4124564, .3575761, .1804375])) / .95047; Y = c @ np.array([.2126729, .7151522, .0721750]); Z = (c @ np.array([.0193339, .1191920, .9503041])) / 1.08883
+    f = lambda t: np.where(t > .008856, np.cbrt(t), 7.787 * t + 16 / 116)
+    fx, fy, fz = f(X), f(Y), f(Z); return 116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)
+
+def _luma(A): return .2126 * A[..., 0] + .7152 * A[..., 1] + .0722 * A[..., 2]
+
+def medir_tinte(img):
+    """Medición de control del tinte academia: luminancia p2/p50/p98 (0–255), croma Lab p90 y a/b de las altas luces (top 2 % de luminancia)."""
+    import numpy as np
+    A = np.asarray(img.convert('RGB').resize((min(img.width, 600), round(img.height * min(img.width, 600) / img.width)))).astype(float)
+    Y = _luma(A); L, a, b = _a_lab(A); hi = Y >= np.percentile(Y, 98)
+    return {'a': float(np.median(a[hi])), 'b': float(np.median(b[hi])), 'p2': float(np.percentile(Y, 2)), 'p50': float(np.percentile(Y, 50)),
+            'p98': float(np.percentile(Y, 98)), 'c90': float(np.percentile(np.hypot(a, b), 90))}
+
+def auditar_tinte(img, ref=None):
+    """F14 (control del tinte academia): devuelve la lista de medidas fuera de rango; vacía = foto dentro de la regla."""
+    m = medir_tinte(img); ref = ref or TINTE_REF; f = []
+    for k, (lo, hi) in ref.items():
+        if not lo <= m[k] <= hi: f.append(f"F14 tinte: {k} = {m[k]:.1f} fuera de {lo}–{hi}")
+    return f
+
+def tinte_academia(img, fuerza=1.0):
+    """Tinte academia LAI (defecto para fotos de personas). Orden: balance de blancos con una zona blanca de la foto → negros → medios/altas luces → saturación (al final, suave).
+    fuerza 0–1 mezcla con la foto original. No toca geometría: solo color y tono globales (caras, cuerpos y textos intactos)."""
+    import numpy as np
+    src = img.convert('RGB'); A = np.asarray(src).astype(float)
+    # 1 · balance de blancos: solo si la foto tiene una zona blanca/neutra (≥ 0,2 % de los píxeles en el 6 % más luminoso con croma bajo); si no, se omite (no se grisea la piel)
+    Y = _luma(A); L, a, b = _a_lab(A); cand = (Y >= np.percentile(Y, 98)) & (np.hypot(a, b) < 22)      # las mismas altas luces que mide el auditor
+    if cand.mean() >= .005:
+        w = A[cand].mean(0); g = np.clip(w.max() / np.maximum(w, 1), .75, 1.35); A = np.clip(A * g, 0, 255)
+    # 2 · negros / medios / altas luces: curva sobre la luminancia (se escala el RGB: el matiz no cambia)
+    Y = _luma(A); p2, p50, p98 = np.percentile(Y, [2, 50, 98])
+    t50 = p50 + (84 - p50) * .5 if p50 < 84 else min(p50, 144.0)         # medios levantados: las fotos oscuras suben hacia 84; las claras se respetan (tope 144)
+    xs = [0, p2, p50, p98, 255]; ys = [0, 6, t50, 244, 255]
+    xs, ys = np.array(xs, float), np.array(ys, float)
+    for i in range(1, len(xs)):                                              # monótona y estrictamente creciente
+        xs[i] = max(xs[i], xs[i-1] + 1); ys[i] = max(ys[i], ys[i-1] + 1)
+    k = np.interp(Y, xs, ys) / np.maximum(Y, 1); A2 = np.clip(A * k[..., None], 0, 255)
+    # 3 · saturación al final, suave: croma Lab p90 → 31 (rango 29–45), sin tocar las altas luces ni los negros
+    for _ in range(3):                                                      # el croma Lab no es lineal en RGB: se afina en pocas pasadas
+        L, a, b = _a_lab(A2); c = np.hypot(a, b); c90 = np.percentile(c, 90)
+        s_ = 31 / c90 if 1 <= c90 < 29.5 else (45 / c90 if c90 > 44 else 1.0)
+        if abs(s_ - 1) < .02: break
+        wgt = np.clip((c - 8) / 12, 0, 1) * np.clip((L - 8) / 14, 0, 1)         # neutros (blancos, grises, negros) intactos
+        m = 1 + (min(s_, 1.6) - 1) * wgt; Yc = _luma(A2)[..., None]
+        A2 = np.clip(Yc + (A2 - Yc) * m[..., None], 0, 255)
+    out = Image.fromarray(A2.astype('uint8'))
+    return out if fuerza >= 1 else Image.blend(src, out, max(0, fuerza))
 
 def esquinas(img, radio):
     m = Image.new('L', img.size, 0)
@@ -755,6 +814,55 @@ def margen(im):
     Solo el pie (@usuario, web, cápsula) vive en la banda del margen inferior, centrado y dentro de los márgenes laterales."""
     return round(0.10 * min(im.size))
 
+_APARTE = {}
+def aparte(im, txt):
+    """Declara que el renglón `txt` abre OTRO bloque de título (F13 no lo mide contra el renglón de arriba)."""
+    _APARTE.setdefault(id(im), set()).add(txt)
+
+def _espaciado(im):
+    """F13 — regla 16 (28-dic-2026), posts y carruseles de la academia. Tinta a 1080 px: renglones del título 17 ±3 ·
+    título → párrafo 36 ±4 · renglones del párrafo 14 ±4. Con barra de resaltado se mide hasta el borde de la barra."""
+    import numpy as _np
+    W, H = im.size; k = W / 1080; f = []; A = _np.asarray(im.convert('RGB')).astype(int)
+    reg = [r for r in _REG.get(id(im), []) if r['tipo'] not in ('logo', 'rotulo') and r['caja'][1] < H - margen(im) and r['txt'].strip()]
+    def _bordes(r):
+        """tinta del renglón; si va sobre una barra lisa, los bordes de la barra"""
+        x0, y0, x1, y1 = r['caja']; xb = max(0, x0 - 6)
+        if r['color'] is None: return y0, y1
+        ref = A[(y0 + y1) // 2, xb]; col = A[:, xb]
+        def _recorre(y, paso):
+            n = 0
+            while 0 <= y + paso < H and _np.abs(col[y + paso] - ref).sum() <= 12 and n <= 60 * k: y += paso; n += 1
+            return y, n <= 60 * k
+        a, oka = _recorre(y0, -1); b, okb = _recorre(y1 - 1, 1)
+        lisa = (_np.abs(col[y0:y1] - ref).sum(1) <= 12).all()
+        return (a, b + 1) if lisa and oka and okb else (y0, y1)
+    def _filas(rs, barra):
+        out = []
+        for r in sorted(rs, key=lambda r: r['caja'][1]):
+            a, b = _bordes(r) if barra else (r['caja'][1], r['caja'][3])
+            if out and min(b, out[-1][1]) - max(a, out[-1][0]) > .5 * min(b - a, out[-1][1] - out[-1][0]):
+                o = out[-1]; out[-1] = (min(a, o[0]), max(b, o[1]), min(o[2], r['caja'][0]), max(o[3], r['caja'][2]), o[4])
+            else: out.append((a, b, r['caja'][0], r['caja'][2], r['txt']))
+        return out
+    ti = _filas([r for r in reg if r['tam'] / k >= 44], True)
+    pa = _filas([r for r in reg if 27 < r['tam'] / k < 44], False)
+    ap = _APARTE.get(id(im), set())
+    solapa = lambda a, b: min(a[3], b[3]) - max(a[2], b[2]) > 4
+    for a, b in zip(ti, ti[1:]):
+        g = (b[0] - a[1]) / k
+        if solapa(a, b) and b[4] not in ap and not 13.5 <= g <= 20.5:
+            f.append(f"F13 aire entre renglones del título «{a[4][:18]}» / «{b[4][:18]}»: {g:.0f}px, debe ser 17 ±3" + (" (si son dos bloques distintos: aparte(im, texto))" if g >= 90 else ""))
+    sig = [p for p in pa if ti and p[0] >= ti[-1][1] - 2]
+    if sig:
+        g = (sig[0][0] - ti[-1][1]) / k
+        if g > 130: f.append(f"F13 aviso título→párrafo: {g:.0f}px; confirmar que el párrafo va anclado aparte a propósito")
+        elif not 31.5 <= g <= 40.5: f.append(f"F13 título→párrafo: {g:.0f}px, debe ser 36 ±4")
+    for a, b in zip(pa, pa[1:]):
+        g = (b[0] - a[1]) / k
+        if solapa(a, b) and g < 30 and not 9.5 <= g <= 18.5: f.append(f"F13 aire entre renglones del párrafo: {g:.0f}px, debe ser 14 ±4")
+    return f
+
 def auditar(im, social=True, pie_y=None):
     """Revisa la pieza con lo que registraron texto()/parrafo()/rico()/poner_logo(). Devuelve lista de fallos.
     F1 piso (a 1080 de ancho): ningún texto < 20 px (pie/aclaratorios (*)); rótulos/antetítulos ≥ 24; cuerpo ≥ 27
@@ -797,6 +905,30 @@ def auditar(im, social=True, pie_y=None):
         if cu and len(tx) >= 4 and len(fss) < 3: f.append(f"F8 jerarquía plana: solo {len(fss)} tamaños {fss}")
         if cu and max(fss) < 2.4 * max(cu): f.append(f"F8 jerarquía: titular {max(fss)}px < 2.4 × cuerpo ({max(cu):.0f}px)")
         if sum(1 for r in tx if r['tam'] / k <= 20.5) > len(tx) / 2: f.append("F8 jerarquía: más de la mitad de los textos en el tamaño mínimo")
+    # F10 — correcciones 23-28 dic (la Dra.): (a) aire entre renglones del título ≤ 0,30 × el cuerpo menor (+8 px); (b) logo→texto ≥ alto del logo.
+    if social:
+        reg = _REG.get(id(im), []); tit = sorted([r for r in reg if r['tipo'] != 'logo' and r['tam'] / k >= 60], key=lambda r: r['caja'][1])
+        for a_, b_ in zip(tit, tit[1:]):
+            g = b_['caja'][1] - a_['caja'][3]; lim = .30 * min(a_['tam'], b_['tam']) + .28 * max(a_['tam'], b_['tam'])   # las cajas incluyen el margen de la fuente
+            if min(a_['caja'][2], b_['caja'][2]) - max(a_['caja'][0], b_['caja'][0]) > 4 and -2 < g < 1.2 * max(a_['tam'], b_['tam']) and g > lim:
+                f.append(f"F10 renglones del título separados de más: «{a_['txt'][:16]}» / «{b_['txt'][:16]}» aire {g/k:.0f}px > {lim/k:.0f}px")
+        for lg in [r for r in reg if r['tipo'] == 'logo']:
+            bajo = [r for r in reg if r['tipo'] != 'logo' and r['caja'][1] >= lg['caja'][3] - 2]
+            if bajo:
+                t0 = min(bajo, key=lambda r: r['caja'][1]); g = t0['caja'][1] - lg['caja'][3]; hl = lg['caja'][3] - lg['caja'][1]
+                if g < hl: f.append(f"F10 logo muy cerca del texto «{t0['txt'][:18]}»: {g/k:.0f}px < alto del logo ({hl/k:.0f}px)")
+    if social and H / W < 1.6: f += _espaciado(im)      # las historias tienen su propia regla
+    # F11 — regla 13 (28-dic-2026): el logo y el texto nunca van sobre una cara (ojos, nariz, boca). Se mueve o reencuadra la foto.
+    if social:
+        try:
+            import caras as _c
+            if _c.DISPONIBLE:
+                _lg = [r['caja'] for r in _REG.get(id(im), []) if r['tipo'] == 'logo']
+                _cs = [c for c in _c.caras(im) if not any(l[0] <= c[0] + c[2]/2 <= l[2] and l[1] <= c[1] + c[3]/2 <= l[3] for l in _lg)]   # el escudo del logo no es una cara
+                for r in _REG.get(id(im), []):
+                    for cr in _cs:
+                        if _c.toca(r['caja'], cr): f.append(f"F11 {'logo ' + r['nombre'] if r['tipo'] == 'logo' else 'texto «' + r['txt'][:22] + '»'} sobre una cara: mover o reencuadrar la foto"); break
+        except Exception: pass
     return f
 
 def guardar(im, ruta, dpi=300, auditoria=True):

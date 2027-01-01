@@ -91,7 +91,7 @@ guardar(im, 'infografia-modulo-07.png')
 ## Imágenes
 
 - Ilustraciones científicas y fotos ya existen en la biblioteca de Gamma de la doctora. **Antes de generar una imagen nueva, consulta `references/gamma-biblioteca.md` del skill `lai-design-system`.**
-- Fotos de personas: `mono_azul()`. Ilustraciones moleculares: se usan tal cual, sobre `gris_fondo`.
+- Fotos de personas: `tinte_academia()` (reemplaza a `mono_azul`, 28-dic-2026; control `auditar_tinte()`). Ilustraciones moleculares: se usan tal cual, sobre `gris_fondo`.
 - Toda imagen lleva `caption()` en bloque lila.
 
 ## Reglas de lectura y márgenes (10-oct-2026)

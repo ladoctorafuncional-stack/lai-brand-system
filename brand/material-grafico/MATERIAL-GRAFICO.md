@@ -26,6 +26,8 @@ renombraron (los originales eran nombres de WhatsApp).
 | `13-brochure-presentacion-portada.jpeg` | `WhatsApp Image 2026-08-19 at 11.04.57 PM (2).jpeg` | 1253×1600 |
 | `14-brochure-mensaje-fundadora.jpeg` | `WhatsApp Image 2026-08-19 at 11.04.57 PM.jpeg` | 1253×1600 |
 | `15-video-promocional-curso-vertical.mp4` | `WhatsApp Video 2026-08-19 at 10.49.11 PM.mp4` | 1080×1920 · 30 s |
+| `16-og-lai-escuela-medicina-funcional.jpg` | `og-lai.jpg` | 1200×630 |
+| `17-og-longevity-research-institute.jpg` | `og.jpg` | 1200×630 |
 
 ## Excluidos del repo (público)
 

@@ -225,7 +225,8 @@ Registro por tipo de pieza:
 
 ## 8. Tratamiento de imagen y formatos
 
-- `mono_azul(img)`: retrato institucional (por defecto para fotos de personas).
+- `tinte_academia(img)`: **tinte por defecto para fotos de personas** (28-dic-2026; reemplaza a `mono_azul`). Color natural completo, no monocromo ni duotono. Blancos neutros sin amarillo (altas luces en Lab a y b ≈ 0; medido en 16 fotos de referencia: a −0,4 y b +0,3; las crudas traen b 17). Negros profundos: luminancia p2 ≈ 6 (2–12). Medios levantados: p50 ≈ 84 (48–144). Altas luces p98 ≈ 244 (236–252), sin quemar. Piel natural, ni naranja ni gris: croma p90 ≈ 31 (29–45); azul, dorado y lila vivos. Orden: balance de blancos con una zona blanca de la foto → negros → medios → saturación al final, suave. Solo color: nunca tocar caras, cuerpos ni textos de la foto. Control: `medir_tinte(img)` y `auditar_tinte(img)` (F14, rangos en `TINTE_REF`).
+- `mono_azul(img)`: ⛔ ya no es el defecto; solo retratos ceremoniales de fundadora/escarapelas si se pide expresamente.
 - `duotono` / `tritono`: piezas ceremoniales.
 - `recorte_llenar`, `esquinas`, `velo`.
 - Fotos de la Dra. Carolina en `assets/retratos/` (`RETRATOS`):
