@@ -131,7 +131,7 @@ def carrusel(n):
     if n == 1:
         b = Bloque(); hs = fit('SOLD OUT.', 'bold', CW - 36, 230); ls = min(fit('Práctica de febrero:', 'bold', CW, 100), round(hs * .8))
         b.titulo('Práctica de febrero:', ls, 'blanco'); b.titulo('SOLD OUT.', hs, 'navy', barra='cian', antes=44, gap=17)
-        b.par('Próximas fechas en marzo. Medellín.', 40, 'blanco')
+        b.par('Próximas fechas: 10 y 11 de abril. Medellín.', 40, 'blanco')
         return pieza('c', SRC + '/c3_raw.jpg', (0, 0), b, FY, LY, escala=1080 / 2481 * 1.3, veil_a=185, suave=dict(gamma=1.75, y=(180, 480), alfa=(.68, .22)))
     if n == 2:
         b = Bloque(); ls = fit('un volumen de atropina.', 'bold', CW, 72); hs = fit('1 de cada 3', 'bold', CW - 36, 150)
@@ -151,8 +151,8 @@ def carrusel(n):
         b.par('Dos días. 16 horas. El 70 % del tiempo trabajas tú.', 40, 'blanco', lead=1.22)
         return pieza('c', SRC + '/c4_raw.jpg', (.5, .55), b, FY, LY, veil_a=150, suave=dict(gamma=1.75, y=(200, 640), alfa=(.68, .22), x=(300, 1000, .4)))
     if n == 5:
-        b = Bloque(); hs = fit('es en marzo.', 'bold', CW, 150); ls = min(fit('El próximo grupo', 'bold', CW, 100), round(hs * .8))
-        b.titulo('El próximo grupo', ls, 'blanco'); b.titulo('es en marzo.', hs, CY, alto=True)
+        b = Bloque(); hs = fit('10 y 11 de abril.', 'bold', CW, 150); ls = min(fit('El próximo grupo:', 'bold', CW, 100), round(hs * .8))
+        b.titulo('El próximo grupo:', ls, 'blanco'); b.titulo('10 y 11 de abril.', hs, CY, alto=True)
         b.par('Curso virtual con práctica: $3.060.000 hasta el 7 de enero. Desde el 8, $4.500.000. Enlace en el perfil.', 38, 'blanco')
         b.par('Solo para médicos titulados. No incluye tiquetes ni alojamiento.', 30, 'blanco', antes=32)
         return pieza('c', SRC + '/c5_raw.jpg', (.5, 1.0), b, FY, LY, escala=.75 * 1.18, veil_a=165, top_a=140)
@@ -169,7 +169,7 @@ def historia(n):
     if n == 2:
         b = Bloque(); hs = fit('SOLD OUT.', 'bold', CW - 36, 230); ls = min(fit('Práctica de febrero:', 'bold', CW, 110), round(hs * .8))
         b.titulo('Práctica de febrero:', ls, 'blanco'); b.titulo('SOLD OUT.', hs, 'navy', barra='cian', antes=44, gap=17)
-        b.par('Próximas fechas en marzo. Medellín.', 44, 'blanco')
+        b.par('Próximas fechas: 10 y 11 de abril. Medellín.', 44, 'blanco')
         return pieza('h', SRC + '/h2_raw.jpg', (.5, 0.0), b, FY, LY, escala=1080 / 1140 * 1.2, veil_a=VEIL, top_a=TOP)
     if n == 3:
         b = Bloque(); hs = fit('por grupo.', 'bold', CW, 190); ls = min(fit('Máximo 8 médicos', 'bold', CW, 110), round(hs * .8))
@@ -179,7 +179,7 @@ def historia(n):
     if n == 4:
         b = Bloque(); hs = fit('$3.060.000.', 'bold', CW, 170); ls = min(fit('Hasta mañana,', 'bold', CW, 110), round(hs * .8))
         b.titulo('Hasta mañana,', ls, 'blanco'); b.titulo('$3.060.000.', hs, CY)
-        b.par('Curso virtual con práctica en Medellín, grupo de marzo. Desde el 8 de enero, $4.500.000. ¿Ya hiciste el programa? Solo la práctica: US$ 650.', 38, 'blanco', lead=1.3)
+        b.par('Curso virtual con práctica en Medellín, 10 y 11 de abril. Desde el 8 de enero, $4.500.000. ¿Ya hiciste el programa? Solo la práctica: US$ 650.', 38, 'blanco', lead=1.3)
         return pieza('h', SRC + '/h4_raw.jpg', (.5, .6), b, FY, LY, veil_a=205, top_a=175)
 
 if __name__ == '__main__':

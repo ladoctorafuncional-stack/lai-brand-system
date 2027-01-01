@@ -14,3 +14,5 @@ Motor: `build_practica_feb.py` (una pieza por proceso: `FEB_SRC=<fotos> python3 
 - Carrusel: 1 NUEVA «SOLD OUT.» (foto de la lámina 3; único resalte, barra cian) · 2 = antigua 1 sin la cápsula cian (gancho en cian, sin barra) · 3 = antigua 2 sin cambios · 4 NUEVA «por grupo.» (foto antigua 4) · 5 NUEVA «es en marzo.» (foto antigua 5).
 - Historias 2, 3 y 4 con los textos del encargo (8 médicos; SOLD OUT; $3.060.000 con grupo de marzo). Sin fechas de marzo. Franja para sticker de enlace libre en la historia 4.
 - Uso: `FEB_SRC=<fotos> python3 build_practica_feb.py c1 … c5 h2 h3 h4` (una pieza por proceso). Auditor de marca: OK en las 8.
+
+- 1-ene-2027 (tarde): la próxima práctica es el 10 y 11 de abril (no marzo). Cambiadas solo las palabras en v5-carrusel-1, v5-carrusel-5, v5-historia-2 y v5-historia-4; fotos, encuadres, velos y logo intactos.
